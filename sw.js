@@ -1,4 +1,3 @@
-// sw.js — Pizzas Curazao PWA
 const CACHE_NAME = 'curazao-v1';
 const APP_SHELL = [
   './',
@@ -14,7 +13,6 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      // Añadir tolerante a errores: si un recurso falla, no bloquea el install
       return Promise.all(
         APP_SHELL.map((url) =>
           cache.add(new Request(url, { mode: 'no-cors' })).catch(() => {})
@@ -36,8 +34,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Estrategia: cache-first para recursos del shell, network-first para navegación
-  const url = new URL(req.url);
   const esNavegacion = req.mode === 'navigate';
 
   if (esNavegacion) {
@@ -55,14 +51,12 @@ self.addEventListener('fetch', (event) => {
     caches.match(req).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
-        // Cachear respuestas exitosas (incluyendo opacas de CDNs)
         if (res && (res.status === 200 || res.type === 'opaque')) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
       }).catch(() => {
-        // Fallback para imágenes
         if (req.destination === 'image') {
           return new Response(
             '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="#d9821b"/><text x="50%" y="50%" fill="#fff" font-size="14" text-anchor="middle" dy=".3em">Pizza</text></svg>',
