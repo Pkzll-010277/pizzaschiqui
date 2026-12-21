@@ -182,16 +182,14 @@
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
   }
 
-  /* Banner offline */
+  /* Banner offline: en flujo sticky debajo del header, nunca tapa botones */
   #bannerOffline{
-    position:fixed;top:64px;left:0;right:0;z-index:45;
-    background:linear-gradient(90deg,#b45309,#d97706);
-    color:#fff;font-size:12px;font-weight:700;
-    padding:6px 12px;text-align:center;
-    transform:translateY(-120%);transition:transform .35s ease;
-    box-shadow:0 4px 12px rgba(0,0,0,.25);
+    transform:translateY(-120%);
+    transition:transform .35s ease;
   }
-  #bannerOffline.visible{transform:translateY(0)}
+  #bannerOffline.visible{
+    transform:translateY(0);
+  }
 
   /* Aviso pendientes */
   #bannerPendiente{
@@ -225,7 +223,7 @@
 <body class="min-h-screen flex flex-col tiene-barra">
 
 <!-- NAV -->
-<header class="sticky top-0 z-30 border-b backdrop-blur-md" style="background:color-mix(in srgb, var(--bg) 88%, transparent);border-color:var(--line)">
+<header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background:color-mix(in srgb, var(--bg) 88%, transparent);border-color:var(--line)">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
 
     <a href="#" class="flex items-center gap-2 min-w-0 flex-1">
@@ -245,9 +243,8 @@
         <i class="fa-solid fa-phone text-[#ffde00]"></i> 58613845
       </a>
 
-      <!-- BOTÓN TEMA -->
       <button id="btnTema" type="button"
-        class="w-11 h-11 rounded-full flex items-center justify-center border transition active:scale-95 shrink-0"
+        class="w-11 h-11 rounded-full flex items-center justify-center border transition active:scale-95 shrink-0 relative z-50"
         style="border-color:var(--line); background:var(--panel); color:var(--txt)"
         aria-label="Cambiar entre modo claro y oscuro"
         title="Modo claro / oscuro">
@@ -257,8 +254,10 @@
   </div>
 </header>
 
-<!-- BANNER OFFLINE -->
-<div id="bannerOffline" role="status" aria-live="polite">
+<!-- BANNER OFFLINE (en flujo, debajo del header) -->
+<div id="bannerOffline" role="status" aria-live="polite"
+     class="sticky top-16 z-30 w-full text-center text-xs font-bold text-white px-3 py-2"
+     style="background:linear-gradient(90deg,#b45309,#d97706);box-shadow:0 4px 12px rgba(0,0,0,.25);">
   <i class="fa-solid fa-wifi mr-1"></i> Sin internet · Puedes armar tu pedido y enviarlo por <strong>SMS</strong>
 </div>
 
@@ -716,10 +715,17 @@
   const inputNombreDesktop = $('inputNombreDesktop'), inputDireccionDesktop = $('inputDireccionDesktop'), inputTelefonoDesktop = $('inputTelefonoDesktop');
   const envioGratisBox = $('envioGratisBox'), envioGratisBar = $('envioGratisBar'), envioGratisTexto = $('envioGratisTexto');
 
+  function scrollAMesa() {
+    const headerH = 64;
+    const bannerVisible = bannerOffline.classList.contains('visible');
+    const bannerH = bannerVisible ? 36 : 0;
+    const y = mesa.getBoundingClientRect().top + window.pageYOffset - headerH - bannerH - 8;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
   $('btnEmpezar').addEventListener('click', (e) => {
     e.preventDefault();
-    const y = mesa.getBoundingClientRect().top + window.pageYOffset - 64;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    scrollAMesa();
   });
 
   function esFamiliarActual() { return !!pizzas[indiceActual].esFamiliar; }
@@ -788,8 +794,7 @@
   bottomSheetBackdrop.addEventListener('click', cerrarSheet);
   btnSheetSeguir.addEventListener('click', () => {
     cerrarSheet();
-    const y = mesa.getBoundingClientRect().top + window.pageYOffset - 64;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    scrollAMesa();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && sheetAbierto) cerrarSheet();
