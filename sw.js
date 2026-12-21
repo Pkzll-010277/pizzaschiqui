@@ -1,14 +1,11 @@
-const CACHE_NAME = 'curazao-tienda-v2';
+const CACHE_NAME = 'curazao-tienda-v3';
+
+// Shell mínimo crítico: instalación rápida incluso en 2G
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  'https://cdn.tailwindcss.com',
-  'https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-  'https://i.postimg.cc/Fssr6b0Z/pizza-base.png',
-  'https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1200&q=80',
-  'https://raw.githubusercontent.com/elresolvito/elresolvito.github.io/main/data/productos.csv'
+  'https://i.postimg.cc/Fssr6b0Z/pizza-base.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -49,7 +46,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // CSV: network-first para tener precios frescos, fallback a caché
   if (esCSV) {
     event.respondWith(
       fetch(req).then((res) => {
@@ -61,6 +57,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Runtime caching para el resto (Tailwind, fonts, FontAwesome, imágenes)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
