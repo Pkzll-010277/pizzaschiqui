@@ -1,4 +1,4 @@
-const CACHE_NAME = 'curazao-tienda-v4';
+const CACHE_NAME = 'curazao-tienda-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -27,6 +27,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
   const esNavegacion = req.mode === 'navigate';
   const esCSV = req.url.includes('productos.csv');
 
