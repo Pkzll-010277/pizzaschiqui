@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://raw.githubusercontent.com https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me sms: tel:">
 <title>Pizzas Curazao · Tienda El Resolvito</title>
 
 <link rel="manifest" href="manifest.json">
@@ -671,9 +672,9 @@
 </div>
 
 <!-- MODAL IMAGEN -->
-<div id="imageModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] hidden items-center justify-center p-4" onclick="if(event.target===this) cerrarImagen()">
+<div id="imageModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] hidden items-center justify-center p-4">
   <div class="relative max-w-[90vw] max-h-[90vh] bg-white rounded-2xl p-3 shadow-2xl">
-    <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 shadow flex items-center justify-center" onclick="cerrarImagen()" aria-label="Cerrar imagen">
+    <button id="btnCerrarImagen" type="button" class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 shadow flex items-center justify-center" aria-label="Cerrar imagen">
       <i class="fa-solid fa-xmark"></i>
     </button>
     <img id="modalImage" src="" alt="" class="max-w-[80vw] max-h-[70vh] object-contain rounded-xl">
@@ -824,6 +825,7 @@
   let agregosSeleccionados = [];
   let carrito = [];
   let productosTienda = [];
+  let productosFiltradosActuales = [];
   let categoriaTienda = 'todos';
   let busquedaTienda = '';
   let rotacionAcumulada = 0;
@@ -844,6 +846,43 @@
     return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
   const fmtPrecio = (n) => '$' + Number(n).toLocaleString('es-ES');
+
+  function esUrlSegura(url) {
+    if (typeof url !== 'string') return false;
+    const limpia = url.trim();
+    if (!limpia) return false;
+    if (limpia.startsWith('./') || limpia.startsWith('/')) return true;
+    try {
+      const parsed = new URL(limpia);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function parsearLineaCSV(line) {
+    const values = [];
+    let inQuotes = false;
+    let currentValue = '';
+    for (let j = 0; j < line.length; j++) {
+      const ch = line[j];
+      if (ch === '"') {
+        if (inQuotes && line[j + 1] === '"') {
+          currentValue += '"';
+          j++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === ',' && !inQuotes) {
+        values.push(currentValue.trim());
+        currentValue = '';
+      } else {
+        currentValue += ch;
+      }
+    }
+    values.push(currentValue.trim());
+    return values;
+  }
 
   // ===== TEMA =====
   const btnTema = $('btnTema');
@@ -932,7 +971,7 @@
   const inputNombreDesktop = $('inputNombreDesktop'), inputDireccionDesktop = $('inputDireccionDesktop'), inputTelefonoDesktop = $('inputTelefonoDesktop');
   const envioGratisBox = $('envioGratisBox'), envioGratisBar = $('envioGratisBar'), envioGratisTexto = $('envioGratisTexto');
   const productsGrid = $('productsGrid'), searchInput = $('searchInput'), tiendaCategorias = $('tiendaCategorias');
-  const modalImage = $('modalImage'), modalImageName = $('modalImageName'), imageModal = $('imageModal');
+  const modalImage = $('modalImage'), modalImageName = $('modalImageName'), imageModal = $('imageModal'), btnCerrarImagen = $('btnCerrarImagen');
 
   function scrollAMesa() {
     const headerH = 64;
@@ -1016,7 +1055,12 @@
   btnCerrarSheet.addEventListener('click', cerrarSheet);
   bottomSheetBackdrop.addEventListener('click', cerrarSheet);
   btnSheetSeguir.addEventListener('click', () => { cerrarSheet(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheetAbierto) cerrarSheet(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (sheetAbierto) cerrarSheet();
+      if (imageModal && !imageModal.classList.contains('hidden')) cerrarImagen();
+    }
+  });
 
   let sheetStartY = 0, sheetDeltaY = 0, sheetArrastrando = false;
   const sheetHandle = $('sheetHandle');
@@ -1307,7 +1351,7 @@
       if (!raw) return;
       const data = JSON.parse(raw);
       if (Array.isArray(data)) {
-        carrito = data.filter(it => it && typeof it.precio === 'number' && typeof it.nombreBase === 'string');
+        carrito = data.filter(it => it && Number.isFinite(it.precio) && it.precio >= 0 && typeof it.nombreBase === 'string');
       }
     } catch (err) { carrito = []; }
   }
@@ -1400,7 +1444,7 @@
     detalle.className = 'flex items-center gap-2.5 min-w-0';
 
     const img = document.createElement('img');
-    img.src = item.imagen;
+    img.src = esUrlSegura(item.imagen) ? item.imagen : 'https://placehold.co/100x100/d9821b/ffffff?text=P';
     img.alt = item.nombreBase;
     img.width = 40;
     img.height = 40;
@@ -1587,7 +1631,7 @@
     div.id = 'tiendaEstadoCarga';
     div.className = 'col-span-full text-center py-2 text-[11px] font-semibold flex items-center justify-center gap-2';
     div.style.color = 'var(--muted)';
-    div.innerHTML = `<i class="fas fa-spinner fa-spin"></i><span>${texto}</span>`;
+    div.innerHTML = `<i class="fas fa-spinner fa-spin"></i><span>${escaparHTML(texto)}</span>`;
     productsGrid.parentNode.insertBefore(div, productsGrid);
   }
 
@@ -1618,30 +1662,31 @@
       const lines = csvText.split(/\r?\n/).filter(l => l.trim());
       if (lines.length < 2) throw new Error('CSV vacío');
 
-      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      const headers = parsearLineaCSV(lines[0]).map(h => h.toLowerCase());
       const productos = [];
       for (let i = 1; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line) continue;
-        const values = [];
-        let inQuotes = false, currentValue = '';
-        for (let j = 0; j < line.length; j++) {
-          const ch = line[j];
-          if (ch === '"') inQuotes = !inQuotes;
-          else if (ch === ',' && !inQuotes) { values.push(currentValue.trim()); currentValue = ''; }
-          else currentValue += ch;
-        }
-        values.push(currentValue.trim());
+        const values = parsearLineaCSV(line);
         const prod = {};
         headers.forEach((h, idx) => {
           if (idx < values.length) {
-            let v = values[idx].replace(/^"|"$/g, '');
-            if (h === 'precio') v = parseFloat(v) || 0;
-            else if (h === 'id') v = parseInt(v) || i;
-            prod[h] = v;
+            const v = values[idx];
+            if (h === 'precio') {
+              const num = parseFloat(v.replace(/[^0-9.]/g, ''));
+              prod[h] = Number.isFinite(num) && num >= 0 ? num : 0;
+            } else if (h === 'id') {
+              const idNum = parseInt(v, 10);
+              prod[h] = Number.isFinite(idNum) && idNum > 0 ? idNum : i;
+            } else {
+              prod[h] = v;
+            }
           }
         });
-        if (prod.nombre && prod.nombre !== 'nombre') productos.push(prod);
+        if (prod.nombre && prod.nombre.toLowerCase() !== 'nombre') {
+          if (!esUrlSegura(prod.imagen)) prod.imagen = '';
+          productos.push(prod);
+        }
       }
 
       if (productos.length > 0) {
@@ -1669,6 +1714,8 @@
         (p.categoria || '').toLowerCase().includes(t)
       );
     }
+    productosFiltradosActuales = filtrados;
+
     if (filtrados.length === 0) {
       productsGrid.innerHTML = `<div class="col-span-full text-center py-10" style="color:var(--muted)">
         <i class="fas fa-box-open text-4xl opacity-40"></i>
@@ -1676,16 +1723,18 @@
       </div>`;
       return;
     }
+
     productsGrid.innerHTML = filtrados.map((p, i) => {
       const nombreSafe = escaparHTML(p.nombre || '');
       const catSafe = escaparHTML(p.categoria || 'Producto');
       const descSafe = escaparHTML(p.descripcion || '');
-      const imgUrl = p.imagen || `https://placehold.co/300x300/d9821b/ffffff?text=${encodeURIComponent((p.nombre || 'P').slice(0, 12))}`;
-      const precioNum = Number(p.precio) || 0;
+      const fallbackImg = `https://placehold.co/300x300/d9821b/ffffff?text=${encodeURIComponent((p.nombre || 'P').slice(0, 12))}`;
+      const imgUrl = esUrlSegura(p.imagen) ? p.imagen : fallbackImg;
+      const precioNum = Number.isFinite(Number(p.precio)) ? Number(p.precio) : 0;
       return `
         <article class="tienda-card" data-idx="${i}">
-          <div class="tienda-img" onclick="abrirImagen('${imgUrl.replace(/'/g, "\\'")}', '${nombreSafe.replace(/'/g, "\\'")}')">
-            <img src="${imgUrl}" alt="${nombreSafe}"
+          <div class="tienda-img" data-img="${escaparHTML(imgUrl)}" data-nombre="${nombreSafe}">
+            <img src="${escaparHTML(imgUrl)}" alt="${nombreSafe}"
                  width="200" height="200" loading="lazy" decoding="async"
                  onerror="this.onerror=null;this.src='https://placehold.co/300x300/d9821b/ffffff?text=Producto'">
           </div>
@@ -1705,10 +1754,15 @@
 
   if (productsGrid) {
     productsGrid.addEventListener('click', (e) => {
+      const imgBox = e.target.closest('.tienda-img');
+      if (imgBox) {
+        abrirImagen(imgBox.dataset.img || '', imgBox.dataset.nombre || '');
+        return;
+      }
       const btn = e.target.closest('[data-add]');
       if (!btn) return;
       const idx = Number(btn.dataset.add);
-      const p = productosTienda[idx];
+      const p = productosFiltradosActuales[idx];
       if (!p) return;
       agregarProductoTienda(p, btn);
     });
@@ -1718,7 +1772,7 @@
     const precioNum = Number(p.precio) || 0;
     if (precioNum <= 0) { mostrarToast('Producto sin precio válido.'); return; }
 
-    const existente = carrito.find(it => it.tipoItem === 'tienda' && it.id === p.id);
+    const existente = carrito.find(it => it.tipoItem === 'tienda' && it.id === p.id && it.nombreBase === p.nombre);
     if (existente) {
       existente.cantidad = (existente.cantidad || 1) + 1;
     } else {
@@ -1727,7 +1781,7 @@
         id: p.id,
         nombreBase: p.nombre,
         categoria: p.categoria || 'Tienda',
-        imagen: p.imagen || '',
+        imagen: esUrlSegura(p.imagen) ? p.imagen : '',
         precio: precioNum,
         cantidad: 1
       });
@@ -1773,21 +1827,24 @@
   }
 
   // ===== MODAL IMAGEN =====
-  window.abrirImagen = function (src, nombre) {
+  function abrirImagen(src, nombre) {
     if (!imageModal) return;
-    modalImage.src = src;
+    const segura = esUrlSegura(src) ? src : 'https://placehold.co/400x400/d9821b/ffffff?text=Producto';
+    modalImage.src = segura;
     modalImage.alt = nombre || 'Producto';
     modalImageName.textContent = nombre || '';
     imageModal.classList.remove('hidden');
     imageModal.classList.add('flex');
     document.body.classList.add('no-scroll');
-  };
-  window.cerrarImagen = function () {
+  }
+  function cerrarImagen() {
     if (!imageModal) return;
     imageModal.classList.add('hidden');
     imageModal.classList.remove('flex');
     document.body.classList.remove('no-scroll');
-  };
+  }
+  if (btnCerrarImagen) btnCerrarImagen.addEventListener('click', cerrarImagen);
+  if (imageModal) imageModal.addEventListener('click', (e) => { if (e.target === imageModal) cerrarImagen(); });
 
   // ===== MENSAJE WHATSAPP / SMS =====
   function construirMensaje() {
@@ -1872,8 +1929,9 @@
   const btnTutCerrar = $('btnTutCerrar');
   const btnAbrirTutorial = $('btnAbrirTutorial');
 
-  if (tutAvatarModal) tutAvatarModal.src = AVATAR_TUTORIAL_URL;
-  if (tutAvatarCoach) tutAvatarCoach.src = AVATAR_TUTORIAL_URL;
+  const avatarSeguro = esUrlSegura(AVATAR_TUTORIAL_URL) ? AVATAR_TUTORIAL_URL : PIZZA_BASE_URL;
+  if (tutAvatarModal) tutAvatarModal.src = avatarSeguro;
+  if (tutAvatarCoach) tutAvatarCoach.src = avatarSeguro;
 
   const pasosTutorial = [
     {
@@ -1997,6 +2055,3 @@
 </script>
 </body>
 </html>
-```[cite: 1]
-
-Recuerda actualizar `CACHE_NAME` en tu `sw.js` (por ejemplo a `'curazao-tienda-v6'`) al subir este archivo a GitHub para forzar la actualización en los dispositivos que ya visitaron la web[cite: 3].
