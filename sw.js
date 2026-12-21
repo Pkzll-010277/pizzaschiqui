@@ -3,7 +3,8 @@ const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  'https://i.postimg.cc/Fssr6b0Z/pizza-base.png'
+  'https://i.postimg.cc/Fssr6b0Z/pizza-base.png',
+  'https://i.postimg.cc/FRXxq01z/avatar-tutorial-pizzeria.png'
 ];
 
 self.addEventListener('install', (event) => {
