@@ -282,7 +282,7 @@
     background:var(--red);color:#fff;border-color:var(--red-2);
   }
 
-  /* ===== TUTORIAL GUIADO ===== */
+  /* ===== TUTORIAL GUIADO EN ESQUINA ===== */
   #tutorialModal{
     position:fixed;inset:0;z-index:80;
     background:rgba(0,0,0,.72);backdrop-filter:blur(4px);
@@ -301,24 +301,41 @@
   #tutorialModal.visible #tutorialCard{transform:scale(1)}
 
   #tutorialCoach{
-    position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);
-    z-index:85;width:calc(100% - 24px);max-width:420px;
+    position:fixed;right:14px;bottom:14px;left:auto;
+    transform:translateY(140%);
+    z-index:85;width:min(360px,calc(100vw - 28px));
     background:var(--panel);border:2px solid var(--red);
-    border-radius:20px;padding:.9rem;
-    box-shadow:0 18px 40px rgba(0,0,0,.45);
-    display:flex;align-items:flex-start;gap:.75rem;
+    border-radius:22px 22px 8px 22px;padding:.85rem;
+    box-shadow:0 18px 42px rgba(0,0,0,.45);
+    display:flex;flex-direction:column;gap:.65rem;
     pointer-events:none;
-    transition:transform .35s cubic-bezier(.22,1,.36,1);
+    transition:transform .35s cubic-bezier(.22,1,.36,1), left .25s ease, right .25s ease, border-radius .25s ease;
   }
-  #tutorialCoach.visible{transform:translateX(-50%) translateY(0);pointer-events:auto}
+  #tutorialCoach.visible{transform:translateY(0);pointer-events:auto}
+  #tutorialCoach.lado-izq{
+    left:16px;right:auto;
+    border-radius:22px 22px 22px 8px;
+  }
   @media(max-width:1023px){
-    body.tiene-barra #tutorialCoach.visible{bottom:92px}
+    body.tiene-barra #tutorialCoach.visible{
+      bottom:90px;right:10px;left:auto;
+      width:min(330px,calc(100vw - 20px));
+    }
+    body.tiene-barra #tutorialCoach.lado-izq{
+      left:10px;right:auto;
+    }
   }
 
+  .coach-header{display:flex;align-items:center;gap:.65rem}
   .coach-avatar{
-    width:64px;height:64px;border-radius:50%;
-    object-fit:cover;border:2px solid var(--yellow);
-    background:var(--panel-2);flex-shrink:0;
+    width:58px;height:58px;border-radius:9999px;
+    object-fit:cover;object-position:top center;
+    border:2px solid var(--yellow);background:#fff;flex-shrink:0;
+  }
+  .coach-bubble{
+    background:var(--panel-2);border:1px solid var(--line);
+    border-radius:14px;padding:.65rem .75rem;
+    font-size:.78rem;line-height:1.38;font-weight:500;
   }
   .tutorial-highlight{
     position:relative;z-index:45;
@@ -686,12 +703,12 @@
 <div id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutTitulo">
   <div id="tutorialCard">
     <img id="tutAvatarModal" src="" alt="Guía Pizzas Curazao"
-         class="w-24 h-24 rounded-full mx-auto object-cover border-4 mb-3 shadow-lg"
-         style="border-color:var(--yellow); background:var(--panel-2)"
+         class="w-24 h-24 rounded-full mx-auto object-cover object-top border-4 mb-3 shadow-lg"
+         style="border-color:var(--yellow); background:#fff"
          onerror="this.onerror=null;this.src='https://i.postimg.cc/Fssr6b0Z/pizza-base.png'">
     <h3 id="tutTitulo" class="font-display text-2xl tracking-wide">¡Hola! Bienvenido</h3>
     <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--muted)">
-      Soy tu guía en <strong>Pizzas Curazao</strong>. ¿Quieres un recorrido rápido para aprender a armar tu pedido y enviarlo por WhatsApp o SMS?
+      Soy Sofía de <strong>Pizzas Curazao</strong>. ¿Quieres un recorrido rápido en esquina para aprender a armar tu pedido y enviarlo por WhatsApp o SMS?
     </p>
     <div class="mt-4 flex flex-col gap-2">
       <button id="btnTutSi" type="button" class="w-full cta-red text-white font-extrabold py-2.5 rounded-xl text-sm btn-touch">
@@ -705,26 +722,32 @@
   </div>
 </div>
 
-<!-- TARJETA FLOTANTE PASO A PASO -->
+<!-- TARJETA FLOTANTE EN ESQUINA -->
 <div id="tutorialCoach" role="status" aria-live="polite">
-  <img id="tutAvatarCoach" src="" alt="Guía"
-       class="coach-avatar"
-       onerror="this.onerror=null;this.src='https://i.postimg.cc/Fssr6b0Z/pizza-base.png'">
-  <div class="flex-1 min-w-0">
-    <div class="flex items-center justify-between gap-2">
-      <span id="tutPasoLabel" class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--red)">Paso 1 de 5</span>
-      <button id="btnTutCerrar" type="button" class="text-xs opacity-70 hover:opacity-100" aria-label="Cerrar tutorial">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+  <div class="coach-header">
+    <img id="tutAvatarCoach" src="" alt="Guía Pizzas Curazao"
+         class="coach-avatar"
+         onerror="this.onerror=null;this.src='https://i.postimg.cc/Fssr6b0Z/pizza-base.png'">
+    <div class="min-w-0 flex-1">
+      <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--red)">
+        Sofía · <span id="tutPasoLabel">Paso 1 de 5</span>
+      </div>
+      <div class="text-xs font-bold truncate" style="color:var(--muted)">Guía rápida Curazao</div>
     </div>
-    <p id="tutTexto" class="text-xs leading-snug mt-1 font-medium"></p>
-    <div class="mt-2.5 flex items-center justify-between gap-2">
-      <button id="btnTutAnterior" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border"
-              style="border-color:var(--line); color:var(--muted)">Atrás</button>
-      <button id="btnTutSiguiente" type="button" class="text-[11px] font-extrabold px-3.5 py-1.5 rounded-lg text-white cta-red">
-        Siguiente
-      </button>
-    </div>
+    <button id="btnTutCerrar" type="button" class="w-8 h-8 rounded-full border flex items-center justify-center text-xs opacity-80 hover:opacity-100"
+            style="border-color:var(--line)" aria-label="Cerrar tutorial">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+  <div class="coach-bubble">
+    <p id="tutTexto"></p>
+  </div>
+  <div class="flex items-center justify-between gap-2">
+    <button id="btnTutAnterior" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg border"
+            style="border-color:var(--line);color:var(--muted)">Atrás</button>
+    <button id="btnTutSiguiente" type="button" class="text-[11px] font-extrabold px-3.5 py-1.5 rounded-lg text-white cta-red">
+      Siguiente
+    </button>
   </div>
 </div>
 
@@ -1911,10 +1934,9 @@
   btnSMSDesktop.addEventListener('click', enviarPorSMS);
   btnSheetSMS.addEventListener('click', () => { enviarPorSMS(); });
 
-  // ===== TUTORIAL GUIADO (PRIMERA VISITA) =====
+  // ===== TUTORIAL GUIADO EN ESQUINA (PRIMERA VISITA) =====
   const TUTORIAL_KEY = 'curazao_tutorial_visto_v1';
-  // 👇 Reemplaza este enlace con el de Postimages de tu muchacha con el logo de Pizzas Curazao
-  const AVATAR_TUTORIAL_URL = 'https://i.postimg.cc/Fssr6b0Z/pizza-base.png';
+  const AVATAR_TUTORIAL_URL = 'https://i.postimg.cc/FRXxq01z/avatar-tutorial-pizzeria.png';
 
   const tutorialModal = $('tutorialModal');
   const tutorialCoach = $('tutorialCoach');
@@ -1951,8 +1973,9 @@
       texto: 'En la Tienda El Resolvito puedes añadir alimentos, aseo o bebidas al mismo pedido de tus pizzas.'
     },
     {
-      selector: esMobile() ? '#barraPedido' : '.order-card',
-      texto: 'Cuando termines, revisa tu pedido, llena tu dirección y envíalo por WhatsApp o por SMS si no tienes datos.'
+      selector: () => (esMobile() ? '#barraPedido' : '.order-card'),
+      texto: 'Cuando termines, revisa tu pedido, llena tu dirección y envíalo por WhatsApp o por SMS si no tienes datos.',
+      moverIzquierdaEnDesktop: true
     }
   ];
 
@@ -1974,7 +1997,11 @@
     limpiarResaltado();
     pasoActualTut = idx;
     const paso = pasosTutorial[idx];
-    const target = document.querySelector(paso.selector);
+    const selectorResuelto = typeof paso.selector === 'function' ? paso.selector() : paso.selector;
+    const target = document.querySelector(selectorResuelto);
+
+    const usarIzquierda = !esMobile() && !!paso.moverIzquierdaEnDesktop;
+    tutorialCoach.classList.toggle('lado-izq', usarIzquierda);
 
     tutPasoLabel.textContent = `Paso ${idx + 1} de ${pasosTutorial.length}`;
     tutTexto.textContent = paso.texto;
@@ -1996,6 +2023,7 @@
 
   function cerrarTutorial() {
     limpiarResaltado();
+    tutorialCoach.classList.remove('lado-izq');
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.remove('visible');
     marcarTutorialVisto();
@@ -2014,6 +2042,7 @@
   if (btnAbrirTutorial) {
     btnAbrirTutorial.addEventListener('click', () => {
       limpiarResaltado();
+      tutorialCoach.classList.remove('lado-izq');
       tutorialCoach.classList.remove('visible');
       tutorialModal.classList.add('visible');
     });
@@ -2044,6 +2073,7 @@
     resizeTimer = setTimeout(() => {
       actualizarPizzaVisual(false);
       if (!esMobile() && sheetAbierto) cerrarSheet();
+      if (tutorialCoach.classList.contains('visible')) mostrarPasoTutorial(pasoActualTut);
     }, 150);
   });
 
