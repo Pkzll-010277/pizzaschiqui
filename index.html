@@ -1,1228 +1,1117 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Pizzas Curazao | La variedad existe</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --rojo: #d91414;
-            --rojo-oscuro: #9e0b0b;
-            --amarillo: #ffde00;
-            --crema: #fff8e7;
-            --madera: #6e3b1e;
-            --texto: #2b1810;
-        }
-        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background-color: var(--crema); color: var(--texto); overflow-x: hidden; }
-        .font-lilita { font-family: 'Lilita One', cursive; }
-        .logo-text-stroke { -webkit-text-stroke: 1.5px #000; text-shadow: 2px 2px 0 #fff; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pizzas Curazao | La variedad existe</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+    --bg:#0a0f1a; --bg-2:#0e1524; --panel:#121a2b; --panel-2:#182238;
+    --line:rgba(255,255,255,.08); --txt:#eef2ff; --muted:#93a0b8;
+    --red:#e11d2e; --red-2:#b3121f; --yellow:#ffde00; --crema:#fff8e7; --madera:#6e3b1e; --texto:#2b1810;
+  }
+  *{box-sizing:border-box;font-family:'Inter',sans-serif}
+  body{background:var(--bg);color:var(--txt);overflow-x:hidden}
+  .font-display{font-family:'Anton',sans-serif;letter-spacing:.02em}
 
-        .mesa-escenario {
-            position: relative;
-            background:
-                linear-gradient(rgba(40, 18, 5, 0.35), rgba(40, 18, 5, 0.45)),
-                url('https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-            border: 8px solid #3b1b08;
-            box-shadow: inset 0 10px 40px rgba(0,0,0,0.6), 0 12px 25px rgba(0,0,0,0.3);
-            user-select: none;
-        }
-        .pizza-wrapper {
-            position: relative; display: flex; justify-content: center; align-items: center;
-            transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
-            transform-style: preserve-3d;
-        }
-        .pizza-wrapper::after {
-            content: ''; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
-            width: 95%; height: 26px;
-            background: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 70%);
-            border-radius: 50%; z-index: -1;
-        }
-        .pizza-item {
-            position: relative; overflow: hidden;
-            box-shadow: 0 14px 32px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.4);
-            background-color: transparent;
-            transition: width 0.4s ease, height 0.4s ease, border-radius 0.4s ease;
-        }
-        .pizza-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.0); pointer-events: none; }
-        .pizza-item:hover img { animation: giroLento 18s linear infinite; }
-        @keyframes giroLento { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .pizza-redonda { border-radius: 50%; }
-        .pizza-rectangular { border-radius: 12px; }
+  /* Hero y secciones */
+  .hero-bg{
+    position:relative;
+    background:
+      radial-gradient(1200px 600px at 75% 30%, rgba(225,29,46,.18), transparent 60%),
+      radial-gradient(900px 500px at 20% 80%, rgba(255,222,0,.08), transparent 60%),
+      linear-gradient(180deg,#0b1220 0%, #0a0f1a 100%);
+    overflow:hidden;
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:22px 22px;opacity:.35;pointer-events:none;
+  }
 
-        #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
+  /* Scroll cue animado */
+  @keyframes bounceCue{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(6px);opacity:1}}
+  .scroll-cue{animation:bounceCue 1.6s ease-in-out infinite}
 
-        .chips-scroll {
-            display: flex; gap: 0.5rem; overflow-x: auto; flex-wrap: nowrap;
-            -webkit-overflow-scrolling: touch; scrollbar-width: none;
-            padding-bottom: 2px;
-        }
-        .chips-scroll::-webkit-scrollbar { display: none; }
-        .chips-scroll > * { flex: 0 0 auto; }
-        @media (min-width: 768px) {
-            .chips-scroll { flex-wrap: wrap; overflow-x: visible; }
-        }
+  /* Fade en bordes para indicar scroll horizontal */
+  .fade-edge{position:relative}
+  .fade-edge::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:40px;
+    background:linear-gradient(to left, var(--bg), transparent);pointer-events:none;
+  }
 
-        .tira-scroll {
-            display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px;
-        }
-        .tira-scroll::-webkit-scrollbar { display: none; }
-        .tira-scroll > * { flex: 0 0 42%; scroll-snap-align: start; }
-        @media (min-width: 640px) { .tira-scroll > * { flex: 0 0 30%; } }
-        @media (min-width: 1024px) {
-            .tira-scroll { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow-x: visible; }
-            .tira-scroll > * { flex: initial; }
-        }
+  /* Mesa */
+  .mesa-escenario{
+    position:relative;
+    background:
+      linear-gradient(rgba(5,8,14,.55), rgba(5,8,14,.65)),
+      url('https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    border:1px solid var(--line);
+    box-shadow: inset 0 10px 40px rgba(0,0,0,.6), 0 12px 25px rgba(0,0,0,.35);
+    user-select:none;
+  }
+  .pizza-wrapper{
+    position:relative;display:flex;justify-content:center;align-items:center;
+    transition:transform .45s cubic-bezier(.25,1,.5,1), opacity .4s ease;
+  }
+  .pizza-wrapper::after{
+    content:"";position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+    width:95%;height:26px;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.8) 0%, rgba(0,0,0,0) 70%);
+    border-radius:50%;z-index:-1;
+  }
+  .pizza-item{
+    position:relative;overflow:hidden;
+    box-shadow:0 14px 32px rgba(0,0,0,.65), 0 4px 10px rgba(0,0,0,.4);
+    background:transparent;
+    transition:width .4s ease, height .4s ease, border-radius .4s ease;
+  }
+  .pizza-item img{width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+  .pizza-item:hover img{animation:giroLento 18s linear infinite}
+  @keyframes giroLento{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .pizza-redonda{border-radius:50%}
+  .pizza-rectangular{border-radius:12px}
 
-        #barraPedido { padding-bottom: env(safe-area-inset-bottom, 0); }
-        body.tiene-barra { padding-bottom: 96px; }
-        @media (min-width: 768px) { body.tiene-barra { padding-bottom: 0; } }
+  /* Fly to cart animation */
+  .fly-item{
+    position:fixed;z-index:9999;pointer-events:none;border-radius:50%;
+    transition:all .7s cubic-bezier(.25,1,.5,1);
+  }
 
-        #bottomSheet { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-        #bottomSheet .sheet-body { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-        .no-scroll { overflow: hidden; }
+  /* Toast */
+  #toast{transition:opacity .3s ease, transform .3s ease}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
 
-        @keyframes pulsoBarra {
-            0% { transform: scale(1); }
-            40% { transform: scale(1.06); }
-            100% { transform: scale(1); }
-        }
-        .pulso { animation: pulsoBarra 0.45s ease; }
+  /* Chips y tiras con fade */
+  .chips-scroll{
+    display:flex;gap:.5rem;overflow-x:auto;flex-wrap:nowrap;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;position:relative;
+  }
+  .chips-scroll::-webkit-scrollbar{display:none}
+  .chips-scroll > *{flex:0 0 auto}
+  @media(min-width:768px){.chips-scroll{flex-wrap:wrap;overflow-x:visible}}
 
-        .btn-touch { min-height: 44px; touch-action: manipulation; }
+  .tira-scroll{
+    display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;position:relative;
+  }
+  .tira-scroll::-webkit-scrollbar{display:none}
+  .tira-scroll > *{flex:0 0 42%;scroll-snap-align:start}
+  @media(min-width:640px){.tira-scroll > *{flex:0 0 30%}}
+  @media(min-width:1024px){
+    .tira-scroll{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow-x:visible}
+    .tira-scroll > *{flex:initial}
+  }
 
-        /* Inputs del formulario de entrega */
-        .input-entrega {
-            width: 100%;
-            padding: 0.65rem 0.85rem;
-            border: 2px solid #e2d1b3;
-            border-radius: 0.75rem;
-            background: #fff;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #2b1810;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .input-entrega:focus {
-            border-color: #d91414;
-            box-shadow: 0 0 0 3px rgba(217, 20, 20, 0.15);
-        }
-        .input-entrega::placeholder { color: #a8a29e; font-weight: 500; }
+  #barraPedido{padding-bottom:env(safe-area-inset-bottom,0)}
+  body.tiene-barra{padding-bottom:96px}
+  @media(min-width:768px){body.tiene-barra{padding-bottom:0}}
 
-        @media (prefers-reduced-motion: reduce) {
-            .pizza-item:hover img { animation: none; }
-            #bottomSheet { transition: none; }
-            .pulso { animation: none; }
-        }
-    </style>
+  #bottomSheet{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+  #bottomSheet .sheet-body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .no-scroll{overflow:hidden}
+
+  @keyframes pulsoBarra{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .pulso{animation:pulsoBarra .45s ease}
+
+  .btn-touch{min-height:44px;touch-action:manipulation}
+
+  .input-entrega{
+    width:100%;padding:.7rem .9rem;border:1px solid rgba(255,255,255,.12);
+    border-radius:.75rem;background:rgba(255,255,255,.04);
+    font-size:.95rem;font-weight:600;color:#eef2ff;outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .input-entrega:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,46,.2);background:rgba(255,255,255,.06)}
+  .input-entrega::placeholder{color:#7f8aa3;font-weight:500}
+
+  /* Tarjeta flotante "Your order" */
+  .order-card{
+    background:linear-gradient(180deg, rgba(24,34,56,.95), rgba(14,21,36,.98));
+    border:1px solid var(--line);
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+    backdrop-filter:blur(10px);
+  }
+  .order-item{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .cta-red{
+    background:linear-gradient(180deg, #f2283b, #d91424);
+    box-shadow:0 10px 30px rgba(225,29,46,.35), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .cta-red:active{transform:translateY(1px)}
+
+  /* Badge de envío gratis / ahorro */
+  .badge-ahorro{
+    background:linear-gradient(90deg, rgba(255,222,0,.15), rgba(255,222,0,.05));
+    border:1px solid rgba(255,222,0,.3);color:#ffde00;
+  }
+
+  /* Indicador de sección activa en el nav */
+  .nav-link{position:relative;padding-bottom:2px}
+  .nav-link.active{color:#fff}
+  .nav-link.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--red);border-radius:2px}
+
+  @media(prefers-reduced-motion:reduce){
+    .pizza-item:hover img{animation:none}
+    #bottomSheet{transition:none}
+    .pulso{animation:none}
+    .scroll-cue{animation:none}
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col tiene-barra">
 
-    <!-- CABECERA -->
-    <header class="bg-gradient-to-br from-[#ffde00] to-[#ffb700] border-b-[6px] border-[#d91414] px-[5%] py-4 flex flex-wrap justify-between items-center gap-4 shadow-lg">
-        <div class="flex items-center gap-3">
-            <div class="bg-[#d91414] text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xl sm:text-2xl border-[3px] border-white shadow-[2px_2px_0_#000]">
-                <i class="fa-solid fa-pizza-slice"></i>
-            </div>
-            <div>
-                <h1 class="font-lilita text-2xl sm:text-3xl md:text-4xl text-[#d91414] logo-text-stroke leading-none tracking-wide">PIZZAS CURAZAO</h1>
-                <p class="font-extrabold italic text-black text-xs sm:text-sm">Con el mismo cariño del primer día</p>
-            </div>
-        </div>
-        <div class="hidden md:block bg-[#d91414] text-white px-5 py-2 rounded-full font-extrabold italic border-2 border-dashed border-[#ffde00] shadow-[3px_3px_0_#000] text-sm">
-            ¡Entrega en bicicleta! • Habana Vieja
-        </div>
-    </header>
+<!-- NAV -->
+<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0f1a]/85 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-3">
+      <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f2283b] to-[#b3121f] flex items-center justify-center shadow-[0_6px_18px_rgba(225,29,46,.45)]">
+        <i class="fa-solid fa-pizza-slice text-white text-sm"></i>
+      </span>
+      <span class="font-display text-lg sm:text-xl tracking-wide">PIZZAS <span class="text-[#ffde00]">CURAZAO</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300 font-medium">
+      <a href="#mesa" class="nav-link hover:text-white transition">Nuestra carta</a>
+      <a href="#mesa" class="nav-link hover:text-white transition">Armar pedido</a>
+      <a href="#contacto" class="nav-link hover:text-white transition">Contacto</a>
+    </nav>
+    <a href="tel:+5358613845" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition">
+      <i class="fa-solid fa-phone text-[#ffde00]"></i> 58613845
+    </a>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <section class="relative overflow-hidden bg-[#2b1810] text-white">
-        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=80" alt="Pizza artesanal caliente" class="absolute inset-0 w-full h-full object-cover opacity-35 scale-105">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#2b1810]/95 via-[#2b1810]/75 to-[#d91414]/40"></div>
-        <div class="relative max-w-6xl mx-auto px-5 py-10 sm:py-14 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="max-w-xl text-center md:text-left">
-                <span class="inline-flex items-center gap-2 bg-[#ffde00] text-[#2b1810] px-4 py-1.5 rounded-full font-extrabold text-xs md:text-sm uppercase tracking-wider shadow-md mb-4">
-                    <i class="fa-solid fa-bicycle text-[#d91414]"></i> ¡Pide la tuya • Entrega en bicicleta!
-                </span>
-                <h2 class="font-lilita text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight tracking-wide drop-shadow-lg">
-                    El sabor de siempre, <span class="text-[#ffde00]">recién horneado</span>
-                </h2>
-                <p class="mt-4 text-sm sm:text-base md:text-lg text-amber-100/95 font-medium">
-                    Desde la pequeña de 18 cm hasta la gigante rectangular de 47 × 66 cm. Calidad, queso derretido y el mismo cariño del primer día en Habana Vieja.
-                </p>
-                <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-3">
-                    <a href="#mesa" class="btn-touch bg-[#d91414] hover:bg-[#eb1c1c] text-white font-extrabold px-6 sm:px-7 py-3 rounded-full shadow-[0_5px_0_#9e0b0b] active:translate-y-1 transition flex items-center gap-2">
-                        <i class="fa-solid fa-utensils"></i> Armar mi pedido
-                    </a>
-                    <a href="tel:+5358613845" class="btn-touch bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border-2 border-[#ffde00] font-extrabold px-6 py-3 rounded-full transition flex items-center gap-2">
-                        <i class="fa-solid fa-phone text-[#ffde00]"></i> 58613845
-                    </a>
-                </div>
-            </div>
-            <div class="hidden md:flex flex-col items-center">
-                <div class="w-64 h-64 rounded-full overflow-hidden border-[6px] border-[#ffde00] shadow-[0_20px_50px_rgba(0,0,0,0.7)] rotate-3 hover:rotate-0 transition duration-500">
-                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80" alt="Pizza Curazao" class="w-full h-full object-cover scale-115">
-                </div>
-                <span class="mt-3 bg-[#d91414] text-white px-4 py-1 rounded-full font-extrabold text-sm shadow-lg border border-white/40">Desde $500</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONSTRUCTOR -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
-        <div class="text-center mb-4 sm:mb-6">
-            <h2 class="font-lilita text-2xl sm:text-3xl md:text-4xl text-[#d91414] tracking-wide">Arma tu pedido en nuestra mesa</h2>
-            <p class="text-stone-600 font-semibold mt-1 text-sm sm:text-base">Desliza o usa las flechas. Puedes agregar varias pizzas.</p>
-        </div>
-
-        <!-- MESA -->
-        <div class="mesa-escenario relative h-[300px] sm:h-[380px] md:h-[490px] rounded-2xl flex flex-col justify-between items-center overflow-hidden" id="mesa">
-            <div class="absolute top-2 left-3 bg-black/60 text-[#ffde00] px-2.5 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-bold pointer-events-none z-10">
-                <i class="fa-solid fa-hand-pointer mr-1"></i> Desliza
-            </div>
-            <div class="absolute top-2 right-3 bg-white/95 text-[#2b1810] px-2.5 py-1 rounded-xl text-[11px] sm:text-xs md:text-sm font-extrabold pointer-events-none z-10 shadow" id="infoMedidas">
-                Tamaño: 18 cm
-            </div>
-
-            <div class="bg-[#fff8e7] border-[3px] border-[#d91414] rounded-xl px-3 sm:px-5 py-1.5 sm:py-2 mt-10 sm:mt-12 flex flex-wrap justify-center items-center gap-2 sm:gap-3 shadow-[4px_4px_0_rgba(0,0,0,0.5)] z-10 max-w-[92%]">
-                <span class="font-lilita text-base sm:text-xl md:text-2xl text-[#2b1810] truncate" id="tagNombre">Pizza Pequeña</span>
-                <span class="bg-[#e0cda7] px-2 py-0.5 rounded-lg font-bold text-xs sm:text-sm" id="tagMedida">18 cm</span>
-                <span class="bg-[#d91414] text-white font-extrabold text-base sm:text-xl px-2.5 sm:px-3.5 py-0.5 rounded-lg" id="tagPrecio">$500</span>
-            </div>
-
-            <div class="flex-1 w-full flex justify-center items-center relative">
-                <button class="absolute left-2 sm:left-3 md:left-5 w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#ffde00] text-[#d91414] border-[3px] border-[#d91414] text-lg flex items-center justify-center shadow-lg hover:bg-[#d91414] hover:text-[#ffde00] hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnPrev" title="Anterior pizza" aria-label="Pizza anterior">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-
-                <div class="pizza-wrapper" id="pizzaWrapper">
-                    <div class="pizza-item pizza-redonda" id="pizzaVisual">
-                        <img id="pizzaImg" src="https://i.postimg.cc/Fssr6b0Z/pizza-base.png" alt="Pizza artesanal" onerror="this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
-                    </div>
-                </div>
-
-                <button class="absolute right-2 sm:right-3 md:right-5 w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#ffde00] text-[#d91414] border-[3px] border-[#d91414] text-lg flex items-center justify-center shadow-lg hover:bg-[#d91414] hover:text-[#ffde00] hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnNext" title="Siguiente pizza" aria-label="Pizza siguiente">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
-
-            <div class="h-2 sm:h-4"></div>
-        </div>
-
-        <!-- SABORES -->
-        <div class="mt-4 sm:mt-6 bg-white/90 rounded-2xl p-3 sm:p-4 border-2 border-[#e2d1b3] shadow-sm">
-            <h3 class="font-lilita text-lg sm:text-xl text-[#2b1810] mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-fire-flame-curved text-[#d91414]"></i> Tipos de pizza
-            </h3>
-            <div class="chips-scroll" id="selectorSabores"></div>
-        </div>
-
-        <!-- AGREGOS -->
-        <div class="mt-3 sm:mt-4 bg-white/90 rounded-2xl p-3 sm:p-4 border-2 border-[#e2d1b3] shadow-sm">
-            <h3 class="font-lilita text-lg sm:text-xl text-[#2b1810] mb-1 flex items-center gap-2">
-                <i class="fa-solid fa-plus-circle text-[#d91414]"></i> Agregos Extra
-            </h3>
-            <p class="text-[11px] sm:text-xs text-stone-500 font-semibold mb-2">Los que ya incluye tu sabor aparecen bloqueados.</p>
-            <div class="chips-scroll" id="selectorAgregos"></div>
-        </div>
-
-        <!-- TIRA DE TAMAÑOS -->
-        <div class="tira-scroll mt-4 sm:mt-5" id="selectorTira"></div>
-
-        <!-- ACCIONES DESKTOP -->
-        <div class="hidden md:flex justify-center items-center gap-4 mt-6">
-            <button class="justify-center bg-[#d91414] hover:bg-[#eb1c1c] text-white font-extrabold px-7 py-3.5 rounded-full shadow-[0_6px_0_#9e0b0b] active:translate-y-1 active:shadow-[0_2px_0_#9e0b0b] transition flex items-center gap-2 cursor-pointer btn-touch" id="btnAgregar">
-                <i class="fa-solid fa-cart-plus"></i> Agregar esta pizza al pedido
-            </button>
-        </div>
-
-        <!-- RESUMEN DESKTOP -->
-        <section class="hidden md:block mt-8 bg-white rounded-2xl p-6 border-4 border-[#ffde00] shadow-md">
-            <h3 class="font-lilita text-2xl text-[#d91414] mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-receipt"></i> Tu pedido actual
-            </h3>
-            <ul class="divide-y divide-dashed divide-stone-300 mb-4" id="listaCarritoDesktop">
-                <li class="py-3 text-stone-500 text-center font-semibold">Aún no has agregado pizzas. ¡Elige tu favorita arriba!</li>
-            </ul>
-            <div class="flex justify-between items-center text-xl font-extrabold pt-3 border-t-[3px] border-[#2b1810] mb-4">
-                <span>Total a pagar:</span>
-                <span id="totalPagarDesktop" class="text-[#d91414]">$0</span>
-            </div>
-
-            <!-- Datos de entrega desktop -->
-            <div class="bg-[#fff8e7] rounded-xl p-4 border-2 border-[#e2d1b3]">
-                <h4 class="font-lilita text-lg text-[#2b1810] mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-[#d91414]"></i> Datos de entrega
-                </h4>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <input id="inputNombreDesktop" class="input-entrega" type="text" placeholder="Nombre (opcional)" autocomplete="name">
-                    <input id="inputDireccionDesktop" class="input-entrega" type="text" placeholder="Dirección de entrega *" autocomplete="street-address">
-                    <input id="inputTelefonoDesktop" class="input-entrega" type="tel" placeholder="Teléfono de contacto *" autocomplete="tel">
-                </div>
-                <button class="w-full mt-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3.5 rounded-full shadow-[0_5px_0_#128C7E] active:translate-y-1 active:shadow-[0_2px_0_#128C7E] transition flex items-center justify-center gap-2 btn-touch" id="btnWhatsAppDesktop">
-                    <i class="fa-brands fa-whatsapp text-xl"></i> Enviar pedido por WhatsApp
-                </button>
-            </div>
-        </section>
-    </main>
-
-    <!-- BARRA FIJA INFERIOR (MÓVIL) -->
-    <div id="barraPedido" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#2b1810] border-t-4 border-[#ffde00] px-3 pt-3 pb-3 shadow-[0_-8px_24px_rgba(0,0,0,0.35)]">
-        <div class="flex items-center gap-2">
-            <button id="btnVerPedido" class="relative flex-1 min-w-0 bg-[#fff8e7] hover:bg-white text-[#2b1810] rounded-xl px-3 py-2.5 text-left transition btn-touch">
-                <span class="block text-[11px] font-bold uppercase tracking-wide text-stone-500">Tu pedido</span>
-                <span class="block font-extrabold text-base leading-tight truncate" id="barraResumen">Vacío</span>
-                <span id="badgeCarrito" class="hidden absolute -top-2 -right-2 bg-[#d91414] text-white text-xs font-extrabold min-w-[22px] h-[22px] rounded-full flex items-center justify-center px-1 shadow border-2 border-white">0</span>
-            </button>
-            <button id="btnAgregarMobile" class="flex-1 min-w-0 bg-[#d91414] hover:bg-[#eb1c1c] text-white font-extrabold rounded-xl px-3 py-3 shadow-[0_4px_0_#9e0b0b] active:translate-y-0.5 active:shadow-[0_2px_0_#9e0b0b] transition flex items-center justify-center gap-2 btn-touch">
-                <i class="fa-solid fa-cart-plus"></i> <span class="truncate">Agregar pizza</span>
-            </button>
-        </div>
+<!-- HERO -->
+<section class="hero-bg">
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-6">
+      <div class="flex items-center gap-3 text-[11px] sm:text-xs font-bold tracking-[.22em] uppercase text-slate-400">
+        <span class="w-8 h-px bg-[#e11d2e]"></span>
+        Wood-fired pizza · Habana Vieja
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[.95] mt-4">
+        <span id="heroSabor" class="block">Margherita</span>
+        <span class="block text-slate-400 text-2xl sm:text-3xl lg:text-4xl mt-2 font-normal tracking-normal">recién horneada, entrega en bicicleta</span>
+      </h1>
+      <p class="mt-5 text-slate-300/90 max-w-xl text-sm sm:text-base leading-relaxed">
+        Desde la pequeña de 18 cm hasta la gigante rectangular de 47 × 66 cm. Queso derretido, ingredientes frescos y el mismo cariño del primer día.
+      </p>
+      <div id="heroTags" class="flex flex-wrap gap-2 mt-5"></div>
+      <div class="mt-7 flex flex-wrap items-center gap-4">
+        <button id="heroAddBtn" class="btn-touch cta-red text-white font-extrabold px-6 sm:px-7 py-3 rounded-xl flex items-center gap-2 transition">
+          <i class="fa-solid fa-cart-plus"></i> Agregar al pedido
+          <span id="heroPrecio" class="ml-1 bg-black/25 px-2 py-0.5 rounded-lg text-sm">$500</span>
+        </button>
+        <a href="#mesa" class="btn-touch inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-bold transition">
+          <i class="fa-solid fa-sliders text-[#ffde00]"></i> Personalizar
+        </a>
+      </div>
+      <div class="mt-8 flex items-center gap-4 text-sm text-slate-400">
+        <button id="heroPrev" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 flex items-center justify-center btn-touch" aria-label="Sabor anterior">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <span class="font-mono"><span id="heroIdx" class="text-white font-bold">01</span> / <span id="heroTotal">13</span></span>
+        <button id="heroNext" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 flex items-center justify-center btn-touch" aria-label="Siguiente sabor">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
     </div>
 
-    <!-- BOTTOM SHEET DEL PEDIDO -->
-    <div id="bottomSheetBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
-    <div id="bottomSheet" class="fixed left-0 right-0 bottom-0 z-50 md:hidden translate-y-full bg-[#fff8e7] rounded-t-3xl border-t-4 border-[#d91414] shadow-[0_-12px_40px_rgba(0,0,0,0.4)] flex flex-col max-h-[90vh]" role="dialog" aria-modal="true" aria-labelledby="sheetTitulo">
-        <div class="pt-2 pb-1 flex justify-center cursor-grab" id="sheetHandle">
-            <div class="w-12 h-1.5 rounded-full bg-stone-300"></div>
+    <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+      <div class="relative w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] lg:w-[460px] lg:h-[460px]">
+        <div class="absolute inset-0 rounded-full bg-[#e11d2e]/20 blur-3xl"></div>
+        <div class="relative w-full h-full rounded-full overflow-hidden border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,.7)]">
+          <img id="heroImg" src="https://i.postimg.cc/Fssr6b0Z/pizza-base.png" alt="Pizza" class="w-full h-full object-cover">
         </div>
-        <div class="px-4 pb-2 flex items-center justify-between border-b-2 border-dashed border-stone-300">
-            <h3 id="sheetTitulo" class="font-lilita text-xl text-[#d91414] flex items-center gap-2">
-                <i class="fa-solid fa-receipt"></i> Tu pedido
-            </h3>
-            <button id="btnCerrarSheet" class="w-9 h-9 rounded-full bg-white border-2 border-[#e2d1b3] flex items-center justify-center btn-touch" aria-label="Cerrar pedido">
-                <i class="fa-solid fa-xmark text-[#2b1810]"></i>
-            </button>
-        </div>
-        <div class="sheet-body flex-1 overflow-y-auto px-4 py-3">
-            <ul class="divide-y divide-dashed divide-stone-300" id="listaCarritoSheet">
-                <li class="py-4 text-stone-500 text-center font-semibold">Aún no has agregado pizzas.</li>
-            </ul>
+        <span class="absolute -top-2 left-6 text-3xl drop-shadow-lg">🍅</span>
+        <span class="absolute top-10 right-0 text-2xl drop-shadow-lg">🌿</span>
+        <span class="absolute bottom-8 -left-2 text-3xl drop-shadow-lg">🍄</span>
+        <span class="absolute bottom-0 right-10 text-2xl drop-shadow-lg">🧄</span>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll cue animado -->
+  <div class="relative flex justify-center pb-6 pointer-events-none">
+    <div class="scroll-cue flex flex-col items-center gap-1 text-slate-400 text-xs font-medium">
+      <span>Descubre más y arma tu pedido</span>
+      <i class="fa-solid fa-arrow-down text-[#ffde00]"></i>
+    </div>
+  </div>
+</section>
 
-            <!-- Datos de entrega móvil -->
-            <div class="mt-4 bg-white rounded-xl p-3 border-2 border-[#e2d1b3]">
-                <h4 class="font-lilita text-base text-[#2b1810] mb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-[#d91414]"></i> Datos de entrega
-                </h4>
-                <div class="flex flex-col gap-2">
-                    <input id="inputNombreSheet" class="input-entrega" type="text" placeholder="Nombre (opcional)" autocomplete="name">
-                    <input id="inputDireccionSheet" class="input-entrega" type="text" placeholder="Dirección de entrega *" autocomplete="street-address">
-                    <input id="inputTelefonoSheet" class="input-entrega" type="tel" placeholder="Teléfono de contacto *" autocomplete="tel">
-                </div>
-            </div>
+<!-- CONSTRUCTOR -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+
+    <div class="flex-1 min-w-0">
+      <div class="mb-4">
+        <h2 class="font-display text-2xl sm:text-3xl tracking-wide">Arma tu pedido</h2>
+        <p class="text-slate-400 text-sm mt-1">Desliza o usa las flechas. Puedes agregar varias pizzas.</p>
+      </div>
+
+      <!-- MESA -->
+      <div class="mesa-escenario relative h-[300px] sm:h-[380px] md:h-[460px] rounded-2xl flex flex-col justify-between items-center overflow-hidden" id="mesa">
+        <div class="absolute top-2 left-3 bg-black/60 text-[#ffde00] px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold pointer-events-none z-10">
+          <i class="fa-solid fa-hand-pointer mr-1"></i> Desliza
         </div>
-        <div class="px-4 pt-3 pb-4 border-t-[3px] border-[#2b1810] bg-white">
-            <div class="flex justify-between items-center text-lg font-extrabold mb-3">
-                <span>Total:</span>
-                <span id="totalPagarSheet" class="text-[#d91414] text-xl">$0</span>
-            </div>
-            <div class="flex flex-col gap-2">
-                <button id="btnSheetWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3.5 rounded-full shadow-[0_4px_0_#128C7E] active:translate-y-0.5 transition flex items-center justify-center gap-2 btn-touch">
-                    <i class="fa-brands fa-whatsapp text-xl"></i> Enviar pedido por WhatsApp
-                </button>
-                <button id="btnSheetSeguir" class="w-full bg-white hover:bg-amber-50 text-[#2b1810] border-2 border-[#e2d1b3] font-bold py-3 rounded-full transition btn-touch">
-                    <i class="fa-solid fa-plus mr-1"></i> Agregar otra pizza
-                </button>
-            </div>
+        <div class="absolute top-2 right-3 bg-white/95 text-[#2b1810] px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold pointer-events-none z-10 shadow" id="infoMedidas">
+          Tamaño: 18 cm
         </div>
+
+        <div class="bg-[#0e1524]/90 border border-white/15 rounded-xl px-3 sm:px-5 py-1.5 sm:py-2 mt-10 sm:mt-12 flex flex-wrap justify-center items-center gap-2 sm:gap-3 shadow-lg z-10 max-w-[92%]">
+          <span class="font-display text-base sm:text-xl text-white truncate" id="tagNombre">Pizza Pequeña</span>
+          <span class="bg-white/10 px-2 py-0.5 rounded-lg font-bold text-xs sm:text-sm text-slate-200" id="tagMedida">18 cm</span>
+          <span class="bg-[#e11d2e] text-white font-extrabold text-base sm:text-xl px-2.5 sm:px-3.5 py-0.5 rounded-lg" id="tagPrecio">$500</span>
+        </div>
+
+        <div class="flex-1 w-full flex justify-center items-center relative">
+          <button class="absolute left-2 sm:left-3 md:left-5 w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-lg flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnPrev" title="Anterior pizza" aria-label="Pizza anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="pizza-wrapper" id="pizzaWrapper">
+            <div class="pizza-item pizza-redonda" id="pizzaVisual">
+              <img id="pizzaImg" src="https://i.postimg.cc/Fssr6b0Z/pizza-base.png" alt="Pizza artesanal" onerror="this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
+            </div>
+          </div>
+          <button class="absolute right-2 sm:right-3 md:right-5 w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-lg flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnNext" title="Siguiente pizza" aria-label="Pizza siguiente">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="h-2 sm:h-4"></div>
+      </div>
+
+      <!-- SABORES -->
+      <div class="mt-4 sm:mt-6 bg-[#121a2b] rounded-2xl p-3 sm:p-4 border border-white/10">
+        <h3 class="font-display text-lg sm:text-xl mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-fire-flame-curved text-[#e11d2e]"></i> Tipos de pizza
+        </h3>
+        <div class="fade-edge">
+          <div class="chips-scroll" id="selectorSabores"></div>
+        </div>
+      </div>
+
+      <!-- AGREGOS -->
+      <div class="mt-3 sm:mt-4 bg-[#121a2b] rounded-2xl p-3 sm:p-4 border border-white/10">
+        <h3 class="font-display text-lg sm:text-xl mb-1 flex items-center gap-2">
+          <i class="fa-solid fa-plus-circle text-[#e11d2e]"></i> Agregos Extra
+        </h3>
+        <p class="text-[11px] sm:text-xs text-slate-400 font-semibold mb-2">Los que ya incluye tu sabor aparecen bloqueados.</p>
+        <div class="fade-edge">
+          <div class="chips-scroll" id="selectorAgregos"></div>
+        </div>
+      </div>
+
+      <!-- TIRA DE TAMAÑOS -->
+      <div class="fade-edge mt-4 sm:mt-5">
+        <div class="tira-scroll" id="selectorTira"></div>
+      </div>
+
+      <div class="hidden lg:flex justify-start items-center gap-4 mt-6">
+        <button class="justify-center cta-red text-white font-extrabold px-7 py-3.5 rounded-xl active:translate-y-0.5 transition flex items-center gap-2 cursor-pointer btn-touch" id="btnAgregar">
+          <i class="fa-solid fa-cart-plus"></i> Agregar esta pizza al pedido
+        </button>
+      </div>
     </div>
 
-    <!-- TOAST -->
-    <div id="toast" role="status" aria-live="polite" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 bg-[#2b1810] text-white px-5 py-3 rounded-full font-bold shadow-2xl border-2 border-[#ffde00] opacity-0 pointer-events-none z-[60] flex items-center gap-2 max-w-[90vw]">
-        <i class="fa-solid fa-circle-info text-[#ffde00]"></i>
-        <span id="toastMsg" class="truncate">Mensaje</span>
-        <button id="toastAccion" class="hidden ml-1 bg-[#ffde00] text-[#2b1810] font-extrabold px-3 py-1 rounded-full text-xs">Ver pedido</button>
+    <!-- Tarjeta flotante "Your order" (desktop) -->
+    <aside class="hidden lg:block w-[380px] shrink-0 sticky top-24">
+      <div class="order-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-xl">Tu pedido</h3>
+          <span class="text-xs text-slate-400" id="desktopCantidad">0 ítems</span>
+        </div>
+
+        <!-- Barra de progreso de envío gratis -->
+        <div id="envioGratisBox" class="hidden mb-3">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-400">Envío gratis</span>
+            <span id="envioGratisTexto" class="text-[#ffde00] font-bold">$0 / $3,000</span>
+          </div>
+          <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+            <div id="envioGratisBar" class="h-full bg-gradient-to-r from-[#ffde00] to-[#f2283b] transition-all duration-500" style="width:0%"></div>
+          </div>
+        </div>
+
+        <ul class="space-y-2 max-h-[260px] overflow-y-auto pr-1" id="listaCarritoDesktop">
+          <li class="text-slate-400 text-sm text-center py-6">Aún no has agregado pizzas.</li>
+        </ul>
+
+        <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+          <span class="text-sm text-slate-400 font-semibold">Total</span>
+          <span id="totalPagarDesktop" class="font-display text-2xl text-white">$0</span>
+        </div>
+
+        <div class="mt-4 space-y-2">
+          <input id="inputNombreDesktop" class="input-entrega" type="text" placeholder="Nombre (opcional)" autocomplete="name">
+          <input id="inputDireccionDesktop" class="input-entrega" type="text" placeholder="Dirección de entrega *" autocomplete="street-address">
+          <input id="inputTelefonoDesktop" class="input-entrega" type="tel" placeholder="Teléfono de contacto *" autocomplete="tel">
+        </div>
+
+        <button id="btnWhatsAppDesktop" class="w-full mt-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3 rounded-xl transition flex items-center justify-center gap-2 btn-touch">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- BARRA FIJA INFERIOR (MÓVIL) -->
+<div id="barraPedido" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0a0f1a] border-t border-white/10 px-3 pt-3 pb-3 shadow-[0_-8px_24px_rgba(0,0,0,.55)]">
+  <div class="flex items-center gap-2">
+    <button id="btnVerPedido" class="relative flex-1 min-w-0 bg-white/5 hover:bg-white/10 text-white rounded-xl px-3 py-2.5 text-left transition btn-touch border border-white/10">
+      <span class="block text-[11px] font-bold uppercase tracking-wide text-slate-400">Tu pedido</span>
+      <span class="block font-extrabold text-base leading-tight truncate" id="barraResumen">Vacío</span>
+      <span id="badgeCarrito" class="hidden absolute -top-2 -right-2 bg-[#e11d2e] text-white text-xs font-extrabold min-w-[22px] h-[22px] rounded-full flex items-center justify-center px-1 shadow border-2 border-[#0a0f1a]">0</span>
+    </button>
+    <button id="btnAgregarMobile" class="flex-1 min-w-0 cta-red text-white font-extrabold rounded-xl px-3 py-3 transition flex items-center justify-center gap-2 btn-touch">
+      <i class="fa-solid fa-cart-plus"></i> <span class="truncate">Agregar pizza</span>
+    </button>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET -->
+<div id="bottomSheetBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+<div id="bottomSheet" class="fixed left-0 right-0 bottom-0 z-50 lg:hidden translate-y-full bg-[#0e1524] rounded-t-3xl border-t border-white/10 shadow-[0_-12px_40px_rgba(0,0,0,.6)] flex flex-col max-h-[90vh]" role="dialog" aria-modal="true" aria-labelledby="sheetTitulo">
+  <div class="pt-2 pb-1 flex justify-center cursor-grab" id="sheetHandle">
+    <div class="w-12 h-1.5 rounded-full bg-white/20"></div>
+  </div>
+  <div class="px-4 pb-2 flex items-center justify-between border-b border-white/10">
+    <h3 id="sheetTitulo" class="font-display text-xl flex items-center gap-2">
+      <i class="fa-solid fa-receipt text-[#e11d2e]"></i> Tu pedido
+    </h3>
+    <button id="btnCerrarSheet" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center btn-touch" aria-label="Cerrar pedido">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="sheet-body flex-1 overflow-y-auto px-4 py-3">
+    <ul class="space-y-2" id="listaCarritoSheet">
+      <li class="py-4 text-slate-400 text-center font-semibold text-sm">Aún no has agregado pizzas.</li>
+    </ul>
+
+    <div class="mt-4 bg-[#121a2b] rounded-xl p-3 border border-white/10">
+      <h4 class="font-display text-base mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-location-dot text-[#e11d2e]"></i> Datos de entrega
+      </h4>
+      <div class="flex flex-col gap-2">
+        <input id="inputNombreSheet" class="input-entrega" type="text" placeholder="Nombre (opcional)" autocomplete="name">
+        <input id="inputDireccionSheet" class="input-entrega" type="text" placeholder="Dirección de entrega *" autocomplete="street-address">
+        <input id="inputTelefonoSheet" class="input-entrega" type="tel" placeholder="Teléfono de contacto *" autocomplete="tel">
+      </div>
     </div>
+  </div>
 
-    <!-- MODAL CONFIRMACIÓN (solo desktop) -->
-    <div id="modalConfirmacion" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" class="hidden md:flex fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
-        <div class="bg-[#fff8e7] rounded-3xl max-w-md w-full border-4 border-[#d91414] shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300" id="modalContenido">
-            <div class="bg-[#d91414] text-white px-5 py-3 flex justify-between items-center">
-                <h4 id="modalTitulo" class="font-lilita text-xl tracking-wide flex items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-[#ffde00]"></i> ¡Pizza agregada!
-                </h4>
-                <button id="btnCerrarModal" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition cursor-pointer" title="Cerrar" aria-label="Cerrar confirmación">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-5 text-center">
-                <div class="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border-4 border-[#ffde00] shadow-lg mb-4 bg-white">
-                    <img id="modalPizzaImg" src="https://placehold.co/400x400/d9821b/ffffff?text=Pizza+Elegida" alt="Pizza elegida" class="w-full h-full object-cover">
-                    <span id="modalPizzaMedida" class="absolute bottom-2 right-2 bg-[#2b1810]/85 text-[#ffde00] text-xs font-extrabold px-2.5 py-1 rounded-full">18 cm</span>
-                </div>
-                <h5 id="modalPizzaNombre" class="font-lilita text-2xl text-[#2b1810] leading-tight">Pizza Pequeña</h5>
-                <p id="modalPizzaDetalle" class="text-sm text-stone-600 font-semibold mt-1">Tipo: Queso</p>
-                <div class="mt-3 inline-block bg-[#d91414] text-white font-extrabold text-xl px-5 py-1 rounded-full shadow">
-                    <span id="modalPizzaPrecio">$500</span>
-                </div>
-                <div class="mt-6 flex flex-col gap-2.5">
-                    <button id="btnModalWhatsApp" class="w-full justify-center bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3.5 rounded-full shadow-[0_4px_0_#128C7E] active:translate-y-0.5 transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> Enviar pedido por WhatsApp
-                    </button>
-                    <button id="btnModalSeguir" class="w-full justify-center bg-white hover:bg-amber-50 text-[#2b1810] border-2 border-[#e2d1b3] font-bold py-3 rounded-full transition cursor-pointer">
-                        Seguir armando mi pedido
-                    </button>
-                </div>
-            </div>
-        </div>
+  <div class="px-4 pt-3 pb-4 border-t border-white/10 bg-[#0e1524]">
+    <div class="flex justify-between items-center text-base font-extrabold mb-3">
+      <span class="text-slate-400 text-sm">Total</span>
+      <span id="totalPagarSheet" class="font-display text-2xl text-white">$0</span>
     </div>
+    <div class="flex flex-col gap-2">
+      <button id="btnSheetWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3.5 rounded-xl transition flex items-center justify-center gap-2 btn-touch">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Enviar pedido por WhatsApp
+      </button>
+      <button id="btnSheetSeguir" class="w-full bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold py-3 rounded-xl transition btn-touch">
+        <i class="fa-solid fa-plus mr-1"></i> Agregar otra pizza
+      </button>
+    </div>
+  </div>
+</div>
 
-    <!-- FOOTER -->
-    <footer class="bg-[#2b1810] text-white border-t-[6px] border-[#d91414] mt-12">
-        <div class="max-w-6xl mx-auto px-5 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-            <div>
-                <div class="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div class="bg-[#d91414] text-white w-11 h-11 rounded-full flex items-center justify-center text-lg border-2 border-[#ffde00]">
-                        <i class="fa-solid fa-pizza-slice"></i>
-                    </div>
-                    <h3 class="font-lilita text-2xl text-[#ffde00] tracking-wide">PIZZAS CURAZAO</h3>
-                </div>
-                <p class="text-sm text-amber-100/80 leading-relaxed">Con el mismo cariño del primer día. Elaboramos pizzas frescas y calientes con entrega rápida en bicicleta en toda Habana Vieja.</p>
-            </div>
-            <div class="space-y-3">
-                <h4 class="font-lilita text-xl text-[#ffde00] tracking-wide">Visítanos</h4>
-                <p class="text-sm flex items-start justify-center md:justify-start gap-2.5 text-amber-100/90">
-                    <i class="fa-solid fa-location-dot text-[#ffde00] mt-1"></i>
-                    <span>Calle Curazao #26 entre Luz y Acosta. Habana Vieja.</span>
-                </p>
-                <p class="text-sm flex items-center justify-center md:justify-start gap-2.5 text-amber-100/90">
-                    <i class="fa-solid fa-clock text-[#ffde00]"></i>
-                    <span>Horario: Todos los días, 8 am – 8 pm</span>
-                </p>
-            </div>
-            <div class="space-y-3">
-                <h4 class="font-lilita text-xl text-[#ffde00] tracking-wide">¡Pide la tuya!</h4>
-                <div class="flex flex-col items-center md:items-start gap-2 text-sm font-bold">
-                    <a href="tel:+5358613845" class="hover:text-[#ffde00] transition flex items-center gap-2">
-                        <i class="fa-solid fa-phone text-[#d91414] bg-[#ffde00] w-6 h-6 rounded-full flex items-center justify-center text-xs"></i> 58613845
-                    </a>
-                    <a href="tel:+5358606422" class="hover:text-[#ffde00] transition flex items-center gap-2">
-                        <i class="fa-solid fa-phone text-[#d91414] bg-[#ffde00] w-6 h-6 rounded-full flex items-center justify-center text-xs"></i> 58606422
-                    </a>
-                </div>
-                <div class="inline-flex items-center gap-2 bg-[#d91414]/80 px-3 py-1.5 rounded-full text-xs font-bold border border-[#ffde00]/50">
-                    <i class="fa-solid fa-bicycle text-[#ffde00]"></i> Servicio a domicilio en bicicleta
-                </div>
-            </div>
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 bg-[#121a2b] text-white px-5 py-3 rounded-full font-bold shadow-2xl border border-white/15 opacity-0 pointer-events-none z-[60] flex items-center gap-2 max-w-[90vw]">
+  <i class="fa-solid fa-circle-check text-[#25D366]"></i>
+  <span id="toastMsg" class="truncate">Pizza agregada</span>
+  <button id="toastAccion" class="hidden ml-1 bg-[#ffde00] text-[#0a0f1a] font-extrabold px-3 py-1 rounded-full text-xs">Ver pedido</button>
+</div>
+
+<!-- FOOTER -->
+<footer id="contacto" class="bg-[#070b13] border-t border-white/10 mt-12">
+  <div class="max-w-7xl mx-auto px-5 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+    <div>
+      <div class="flex items-center justify-center md:justify-start gap-3 mb-3">
+        <div class="bg-[#e11d2e] text-white w-10 h-10 rounded-full flex items-center justify-center text-base">
+          <i class="fa-solid fa-pizza-slice"></i>
         </div>
-        <div class="bg-[#1c0f0a] text-center py-3 text-xs text-amber-100/60 font-medium">
-            © 2026 Pizzas Curazao • Habana Vieja. Todos los derechos reservados.
+        <h3 class="font-display text-xl text-white tracking-wide">PIZZAS CURAZAO</h3>
+      </div>
+      <p class="text-sm text-slate-400 leading-relaxed">Con el mismo cariño del primer día. Elaboramos pizzas frescas y calientes con entrega rápida en bicicleta en toda Habana Vieja.</p>
+    </div>
+    <div class="space-y-3">
+      <h4 class="font-display text-lg text-[#ffde00] tracking-wide">Visítanos</h4>
+      <p class="text-sm flex items-start justify-center md:justify-start gap-2.5 text-slate-300">
+        <i class="fa-solid fa-location-dot text-[#ffde00] mt-1"></i>
+        <span>Calle Curazao #26 entre Luz y Acosta. Habana Vieja.</span>
+      </p>
+      <p class="text-sm flex items-center justify-center md:justify-start gap-2.5 text-slate-300">
+        <i class="fa-solid fa-clock text-[#ffde00]"></i>
+        <span>Todos los días, 8 am – 8 pm</span>
+      </p>
+    </div>
+    <div class="space-y-3">
+      <h4 class="font-display text-lg text-[#ffde00] tracking-wide">¡Pide la tuya!</h4>
+      <div class="flex flex-col items-center md:items-start gap-2 text-sm font-bold">
+        <a href="tel:+5358613845" class="hover:text-[#ffde00] transition flex items-center gap-2">
+          <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-6 h-6 rounded-full flex items-center justify-center text-xs"></i> 58613845
+        </a>
+        <a href="tel:+5358606422" class="hover:text-[#ffde00] transition flex items-center gap-2">
+          <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-6 h-6 rounded-full flex items-center justify-center text-xs"></i> 58606422
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 text-center py-3 text-xs text-slate-500">
+    © 2026 Pizzas Curazao • Habana Vieja. Todos los derechos reservados.
+  </div>
+</footer>
+
+<script>
+  // ===== CONSTANTES =====
+  const ESCALA_PX_CM = 4.8;
+  const PIZZA_BASE_URL = "https://i.postimg.cc/Fssr6b0Z/pizza-base.png";
+  const TELEFONO_WHATSAPP = "5358613845";
+  const STORAGE_KEY = "curazao_carrito_v3";
+  const STORAGE_DATOS = "curazao_datos_entrega_v2";
+  const MONTO_ENVIO_GRATIS = 3000;
+
+  const sabores = [
+    { id: 'queso', nombre: 'Queso', extraFamiliar: 0, icono: '🧀', tags: ['Queso fundido', 'Masa artesanal'] },
+    { id: 'jamon', nombre: 'Jamón', extraFamiliar: 500, icono: '🥓', tags: ['Jamón ahumado', 'Queso'] },
+    { id: 'chorizo', nombre: 'Chorizo', extraFamiliar: 500, icono: '🍖', tags: ['Chorizo criollo', 'Queso'] },
+    { id: 'aji', nombre: 'Ají', extraFamiliar: 500, icono: '🫑', tags: ['Ají verde', 'Queso'] },
+    { id: 'cebolla', nombre: 'Cebolla', extraFamiliar: 500, icono: '🧅', tags: ['Cebolla caramelizada', 'Queso'] },
+    { id: 'perrito', nombre: 'Perrito', extraFamiliar: 500, icono: '🌭', tags: ['Salchicha', 'Queso'] },
+    { id: 'aceitunas', nombre: 'Aceitunas', extraFamiliar: 800, icono: '🫒', tags: ['Aceituna negra', 'Queso'] },
+    { id: 'atun', nombre: 'Atún', extraFamiliar: 800, icono: '🐟', tags: ['Atún', 'Queso'] },
+    { id: 'pina', nombre: 'Piña', extraFamiliar: 800, icono: '🍍', tags: ['Piña dulce', 'Queso'] },
+    { id: 'doble_queso', nombre: 'Doble Queso', extraFamiliar: 800, icono: '🧀+', tags: ['Doble queso', 'Masa artesanal'] },
+    { id: 'hawaiana', nombre: 'Hawaiana', extraFamiliar: 1300, icono: '🍍🥓', tags: ['Jamón', 'Piña', 'Queso'] },
+    { id: 'mixta', nombre: 'Mixta', extraFamiliar: 2000, icono: '🍕', tags: ['Jamón', 'Chorizo', 'Ají', 'Cebolla', 'Aceitunas'] },
+    { id: '4_estaciones', nombre: '4 Estaciones', extraFamiliar: 2000, icono: '🌟', tags: ['4 sabores', 'Queso'] }
+  ];
+
+  const agregosLista = [
+    { id: 'jamon', nombre: 'Jamón', precio: 500, icono: '🥓' },
+    { id: 'chorizo', nombre: 'Chorizo', precio: 500, icono: '🍖' },
+    { id: 'cebolla', nombre: 'Cebolla', precio: 500, icono: '🧅' },
+    { id: 'aji', nombre: 'Ají', precio: 500, icono: '🫑' },
+    { id: 'perrito', nombre: 'Perrito', precio: 500, icono: '🌭' },
+    { id: 'aceitunas', nombre: 'Aceitunas', precio: 800, icono: '🫒' },
+    { id: 'pina', nombre: 'Piña', precio: 800, icono: '🍍' },
+    { id: 'atun', nombre: 'Atún', precio: 800, icono: '🐟' },
+    { id: 'doble_queso', nombre: 'Doble Queso', precio: 800, icono: '🧀+' }
+  ];
+
+  const AGREGOS_INCLUIDOS_POR_SABOR = {
+    queso: [], jamon: ['jamon'], chorizo: ['chorizo'], aji: ['aji'],
+    cebolla: ['cebolla'], perrito: ['perrito'], aceitunas: ['aceitunas'],
+    atun: ['atun'], pina: ['pina'], doble_queso: ['doble_queso'],
+    hawaiana: ['jamon', 'pina'], mixta: ['jamon', 'chorizo', 'aji', 'cebolla', 'aceitunas'],
+    '4_estaciones': ['jamon', 'chorizo', 'aji', 'aceitunas']
+  };
+
+  const pizzas = [
+    { id: 0, nombre: "Pizza Pequeña", medida: "18 cm", cmNum: 18, precio: 500, tipo: "redonda", anchoPx: Math.round(18 * ESCALA_PX_CM), altoPx: Math.round(18 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 1, nombre: "Pizza Mediana", medida: "24 cm", cmNum: 24, precio: 700, tipo: "redonda", anchoPx: Math.round(24 * ESCALA_PX_CM), altoPx: Math.round(24 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 2, nombre: "Pizza Familiar", medida: "30 cm", cmNum: 30, precio: 1200, tipo: "redonda", anchoPx: Math.round(30 * ESCALA_PX_CM), altoPx: Math.round(30 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 3, nombre: "Pizza XL", medida: "44 cm", cmNum: 44, precio: 2000, tipo: "redonda", anchoPx: Math.round(44 * ESCALA_PX_CM), altoPx: Math.round(44 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 4, nombre: "Pizza XXL", medida: "56 cm", cmNum: 56, precio: 2700, tipo: "redonda", anchoPx: Math.round(56 * ESCALA_PX_CM), altoPx: Math.round(56 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 5, nombre: "Rectangular", medida: "47 × 66 cm", cmNum: 66, precio: 4200, tipo: "rectangular", anchoPx: Math.round(66 * ESCALA_PX_CM), altoPx: Math.round(47 * ESCALA_PX_CM), imagen: "https://i.postimg.cc/QMGxfFsN/pizza-rectangulo-base.png" }
+  ];
+
+  // ===== ESTADO =====
+  let indiceActual = 0;
+  let indiceSaborHero = 0;
+  let saborActual = sabores[0];
+  let agregosSeleccionados = [];
+  let carrito = [];
+  let rotacionAcumulada = 0;
+  let timerCambio = null;
+  let toastTimer = null;
+  let sheetAbierto = false;
+
+  const esMobile = () => window.matchMedia('(max-width: 1023px)').matches;
+
+  // ===== UTILIDADES =====
+  const $ = (id) => document.getElementById(id);
+  function escaparHTML(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  const fmtPrecio = (n) => '$' + Number(n).toLocaleString('es-ES');
+
+  // ===== REFERENCIAS =====
+  const mesa = $('mesa'), pizzaWrapper = $('pizzaWrapper'), pizzaVisual = $('pizzaVisual');
+  const tagNombre = $('tagNombre'), tagMedida = $('tagMedida'), tagPrecio = $('tagPrecio'), infoMedidas = $('infoMedidas');
+  const selectorTira = $('selectorTira'), selectorSabores = $('selectorSabores'), selectorAgregos = $('selectorAgregos');
+  const btnPrev = $('btnPrev'), btnNext = $('btnNext'), btnAgregar = $('btnAgregar'), btnAgregarMobile = $('btnAgregarMobile');
+  const btnVerPedido = $('btnVerPedido'), barraResumen = $('barraResumen'), badgeCarrito = $('badgeCarrito');
+  const listaCarritoDesktop = $('listaCarritoDesktop'), totalPagarDesktop = $('totalPagarDesktop'), desktopCantidad = $('desktopCantidad');
+  const listaCarritoSheet = $('listaCarritoSheet'), totalPagarSheet = $('totalPagarSheet');
+  const bottomSheet = $('bottomSheet'), bottomSheetBackdrop = $('bottomSheetBackdrop');
+  const btnCerrarSheet = $('btnCerrarSheet'), btnSheetWhatsApp = $('btnSheetWhatsApp'), btnSheetSeguir = $('btnSheetSeguir');
+  const btnWhatsAppDesktop = $('btnWhatsAppDesktop');
+  const toast = $('toast'), toastMsg = $('toastMsg'), toastAccion = $('toastAccion');
+  const inputNombreSheet = $('inputNombreSheet'), inputDireccionSheet = $('inputDireccionSheet'), inputTelefonoSheet = $('inputTelefonoSheet');
+  const inputNombreDesktop = $('inputNombreDesktop'), inputDireccionDesktop = $('inputDireccionDesktop'), inputTelefonoDesktop = $('inputTelefonoDesktop');
+  const heroSabor = $('heroSabor'), heroTags = $('heroTags'), heroPrecio = $('heroPrecio'), heroImg = $('heroImg');
+  const heroIdx = $('heroIdx'), heroTotal = $('heroTotal'), heroPrev = $('heroPrev'), heroNext = $('heroNext'), heroAddBtn = $('heroAddBtn');
+  const envioGratisBox = $('envioGratisBox'), envioGratisBar = $('envioGratisBar'), envioGratisTexto = $('envioGratisTexto');
+
+  // ===== FLY TO CART =====
+  function flyToCart(sourceEl, targetEl) {
+    if (!sourceEl || !targetEl) return;
+    const sRect = sourceEl.getBoundingClientRect();
+    const tRect = targetEl.getBoundingClientRect();
+    const clone = document.createElement('div');
+    clone.className = 'fly-item';
+    clone.style.left = sRect.left + sRect.width / 2 - 24 + 'px';
+    clone.style.top = sRect.top + sRect.height / 2 - 24 + 'px';
+    clone.style.width = '48px';
+    clone.style.height = '48px';
+    clone.style.background = 'radial-gradient(circle at 35% 30%, #f5a623, #c0392b 70%)';
+    clone.style.boxShadow = '0 4px 16px rgba(225,29,46,.5)';
+    document.body.appendChild(clone);
+    requestAnimationFrame(() => {
+      clone.style.left = tRect.left + tRect.width / 2 - 24 + 'px';
+      clone.style.top = tRect.top + tRect.height / 2 - 24 + 'px';
+      clone.style.transform = 'scale(0.3)';
+      clone.style.opacity = '0';
+    });
+    setTimeout(() => clone.remove(), 750);
+  }
+
+  // ===== TOAST =====
+  function mostrarToast(mensaje, opciones = {}) {
+    toastMsg.textContent = mensaje;
+    if (opciones.accionTexto) {
+      toastAccion.textContent = opciones.accionTexto;
+      toastAccion.classList.remove('hidden');
+      toastAccion.onclick = () => { if (typeof opciones.onAccion === 'function') opciones.onAccion(); ocultarToast(); };
+    } else {
+      toastAccion.classList.add('hidden');
+      toastAccion.onclick = null;
+    }
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('show', 'opacity-100', 'pointer-events-auto');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(ocultarToast, opciones.duracion || 3200);
+  }
+  function ocultarToast() {
+    toast.classList.remove('show', 'opacity-100', 'pointer-events-auto');
+    toast.classList.add('opacity-0', 'pointer-events-none');
+  }
+
+  // ===== BOTTOM SHEET =====
+  function abrirSheet() {
+    if (!esMobile()) return;
+    sheetAbierto = true;
+    bottomSheetBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+    bottomSheetBackdrop.classList.add('opacity-100');
+    bottomSheet.classList.remove('translate-y-full');
+    document.body.classList.add('no-scroll');
+  }
+  function cerrarSheet() {
+    sheetAbierto = false;
+    bottomSheetBackdrop.classList.add('opacity-0', 'pointer-events-none');
+    bottomSheetBackdrop.classList.remove('opacity-100');
+    bottomSheet.classList.add('translate-y-full');
+    document.body.classList.remove('no-scroll');
+  }
+  btnVerPedido.addEventListener('click', abrirSheet);
+  btnCerrarSheet.addEventListener('click', cerrarSheet);
+  bottomSheetBackdrop.addEventListener('click', cerrarSheet);
+  btnSheetSeguir.addEventListener('click', () => {
+    cerrarSheet();
+    mesa.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheetAbierto) cerrarSheet();
+  });
+
+  let sheetStartY = 0, sheetDeltaY = 0, sheetArrastrando = false;
+  const sheetHandle = $('sheetHandle');
+  sheetHandle.addEventListener('touchstart', (e) => {
+    sheetArrastrando = true; sheetStartY = e.touches[0].clientY; sheetDeltaY = 0;
+    bottomSheet.style.transition = 'none';
+  }, { passive: true });
+  sheetHandle.addEventListener('touchmove', (e) => {
+    if (!sheetArrastrando) return;
+    sheetDeltaY = Math.max(0, e.touches[0].clientY - sheetStartY);
+    bottomSheet.style.transform = `translateY(${sheetDeltaY}px)`;
+  }, { passive: true });
+  sheetHandle.addEventListener('touchend', () => {
+    if (!sheetArrastrando) return;
+    sheetArrastrando = false; bottomSheet.style.transition = ''; bottomSheet.style.transform = '';
+    if (sheetDeltaY > 80) cerrarSheet();
+  });
+
+  // ===== SABORES BLOQUEADOS =====
+  function agregosIncluidosEnSabor(saborId) { return AGREGOS_INCLUIDOS_POR_SABOR[saborId] || []; }
+  function estaAgregoBloqueado(agregoId) { return agregosIncluidosEnSabor(saborActual.id).includes(agregoId); }
+  function depurarAgregosSeleccionados() { agregosSeleccionados = agregosSeleccionados.filter(a => !estaAgregoBloqueado(a.id)); }
+
+  // ===== HERO SYNC =====
+  function actualizarHero() {
+    const s = sabores[indiceSaborHero];
+    heroSabor.textContent = s.nombre;
+    heroIdx.textContent = String(indiceSaborHero + 1).padStart(2, '0');
+    heroTotal.textContent = String(sabores.length).padStart(2, '0');
+    heroPrecio.textContent = fmtPrecio(pizzas[indiceActual].precio + s.extraFamiliar);
+    heroTags.innerHTML = (s.tags || []).map(t => `<span class="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">${escaparHTML(t)}</span>`).join('');
+    if (heroImg) {
+      heroImg.style.transition = 'transform .5s ease, opacity .4s ease';
+      heroImg.style.opacity = '0';
+      setTimeout(() => { heroImg.src = pizzas[indiceActual].imagen; heroImg.style.opacity = '1'; }, 150);
+    }
+  }
+  heroPrev.addEventListener('click', () => {
+    indiceSaborHero = (indiceSaborHero - 1 + sabores.length) % sabores.length;
+    saborActual = sabores[indiceSaborHero];
+    depurarAgregosSeleccionados();
+    crearSelectorSabores(); crearSelectorAgregos(); actualizarPizzaVisual(false, 'izquierda'); actualizarHero();
+  });
+  heroNext.addEventListener('click', () => {
+    indiceSaborHero = (indiceSaborHero + 1) % sabores.length;
+    saborActual = sabores[indiceSaborHero];
+    depurarAgregosSeleccionados();
+    crearSelectorSabores(); crearSelectorAgregos(); actualizarPizzaVisual(false, 'derecha'); actualizarHero();
+  });
+  heroAddBtn.addEventListener('click', () => {
+    const pizza = pizzas[indiceActual];
+    agregarPizza(pizza, saborActual, [...agregosSeleccionados]);
+  });
+
+  // ===== SELECTORES =====
+  function crearSelectorSabores() {
+    selectorSabores.innerHTML = '';
+    sabores.forEach((s, idx) => {
+      const activo = s.id === saborActual.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      btn.className = `px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+        activo ? 'bg-[#e11d2e] text-white border-[#b3121f] shadow-md scale-105' : 'bg-white/5 text-slate-200 border-white/10 hover:border-[#e11d2e]'
+      }`;
+      const extraTxt = s.extraFamiliar > 0 ? `<span class="${activo ? 'text-[#ffde00]' : 'text-[#ffde00]'} font-extrabold text-xs">+${fmtPrecio(s.extraFamiliar)}</span>` : '';
+      btn.innerHTML = `<span>${s.icono}</span><span>${escaparHTML(s.nombre)}</span>${extraTxt}`;
+      btn.addEventListener('click', () => {
+        if (s.id === saborActual.id) return;
+        saborActual = s; indiceSaborHero = idx;
+        depurarAgregosSeleccionados();
+        crearSelectorSabores(); crearSelectorAgregos(); actualizarPizzaVisual(false, 'derecha'); actualizarHero();
+      });
+      selectorSabores.appendChild(btn);
+    });
+  }
+
+  function crearSelectorAgregos() {
+    selectorAgregos.innerHTML = '';
+    agregosLista.forEach((a) => {
+      const bloqueado = estaAgregoBloqueado(a.id);
+      const activo = agregosSeleccionados.some(item => item.id === a.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      btn.disabled = bloqueado;
+      if (bloqueado) {
+        btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border border-white/5 bg-white/5 text-slate-500 cursor-not-allowed flex items-center gap-1.5 opacity-50 whitespace-nowrap';
+        btn.title = 'Ya incluido en el sabor seleccionado';
+      } else if (activo) {
+        btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-[#ffde00] text-[#0a0f1a] border-[#ffde00] shadow-md scale-105';
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-white/5 text-slate-200 border-white/10 hover:border-[#e11d2e]';
+      }
+      const precioTxt = bloqueado
+        ? '<span class="text-slate-500 font-extrabold text-xs">Incluido</span>'
+        : `<span class="text-[#ffde00] font-extrabold text-xs">+${fmtPrecio(a.precio)}</span>`;
+      btn.innerHTML = `<span>${a.icono}</span><span>${escaparHTML(a.nombre)}</span>${precioTxt}`;
+      if (!bloqueado) {
+        btn.addEventListener('click', () => {
+          if (activo) agregosSeleccionados = agregosSeleccionados.filter(item => item.id !== a.id);
+          else agregosSeleccionados.push(a);
+          crearSelectorAgregos(); actualizarPizzaVisual(false, 'derecha');
+        });
+      }
+      selectorAgregos.appendChild(btn);
+    });
+  }
+
+  function obtenerTotalAgregos() { return agregosSeleccionados.reduce((sum, a) => sum + a.precio, 0); }
+
+  function crearSelector() {
+    selectorTira.innerHTML = '';
+    const totalAgregos = obtenerTotalAgregos();
+    pizzas.forEach((p, idx) => {
+      const card = document.createElement('div');
+      const esActiva = idx === indiceActual;
+      card.className = `card-opcion bg-[#121a2b] border rounded-xl p-2.5 text-center cursor-pointer transition hover:-translate-y-1 hover:shadow-md ${
+        esActiva ? 'border-[#e11d2e] ring-2 ring-[#e11d2e]/30 bg-[#1a2438]' : 'border-white/10'
+      }`;
+      card.dataset.index = idx;
+      const formaClase = p.tipo === 'rectangular' ? 'rounded-md w-16 h-11' : 'rounded-full w-12 h-12';
+      const precioMostrar = p.precio + saborActual.extraFamiliar + totalAgregos;
+      card.innerHTML = `
+        <div class="mx-auto mb-2 overflow-hidden shadow-sm ${formaClase}">
+          <img src="${p.imagen}" alt="${escaparHTML(p.nombre)}" class="w-full h-full object-cover scale-110" onerror="this.onerror=null;this.src='https://placehold.co/100x100/d9821b/ffffff?text=Pizza'">
         </div>
-    </footer>
-
-    <script>
-        // ============================================================
-        // CONSTANTES
-        // ============================================================
-        const ESCALA_PX_CM = 4.8;
-        const PIZZA_BASE_URL = "https://i.postimg.cc/Fssr6b0Z/pizza-base.png";
-        const TELEFONO_WHATSAPP = "5358613845";
-        const STORAGE_KEY = "curazao_carrito_v2";
-        const STORAGE_DATOS = "curazao_datos_entrega_v1";
-
-        const sabores = [
-            { id: 'queso', nombre: 'Queso', extraFamiliar: 0, icono: '🧀' },
-            { id: 'jamon', nombre: 'Jamón', extraFamiliar: 500, icono: '🥓' },
-            { id: 'chorizo', nombre: 'Chorizo', extraFamiliar: 500, icono: '🍖' },
-            { id: 'aji', nombre: 'Ají', extraFamiliar: 500, icono: '🫑' },
-            { id: 'cebolla', nombre: 'Cebolla', extraFamiliar: 500, icono: '🧅' },
-            { id: 'perrito', nombre: 'Perrito', extraFamiliar: 500, icono: '🌭' },
-            { id: 'aceitunas', nombre: 'Aceitunas', extraFamiliar: 800, icono: '🫒' },
-            { id: 'atun', nombre: 'Atún', extraFamiliar: 800, icono: '🐟' },
-            { id: 'pina', nombre: 'Piña', extraFamiliar: 800, icono: '🍍' },
-            { id: 'doble_queso', nombre: 'Doble Queso', extraFamiliar: 800, icono: '🧀+' },
-            { id: 'hawaiana', nombre: 'Hawaiana', extraFamiliar: 1300, icono: '🍍🥓' },
-            { id: 'mixta', nombre: 'Mixta', extraFamiliar: 2000, icono: '🍕' },
-            { id: '4_estaciones', nombre: '4 Estaciones', extraFamiliar: 2000, icono: '🌟' }
-        ];
-
-        const agregosLista = [
-            { id: 'jamon', nombre: 'Jamón', precio: 500, icono: '🥓' },
-            { id: 'chorizo', nombre: 'Chorizo', precio: 500, icono: '🍖' },
-            { id: 'cebolla', nombre: 'Cebolla', precio: 500, icono: '🧅' },
-            { id: 'aji', nombre: 'Ají', precio: 500, icono: '🫑' },
-            { id: 'perrito', nombre: 'Perrito', precio: 500, icono: '🌭' },
-            { id: 'aceitunas', nombre: 'Aceitunas', precio: 800, icono: '🫒' },
-            { id: 'pina', nombre: 'Piña', precio: 800, icono: '🍍' },
-            { id: 'atun', nombre: 'Atún', precio: 800, icono: '🐟' },
-            { id: 'doble_queso', nombre: 'Doble Queso', precio: 800, icono: '🧀+' }
-        ];
-
-        const AGREGOS_INCLUIDOS_POR_SABOR = {
-            queso: [], jamon: ['jamon'], chorizo: ['chorizo'], aji: ['aji'],
-            cebolla: ['cebolla'], perrito: ['perrito'], aceitunas: ['aceitunas'],
-            atun: ['atun'], pina: ['pina'], doble_queso: ['doble_queso'],
-            hawaiana: ['jamon', 'pina'],
-            mixta: ['jamon', 'chorizo', 'aji', 'cebolla', 'aceitunas'],
-            '4_estaciones': ['jamon', 'chorizo', 'aji', 'aceitunas']
-        };
-
-        const pizzas = [
-            { id: 0, nombre: "Pizza Pequeña", medida: "18 cm", cmNum: 18, precio: 500, tipo: "redonda", anchoPx: Math.round(18 * ESCALA_PX_CM), altoPx: Math.round(18 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-            { id: 1, nombre: "Pizza Mediana", medida: "24 cm", cmNum: 24, precio: 700, tipo: "redonda", anchoPx: Math.round(24 * ESCALA_PX_CM), altoPx: Math.round(24 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-            { id: 2, nombre: "Pizza Familiar", medida: "30 cm", cmNum: 30, precio: 1200, tipo: "redonda", anchoPx: Math.round(30 * ESCALA_PX_CM), altoPx: Math.round(30 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-            { id: 3, nombre: "Pizza XL", medida: "44 cm", cmNum: 44, precio: 2000, tipo: "redonda", anchoPx: Math.round(44 * ESCALA_PX_CM), altoPx: Math.round(44 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-            { id: 4, nombre: "Pizza XXL", medida: "56 cm", cmNum: 56, precio: 2700, tipo: "redonda", anchoPx: Math.round(56 * ESCALA_PX_CM), altoPx: Math.round(56 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-            { id: 5, nombre: "Rectangular", medida: "47 × 66 cm", cmNum: 66, precio: 4200, tipo: "rectangular", anchoPx: Math.round(66 * ESCALA_PX_CM), altoPx: Math.round(47 * ESCALA_PX_CM), imagen: "https://i.postimg.cc/QMGxfFsN/pizza-rectangulo-base.png" }
-        ];
-
-        // ============================================================
-        // ESTADO
-        // ============================================================
-        let indiceActual = 0;
-        let saborActual = sabores[0];
-        let agregosSeleccionados = [];
-        let carrito = [];
-        let rotacionAcumulada = 0;
-        let timerCambio = null;
-        let toastTimer = null;
-        let sheetAbierto = false;
-
-        const esMobile = () => window.matchMedia('(max-width: 767px)').matches;
-
-        // ============================================================
-        // UTILIDADES
-        // ============================================================
-        const $ = (id) => document.getElementById(id);
-        function escaparHTML(str) {
-            return String(str).replace(/[&<>"']/g, (c) => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
-        }
-        const fmtPrecio = (n) => '$' + Number(n).toLocaleString('es-ES');
-
-        // ============================================================
-        // REFERENCIAS
-        // ============================================================
-        const mesa = $('mesa');
-        const pizzaWrapper = $('pizzaWrapper');
-        const pizzaVisual = $('pizzaVisual');
-        const tagNombre = $('tagNombre');
-        const tagMedida = $('tagMedida');
-        const tagPrecio = $('tagPrecio');
-        const infoMedidas = $('infoMedidas');
-        const selectorTira = $('selectorTira');
-        const selectorSabores = $('selectorSabores');
-        const selectorAgregos = $('selectorAgregos');
-        const btnPrev = $('btnPrev');
-        const btnNext = $('btnNext');
-        const btnAgregar = $('btnAgregar');
-        const btnAgregarMobile = $('btnAgregarMobile');
-        const btnVerPedido = $('btnVerPedido');
-        const barraResumen = $('barraResumen');
-        const badgeCarrito = $('badgeCarrito');
-        const listaCarritoDesktop = $('listaCarritoDesktop');
-        const totalPagarDesktop = $('totalPagarDesktop');
-        const listaCarritoSheet = $('listaCarritoSheet');
-        const totalPagarSheet = $('totalPagarSheet');
-        const bottomSheet = $('bottomSheet');
-        const bottomSheetBackdrop = $('bottomSheetBackdrop');
-        const btnCerrarSheet = $('btnCerrarSheet');
-        const btnSheetWhatsApp = $('btnSheetWhatsApp');
-        const btnSheetSeguir = $('btnSheetSeguir');
-        const btnWhatsAppDesktop = $('btnWhatsAppDesktop');
-        const toast = $('toast');
-        const toastMsg = $('toastMsg');
-        const toastAccion = $('toastAccion');
-        const modalConfirmacion = $('modalConfirmacion');
-        const modalContenido = $('modalContenido');
-        const btnCerrarModal = $('btnCerrarModal');
-        const btnModalSeguir = $('btnModalSeguir');
-        const btnModalWhatsApp = $('btnModalWhatsApp');
-        const modalPizzaImg = $('modalPizzaImg');
-        const modalPizzaMedida = $('modalPizzaMedida');
-        const modalPizzaNombre = $('modalPizzaNombre');
-        const modalPizzaDetalle = $('modalPizzaDetalle');
-        const modalPizzaPrecio = $('modalPizzaPrecio');
-
-        // Inputs de entrega (móvil sheet + desktop)
-        const inputNombreSheet = $('inputNombreSheet');
-        const inputDireccionSheet = $('inputDireccionSheet');
-        const inputTelefonoSheet = $('inputTelefonoSheet');
-        const inputNombreDesktop = $('inputNombreDesktop');
-        const inputDireccionDesktop = $('inputDireccionDesktop');
-        const inputTelefonoDesktop = $('inputTelefonoDesktop');
-
-        // ============================================================
-        // TOAST
-        // ============================================================
-        function mostrarToast(mensaje, opciones = {}) {
-            toastMsg.textContent = mensaje;
-            if (opciones.accionTexto) {
-                toastAccion.textContent = opciones.accionTexto;
-                toastAccion.classList.remove('hidden');
-                toastAccion.onclick = () => {
-                    if (typeof opciones.onAccion === 'function') opciones.onAccion();
-                    ocultarToast();
-                };
-            } else {
-                toastAccion.classList.add('hidden');
-                toastAccion.onclick = null;
-            }
-            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(ocultarToast, opciones.duracion || 3200);
-        }
-        function ocultarToast() {
-            toast.classList.remove('opacity-100', 'translate-y-0');
-            toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
-        }
-
-        // ============================================================
-        // BOTTOM SHEET
-        // ============================================================
-        function abrirSheet() {
-            if (!esMobile()) return;
-            sheetAbierto = true;
-            bottomSheetBackdrop.classList.remove('opacity-0', 'pointer-events-none');
-            bottomSheetBackdrop.classList.add('opacity-100');
-            bottomSheet.classList.remove('translate-y-full');
-            document.body.classList.add('no-scroll');
-        }
-        function cerrarSheet() {
-            sheetAbierto = false;
-            bottomSheetBackdrop.classList.add('opacity-0', 'pointer-events-none');
-            bottomSheetBackdrop.classList.remove('opacity-100');
-            bottomSheet.classList.add('translate-y-full');
-            document.body.classList.remove('no-scroll');
-        }
-        btnVerPedido.addEventListener('click', abrirSheet);
-        btnCerrarSheet.addEventListener('click', cerrarSheet);
-        bottomSheetBackdrop.addEventListener('click', cerrarSheet);
-        btnSheetSeguir.addEventListener('click', () => {
-            cerrarSheet();
-            mesa.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && sheetAbierto) cerrarSheet();
-            if (e.key === 'Escape' && modalConfirmacion.classList.contains('opacity-100')) cerrarModalConfirmacion();
-        });
-
-        // Swipe para cerrar sheet
-        let sheetStartY = 0, sheetDeltaY = 0, sheetArrastrando = false;
-        const sheetHandle = $('sheetHandle');
-        sheetHandle.addEventListener('touchstart', (e) => {
-            sheetArrastrando = true;
-            sheetStartY = e.touches[0].clientY;
-            sheetDeltaY = 0;
-            bottomSheet.style.transition = 'none';
-        }, { passive: true });
-        sheetHandle.addEventListener('touchmove', (e) => {
-            if (!sheetArrastrando) return;
-            sheetDeltaY = Math.max(0, e.touches[0].clientY - sheetStartY);
-            bottomSheet.style.transform = `translateY(${sheetDeltaY}px)`;
-        }, { passive: true });
-        sheetHandle.addEventListener('touchend', () => {
-            if (!sheetArrastrando) return;
-            sheetArrastrando = false;
-            bottomSheet.style.transition = '';
-            bottomSheet.style.transform = '';
-            if (sheetDeltaY > 80) cerrarSheet();
-        });
-
-        // ============================================================
-        // AGREGOS BLOQUEADOS
-        // ============================================================
-        function agregosIncluidosEnSabor(saborId) {
-            return AGREGOS_INCLUIDOS_POR_SABOR[saborId] || [];
-        }
-        function estaAgregoBloqueado(agregoId) {
-            return agregosIncluidosEnSabor(saborActual.id).includes(agregoId);
-        }
-        function depurarAgregosSeleccionados() {
-            agregosSeleccionados = agregosSeleccionados.filter(a => !estaAgregoBloqueado(a.id));
-        }
-
-        // ============================================================
-        // SELECTORES
-        // ============================================================
-        function crearSelectorSabores() {
-            selectorSabores.innerHTML = '';
-            sabores.forEach((s) => {
-                const activo = s.id === saborActual.id;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
-                btn.className = `px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border-2 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
-                    activo
-                        ? 'bg-[#d91414] text-white border-[#9e0b0b] shadow-md scale-105'
-                        : 'bg-white text-[#2b1810] border-[#e2d1b3] hover:border-[#d91414]'
-                }`;
-                const extraTxt = s.extraFamiliar > 0
-                    ? `<span class="${activo ? 'text-[#ffde00]' : 'text-[#d91414]'} font-extrabold text-xs">+${fmtPrecio(s.extraFamiliar)}</span>`
-                    : '';
-                btn.innerHTML = `<span>${s.icono}</span><span>${escaparHTML(s.nombre)}</span>${extraTxt}`;
-                btn.addEventListener('click', () => {
-                    if (s.id === saborActual.id) return;
-                    saborActual = s;
-                    depurarAgregosSeleccionados();
-                    crearSelectorSabores();
-                    crearSelectorAgregos();
-                    actualizarPizzaVisual(false, 'derecha');
-                });
-                selectorSabores.appendChild(btn);
-            });
-        }
-
-        function crearSelectorAgregos() {
-            selectorAgregos.innerHTML = '';
-            agregosLista.forEach((a) => {
-                const bloqueado = estaAgregoBloqueado(a.id);
-                const activo = agregosSeleccionados.some(item => item.id === a.id);
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
-                btn.disabled = bloqueado;
-
-                if (bloqueado) {
-                    btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border-2 border-stone-200 bg-stone-100 text-stone-400 cursor-not-allowed flex items-center gap-1.5 opacity-60 whitespace-nowrap';
-                    btn.title = 'Ya incluido en el sabor seleccionado';
-                } else if (activo) {
-                    btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border-2 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-[#ffde00] text-[#2b1810] border-[#d91414] shadow-md scale-105';
-                } else {
-                    btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border-2 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-white text-[#2b1810] border-[#e2d1b3] hover:border-[#d91414]';
-                }
-
-                const precioTxt = bloqueado
-                    ? '<span class="text-stone-400 font-extrabold text-xs">Incluido</span>'
-                    : `<span class="text-[#d91414] font-extrabold text-xs">+${fmtPrecio(a.precio)}</span>`;
-
-                btn.innerHTML = `<span>${a.icono}</span><span>${escaparHTML(a.nombre)}</span>${precioTxt}`;
-
-                if (!bloqueado) {
-                    btn.addEventListener('click', () => {
-                        if (activo) {
-                            agregosSeleccionados = agregosSeleccionados.filter(item => item.id !== a.id);
-                        } else {
-                            agregosSeleccionados.push(a);
-                        }
-                        crearSelectorAgregos();
-                        actualizarPizzaVisual(false, 'derecha');
-                    });
-                }
-                selectorAgregos.appendChild(btn);
-            });
-        }
-
-        function obtenerTotalAgregos() {
-            return agregosSeleccionados.reduce((sum, a) => sum + a.precio, 0);
-        }
-
-        function crearSelector() {
-            selectorTira.innerHTML = '';
-            const totalAgregos = obtenerTotalAgregos();
-            pizzas.forEach((p, idx) => {
-                const card = document.createElement('div');
-                const esActiva = idx === indiceActual;
-                card.className = `card-opcion bg-white border-[3px] rounded-xl p-2.5 text-center cursor-pointer transition hover:-translate-y-1 hover:shadow-md ${esActiva ? 'border-[#d91414] bg-[#fff2f2] ring-2 ring-[#d91414]/20' : 'border-[#e2d1b3]'}`;
-                card.dataset.index = idx;
-
-                const formaClase = p.tipo === 'rectangular' ? 'rounded-md w-16 h-11' : 'rounded-full w-12 h-12';
-                const precioMostrar = p.precio + saborActual.extraFamiliar + totalAgregos;
-
-                card.innerHTML = `
-                    <div class="mx-auto mb-2 overflow-hidden shadow-sm ${formaClase}">
-                        <img src="${p.imagen}" alt="${escaparHTML(p.nombre)}" class="w-full h-full object-cover scale-110" onerror="this.onerror=null;this.src='https://placehold.co/100x100/d9821b/ffffff?text=Pizza'">
-                    </div>
-                    <h4 class="text-sm font-extrabold text-[#2b1810] leading-tight">${escaparHTML(p.nombre)}</h4>
-                    <span class="text-xs text-stone-500 block">${escaparHTML(p.medida)}</span>
-                    <div class="font-extrabold text-[#d91414] text-base mt-1">${fmtPrecio(precioMostrar)}</div>
-                `;
-
-                card.addEventListener('click', () => {
-                    if (idx === indiceActual) return;
-                    const direccion = idx > indiceActual ? 'derecha' : 'izquierda';
-                    cambiarPizza(idx, direccion);
-                });
-                selectorTira.appendChild(card);
-            });
-        }
-
-        // ============================================================
-        // TOPPINGS SVG
-        // ============================================================
-        function generarToppingsHTML(saborId) {
-            if (saborId === 'queso') return '';
-            const puntos = [
-                [24, 29, 1.05], [47, 19, 0.95], [71, 26, 1.08],
-                [18, 51, 0.92], [37, 41, 1.0],  [57, 39, 1.06], [79, 50, 0.96],
-                [27, 73, 1.02], [49, 64, 0.98], [72, 71, 1.04],
-                [35, 29, 0.9],  [62, 31, 0.95], [42, 57, 1.02], [63, 56, 0.94],
-                [32, 61, 0.88], [52, 49, 1.05], [65, 43, 0.9],  [45, 76, 0.96]
-            ];
-            const renderPieza = (tipo, x, y, i, esc = 1) => {
-                const rot = (i * 53 + 17) % 360;
-                const w = (11.5 * esc).toFixed(1);
-                const base = `position:absolute; left:${x}%; top:${y}%; width:${w}%; aspect-ratio:1/1; transform:translate(-50%,-50%) rotate(${rot}deg); pointer-events:none; filter:drop-shadow(1px 2px 2.5px rgba(30,10,0,0.55));`;
-                switch (tipo) {
-                    case 'jamon':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="jam${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5a3a3"/><stop offset="55%" stop-color="#df6d6d"/><stop offset="100%" stop-color="#b84444"/></linearGradient></defs><path d="M8,16 Q28,8 50,18 Q54,32 48,46 Q26,52 10,42 Q6,28 8,16 Z" fill="url(#jam${i})" stroke="#9e3636" stroke-width="1.2"/><path d="M16,24 Q30,20 42,27" stroke="rgba(255,225,225,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18,35 Q32,33 44,38" stroke="rgba(255,210,210,0.35)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
-                    case 'chorizo':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><defs><radialGradient id="cho${i}" cx="42%" cy="38%" r="58%"><stop offset="0%" stop-color="#d94230"/><stop offset="68%" stop-color="#a82015"/><stop offset="100%" stop-color="#5e0e08"/></radialGradient></defs><circle cx="30" cy="30" r="24" fill="url(#cho${i})" stroke="#4d0a05" stroke-width="1.5"/><circle cx="21" cy="22" r="2.8" fill="#f3c6a5" opacity="0.65"/><circle cx="36" cy="19" r="2.1" fill="#f3c6a5" opacity="0.55"/><circle cx="28" cy="34" r="3.1" fill="#f3c6a5" opacity="0.6"/><circle cx="40" cy="36" r="2.2" fill="#f3c6a5" opacity="0.5"/><circle cx="19" cy="38" r="1.9" fill="#f3c6a5" opacity="0.45"/><ellipse cx="24" cy="16" rx="9" ry="3.5" fill="rgba(255,255,255,0.18)" transform="rotate(-20 24 16)"/></svg>`;
-                    case 'aji':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="aji${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1b5e20"/><stop offset="50%" stop-color="#43a047"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient></defs><path d="M9,34 Q28,12 52,30 Q49,40 42,37 Q26,23 14,40 Z" fill="url(#aji${i})" stroke="#144518" stroke-width="1.2"/><path d="M16,32 Q29,18 45,30" stroke="rgba(200,255,200,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
-                    case 'cebolla':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><path d="M12,38 Q28,12 48,34" fill="none" stroke="#f5eef8" stroke-width="6.5" stroke-linecap="round" opacity="0.88"/><path d="M12,38 Q28,12 48,34" fill="none" stroke="#d2b4de" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/></svg>`;
-                    case 'perrito':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><defs><radialGradient id="per${i}" cx="45%" cy="40%" r="55%"><stop offset="0%" stop-color="#f29b9b"/><stop offset="70%" stop-color="#d4635a"/><stop offset="100%" stop-color="#9e3229"/></radialGradient></defs><circle cx="30" cy="30" r="20" fill="url(#per${i})" stroke="#7d221b" stroke-width="1.5"/><circle cx="30" cy="30" r="14" fill="none" stroke="rgba(255,220,200,0.28)" stroke-width="1.5"/><ellipse cx="25" cy="21" rx="6" ry="2.5" fill="rgba(255,255,255,0.22)" transform="rotate(-25 25 21)"/></svg>`;
-                    case 'aceitunas':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><circle cx="30" cy="30" r="18" fill="none" stroke="#1c1c1c" stroke-width="11"/><circle cx="30" cy="30" r="18" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-dasharray="18 40" stroke-linecap="round"/><circle cx="30" cy="30" r="12" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/></svg>`;
-                    case 'atun':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="atu${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d7ccc8"/><stop offset="55%" stop-color="#a1887f"/><stop offset="100%" stop-color="#6d4c41"/></linearGradient></defs><path d="M12,24 Q24,10 42,18 Q54,30 44,44 Q28,50 14,40 Q8,32 12,24 Z" fill="url(#atu${i})" stroke="#5d4037" stroke-width="1"/><path d="M18,26 L38,22 M16,33 L42,29 M20,40 L39,37" stroke="rgba(93,64,55,0.45)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-                    case 'pina':
-                        return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="pin${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff59d"/><stop offset="60%" stop-color="#fdd835"/><stop offset="100%" stop-color="#f57f17"/></linearGradient></defs><polygon points="14,14 48,18 44,46 12,42" fill="url(#pin${i})" stroke="#e65100" stroke-width="1.2" stroke-linejoin="round"/><path d="M18,20 L42,23 M17,28 L41,31 M16,36 L40,39" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
-                    default: return '';
-                }
-            };
-            if (saborId === 'doble_queso') {
-                return `<div class="absolute inset-[6%] rounded-[inherit] pointer-events-none" style="background: radial-gradient(circle at 35% 35%, rgba(255,244,150,0.42) 0%, rgba(255,205,50,0.2) 55%, rgba(230,150,10,0.12) 100%); box-shadow: inset 0 0 22px rgba(255,215,60,0.6);"></div>`;
-            }
-            let html = '';
-            if (saborId === 'hawaiana') {
-                puntos.forEach(([x, y, esc], i) => { html += renderPieza(i % 2 === 0 ? 'jamon' : 'pina', x, y, i, esc); });
-            } else if (saborId === 'mixta') {
-                const tipos = ['jamon', 'chorizo', 'aji', 'cebolla', 'aceitunas'];
-                puntos.forEach(([x, y, esc], i) => { html += renderPieza(tipos[i % tipos.length], x, y, i, esc); });
-            } else if (saborId === '4_estaciones') {
-                puntos.forEach(([x, y, esc], i) => {
-                    let tipo = 'jamon';
-                    if (x < 50 && y < 50) tipo = 'jamon';
-                    else if (x >= 50 && y < 50) tipo = 'chorizo';
-                    else if (x < 50 && y >= 50) tipo = 'aji';
-                    else tipo = 'aceitunas';
-                    html += renderPieza(tipo, x, y, i, esc);
-                });
-            } else {
-                puntos.forEach(([x, y, esc], i) => { html += renderPieza(saborId, x, y, i, esc); });
-            }
-            return `<div class="absolute inset-0 pointer-events-none" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);">${html}</div>`;
-        }
-
-        // ============================================================
-        // ACTUALIZAR PIZZA
-        // ============================================================
-        function actualizarPizzaVisual(conTransicion = true, direccion = 'derecha') {
-            const pizza = pizzas[indiceActual];
-            const totalAgregos = obtenerTotalAgregos();
-            const precioFinal = pizza.precio + saborActual.extraFamiliar + totalAgregos;
-
-            if (conTransicion) rotacionAcumulada += (direccion === 'derecha' ? 180 : -180);
-            rotacionAcumulada = ((rotacionAcumulada % 360) + 360) % 360;
-
-            const factor = esMobile() ? 0.72 : 1;
-            const w = Math.round(pizza.anchoPx * factor);
-            const h = Math.round(pizza.altoPx * factor);
-            pizzaVisual.style.width = w + 'px';
-            pizzaVisual.style.height = h + 'px';
-            pizzaVisual.classList.remove('pizza-redonda', 'pizza-rectangular');
-            pizzaVisual.classList.add(pizza.tipo === 'rectangular' ? 'pizza-rectangular' : 'pizza-redonda');
-
-            const toppingsHTML = generarToppingsHTML(saborActual.id);
-            const textoAgregos = agregosSeleccionados.length > 0 ? ` + ${agregosSeleccionados.length} agrego(s)` : '';
-            const overlaySabor = (saborActual.id !== 'queso' || agregosSeleccionados.length > 0)
-                ? `<div class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/75 text-[#ffde00] text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap shadow border border-[#ffde00]/50 pointer-events-none z-10">${saborActual.icono} ${escaparHTML(saborActual.nombre)}${escaparHTML(textoAgregos)}</div>`
-                : '';
-
-            pizzaVisual.innerHTML = `
-                <img src="${pizza.imagen}" alt="${escaparHTML(pizza.nombre)}" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
-                ${toppingsHTML}
-                ${overlaySabor}
-            `;
-
-            tagNombre.textContent = `${pizza.nombre} • ${saborActual.nombre}${textoAgregos}`;
-            tagMedida.textContent = pizza.medida;
-            tagPrecio.textContent = fmtPrecio(precioFinal);
-            infoMedidas.textContent = `Tamaño: ${pizza.medida}`;
-
-            crearSelector();
-        }
-
-        function cambiarPizza(nuevoIndice, direccion = 'derecha') {
-            if (nuevoIndice < 0) nuevoIndice = pizzas.length - 1;
-            if (nuevoIndice >= pizzas.length) nuevoIndice = 0;
-            if (timerCambio) clearTimeout(timerCambio);
-            indiceActual = nuevoIndice;
-
-            pizzaWrapper.style.transition = 'transform 0.32s cubic-bezier(0.4, 0, 1, 1), opacity 0.25s ease-in';
-            pizzaWrapper.style.transform = direccion === 'derecha'
-                ? 'translateX(-340px) rotate(-180deg) scale(0.75)'
-                : 'translateX(340px) rotate(180deg) scale(0.75)';
-            pizzaWrapper.style.opacity = '0';
-
-            timerCambio = setTimeout(() => {
-                timerCambio = null;
-                actualizarPizzaVisual(true, direccion);
-                const inicioX = direccion === 'derecha' ? '340px' : '-340px';
-                const inicioRot = direccion === 'derecha' ? '180deg' : '-180deg';
-                pizzaWrapper.style.transition = 'none';
-                pizzaWrapper.style.transform = `translateX(${inicioX}) rotate(${inicioRot}) scale(0.75)`;
-                void pizzaWrapper.offsetWidth;
-                pizzaWrapper.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
-                pizzaWrapper.style.transform = 'translateX(0) rotate(0deg) scale(1)';
-                pizzaWrapper.style.opacity = '1';
-            }, 240);
-        }
-
-        // ============================================================
-        // FLECHAS + SWIPE
-        // ============================================================
-        btnPrev.addEventListener('click', () => cambiarPizza(indiceActual - 1, 'izquierda'));
-        btnNext.addEventListener('click', () => cambiarPizza(indiceActual + 1, 'derecha'));
-
-        let touchStartX = 0, touchEndX = 0, arrastrando = false;
-        mesa.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-        mesa.addEventListener('touchend', (e) => { touchEndX = e.changedTouches[0].screenX; manejarSwipe(touchStartX, touchEndX); }, { passive: true });
-        mesa.addEventListener('mousedown', (e) => { if (e.target.closest('button')) return; arrastrando = true; touchStartX = e.screenX; });
-        window.addEventListener('mouseup', (e) => {
-            if (!arrastrando) return;
-            arrastrando = false;
-            touchEndX = e.screenX;
-            if (Math.abs(touchEndX - touchStartX) > 40) manejarSwipe(touchStartX, touchEndX);
-        });
-        function manejarSwipe(start, end) {
-            if (end < start - 50) cambiarPizza(indiceActual + 1, 'derecha');
-            else if (end > start + 50) cambiarPizza(indiceActual - 1, 'izquierda');
-        }
-
-        // ============================================================
-        // PERSISTENCIA DEL CARRITO
-        // ============================================================
-        function guardarCarrito() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito)); } catch (err) {}
-        }
-        function cargarCarrito() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const data = JSON.parse(raw);
-                if (Array.isArray(data)) {
-                    carrito = data.filter(it => it && typeof it.precio === 'number' && typeof it.nombreBase === 'string');
-                }
-            } catch (err) { carrito = []; }
-        }
-
-        // ============================================================
-        // PERSISTENCIA DE DATOS DE ENTREGA
-        // ============================================================
-        function guardarDatosEntrega() {
-            // Toma los valores del formulario visible (sheet en móvil, desktop en escritorio)
-            const nombre = esMobile() ? inputNombreSheet.value.trim() : inputNombreDesktop.value.trim();
-            const direccion = esMobile() ? inputDireccionSheet.value.trim() : inputDireccionDesktop.value.trim();
-            const telefono = esMobile() ? inputTelefonoSheet.value.trim() : inputTelefonoDesktop.value.trim();
-            try {
-                localStorage.setItem(STORAGE_DATOS, JSON.stringify({ nombre, direccion, telefono }));
-            } catch (err) {}
-        }
-        function cargarDatosEntrega() {
-            try {
-                const d = JSON.parse(localStorage.getItem(STORAGE_DATOS) || '{}');
-                // Rellenar ambos formularios (móvil y desktop) para que al cambiar de vista estén sincronizados
-                if (d.nombre) {
-                    inputNombreSheet.value = d.nombre;
-                    inputNombreDesktop.value = d.nombre;
-                }
-                if (d.direccion) {
-                    inputDireccionSheet.value = d.direccion;
-                    inputDireccionDesktop.value = d.direccion;
-                }
-                if (d.telefono) {
-                    inputTelefonoSheet.value = d.telefono;
-                    inputTelefonoDesktop.value = d.telefono;
-                }
-            } catch (err) {}
-        }
-        // Sincronizar cambios entre inputs móvil/desktop y guardar
-        [inputNombreSheet, inputNombreDesktop].forEach(el => {
-            el.addEventListener('input', () => {
-                inputNombreSheet.value = el.value;
-                inputNombreDesktop.value = el.value;
-                guardarDatosEntrega();
-            });
-        });
-        [inputDireccionSheet, inputDireccionDesktop].forEach(el => {
-            el.addEventListener('input', () => {
-                inputDireccionSheet.value = el.value;
-                inputDireccionDesktop.value = el.value;
-                guardarDatosEntrega();
-            });
-        });
-        [inputTelefonoSheet, inputTelefonoDesktop].forEach(el => {
-            el.addEventListener('input', () => {
-                inputTelefonoSheet.value = el.value;
-                inputTelefonoDesktop.value = el.value;
-                guardarDatosEntrega();
-            });
-        });
-
-        // ============================================================
-        // VALIDACIÓN DE DATOS DE ENTREGA
-        // ============================================================
-        function obtenerDatosEntrega() {
-            return {
-                nombre: (esMobile() ? inputNombreSheet.value : inputNombreDesktop.value).trim(),
-                direccion: (esMobile() ? inputDireccionSheet.value : inputDireccionDesktop.value).trim(),
-                telefono: (esMobile() ? inputTelefonoSheet.value : inputTelefonoDesktop.value).trim()
-            };
-        }
-
-        function validarDatosEntrega() {
-            const { direccion, telefono } = obtenerDatosEntrega();
-            if (direccion.length < 5) {
-                mostrarToast('Escribe una dirección de entrega válida.');
-                if (esMobile()) { abrirSheet(); inputDireccionSheet.focus(); }
-                else inputDireccionDesktop.focus();
-                return false;
-            }
-            if (!/^[0-9+\s-]{6,}$/.test(telefono)) {
-                mostrarToast('Escribe un teléfono de contacto válido.');
-                if (esMobile()) { abrirSheet(); inputTelefonoSheet.focus(); }
-                else inputTelefonoDesktop.focus();
-                return false;
-            }
-            return true;
-        }
-
-        // ============================================================
-        // AGREGAR AL CARRITO
-        // ============================================================
-        function agregarPizzaActual() {
-            const pizza = pizzas[indiceActual];
-            const totalAgregos = obtenerTotalAgregos();
-            const precioFinal = pizza.precio + saborActual.extraFamiliar + totalAgregos;
-            const nombresAgregos = agregosSeleccionados.map(a => a.nombre).join(', ');
-
-            carrito.push({
-                id: pizza.id,
-                nombreBase: pizza.nombre,
-                medida: pizza.medida,
-                tipo: pizza.tipo,
-                imagen: pizza.imagen,
-                sabor: saborActual.nombre,
-                saborIcono: saborActual.icono,
-                agregos: agregosSeleccionados.map(a => ({ nombre: a.nombre, precio: a.precio })),
-                precio: precioFinal
-            });
-
-            guardarCarrito();
-            actualizarCarritoUI();
-
-            const barra = $('barraPedido');
-            barra.classList.remove('pulso');
-            void barra.offsetWidth;
-            barra.classList.add('pulso');
-
-            if (esMobile()) {
-                mostrarToast('Pizza agregada', {
-                    accionTexto: 'Ver pedido',
-                    onAccion: abrirSheet,
-                    duracion: 3500
-                });
-            } else {
-                abrirModalConfirmacion(pizza, saborActual, nombresAgregos, precioFinal);
-            }
-        }
-
-        btnAgregar.addEventListener('click', agregarPizzaActual);
-        btnAgregarMobile.addEventListener('click', agregarPizzaActual);
-
-        // ============================================================
-        // MODAL (desktop)
-        // ============================================================
-        let ultimoFocoAntesModal = null;
-        function abrirModalConfirmacion(pizza, sabor, agregosTexto, precioFinal) {
-            modalPizzaImg.src = pizza.imagen;
-            modalPizzaImg.alt = `${pizza.nombre} ${sabor.nombre}`;
-            modalPizzaImg.onerror = () => { modalPizzaImg.onerror = null; modalPizzaImg.src = 'https://placehold.co/400x400/d9821b/ffffff?text=Pizza'; };
-            modalPizzaMedida.textContent = pizza.medida;
-            modalPizzaNombre.textContent = pizza.nombre;
-            modalPizzaDetalle.textContent = agregosTexto ? `Tipo: ${sabor.nombre} • Agregos: ${agregosTexto}` : `Tipo: ${sabor.nombre}`;
-            modalPizzaPrecio.textContent = fmtPrecio(precioFinal);
-
-            ultimoFocoAntesModal = document.activeElement;
-            modalConfirmacion.classList.remove('opacity-0', 'pointer-events-none');
-            modalConfirmacion.classList.add('opacity-100');
-            modalContenido.classList.remove('scale-95');
-            modalContenido.classList.add('scale-100');
-            setTimeout(() => btnModalSeguir.focus(), 50);
-        }
-        function cerrarModalConfirmacion() {
-            modalConfirmacion.classList.remove('opacity-100');
-            modalConfirmacion.classList.add('opacity-0', 'pointer-events-none');
-            modalContenido.classList.remove('scale-100');
-            modalContenido.classList.add('scale-95');
-            if (ultimoFocoAntesModal && typeof ultimoFocoAntesModal.focus === 'function') ultimoFocoAntesModal.focus();
-        }
-        btnCerrarModal.addEventListener('click', cerrarModalConfirmacion);
-        btnModalSeguir.addEventListener('click', cerrarModalConfirmacion);
-        modalConfirmacion.addEventListener('click', (e) => { if (e.target === modalConfirmacion) cerrarModalConfirmacion(); });
-
-        // ============================================================
-        // RENDER DEL CARRITO
-        // ============================================================
-        function construirItemCarrito(item, index, compacto = false) {
-            const li = document.createElement('li');
-            li.className = compacto
-                ? 'flex justify-between items-center py-2.5 gap-2'
-                : 'flex justify-between items-center py-3 px-2 font-semibold gap-3';
-
-            const detalle = document.createElement('div');
-            detalle.className = 'flex items-center gap-3 min-w-0';
-
-            const img = document.createElement('img');
-            img.src = item.imagen;
-            img.alt = item.nombreBase;
-            img.className = `w-11 h-11 object-cover border border-[#d47a19] shrink-0 ${item.tipo === 'rectangular' ? 'rounded-md' : 'rounded-full'}`;
-            img.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/100x100/d9821b/ffffff?text=P'; };
-
-            const texto = document.createElement('div');
-            texto.className = 'min-w-0';
-
-            const strong = document.createElement('strong');
-            strong.className = 'block text-sm leading-tight';
-            strong.textContent = item.nombreBase;
-            texto.appendChild(strong);
-
-            const saborSpan = document.createElement('span');
-            saborSpan.className = 'text-stone-600 text-xs block truncate';
-            const agregosTxt = item.agregos && item.agregos.length ? ` + ${item.agregos.map(a => a.nombre).join(', ')}` : '';
-            saborSpan.textContent = `${item.sabor}${agregosTxt}`;
-            texto.appendChild(saborSpan);
-
-            const medidaSpan = document.createElement('span');
-            medidaSpan.className = 'text-stone-500 text-xs block';
-            medidaSpan.textContent = item.medida;
-            texto.appendChild(medidaSpan);
-
-            detalle.appendChild(img);
-            detalle.appendChild(texto);
-
-            const acciones = document.createElement('div');
-            acciones.className = 'flex items-center gap-2 shrink-0';
-
-            const precio = document.createElement('span');
-            precio.className = 'font-extrabold text-[#2b1810] text-sm';
-            precio.textContent = fmtPrecio(item.precio);
-
-            const btnEliminar = document.createElement('button');
-            btnEliminar.type = 'button';
-            btnEliminar.dataset.eliminar = String(index);
-            btnEliminar.className = 'bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs transition cursor-pointer btn-touch';
-            btnEliminar.title = 'Quitar';
-            btnEliminar.setAttribute('aria-label', `Quitar ${item.nombreBase}`);
-            btnEliminar.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-
-            acciones.appendChild(precio);
-            acciones.appendChild(btnEliminar);
-
-            li.appendChild(detalle);
-            li.appendChild(acciones);
-            return li;
-        }
-
-        function renderLista(ul, compacto) {
-            ul.innerHTML = '';
-            if (carrito.length === 0) {
-                const li = document.createElement('li');
-                li.className = 'py-4 text-stone-500 text-center font-semibold text-sm';
-                li.textContent = 'Aún no has agregado pizzas. ¡Elige tu favorita!';
-                ul.appendChild(li);
-                return;
-            }
-            carrito.forEach((item, index) => ul.appendChild(construirItemCarrito(item, index, compacto)));
-        }
-
-        function actualizarCarritoUI() {
-            const total = carrito.reduce((s, it) => s + it.precio, 0);
-            const cantidad = carrito.length;
-
-            renderLista(listaCarritoDesktop, false);
-            totalPagarDesktop.textContent = fmtPrecio(total);
-
-            renderLista(listaCarritoSheet, true);
-            totalPagarSheet.textContent = fmtPrecio(total);
-
-            if (cantidad === 0) {
-                barraResumen.textContent = 'Vacío';
-                badgeCarrito.classList.add('hidden');
-            } else {
-                barraResumen.textContent = `${cantidad} pizza${cantidad !== 1 ? 's' : ''} • ${fmtPrecio(total)}`;
-                badgeCarrito.textContent = String(cantidad);
-                badgeCarrito.classList.remove('hidden');
-            }
-        }
-
-        [listaCarritoDesktop, listaCarritoSheet].forEach(ul => {
-            ul.addEventListener('click', (e) => {
-                const btn = e.target.closest('[data-eliminar]');
-                if (!btn) return;
-                const idx = Number(btn.dataset.eliminar);
-                if (!Number.isInteger(idx) || idx < 0 || idx >= carrito.length) return;
-                carrito.splice(idx, 1);
-                guardarCarrito();
-                actualizarCarritoUI();
-            });
-        });
-
-        // ============================================================
-        // WHATSAPP (con datos de entrega)
-        // ============================================================
-        function enviarPorWhatsApp() {
-            if (carrito.length === 0) {
-                mostrarToast('Primero agrega al menos una pizza a tu pedido.');
-                return;
-            }
-            if (!validarDatosEntrega()) return;
-
-            const { nombre, direccion, telefono } = obtenerDatosEntrega();
-            guardarDatosEntrega();
-
-            let mensaje = '¡Hola Pizzas Curazao! Quisiera hacer el siguiente pedido:\n\n';
-            let total = 0;
-            carrito.forEach((item, i) => {
-                const agregosTxt = item.agregos && item.agregos.length ? ` + ${item.agregos.map(a => a.nombre).join(', ')}` : '';
-                mensaje += `${i + 1}. ${item.nombreBase} (${item.medida}) - ${item.sabor}${agregosTxt} - ${fmtPrecio(item.precio)}\n`;
-                total += item.precio;
-            });
-            mensaje += `\nTotal: ${fmtPrecio(total)}\n\n`;
-            mensaje += `📍 Dirección: ${direccion}\n`;
-            mensaje += `📞 Teléfono: ${telefono}\n`;
-            if (nombre) mensaje += `👤 Nombre: ${nombre}\n`;
-            mensaje += `\nPor favor confirmar disponibilidad. ¡Gracias!`;
-
-            const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        btnWhatsAppDesktop.addEventListener('click', enviarPorWhatsApp);
-        btnSheetWhatsApp.addEventListener('click', () => { enviarPorWhatsApp(); });
-        btnModalWhatsApp.addEventListener('click', () => { enviarPorWhatsApp(); cerrarModalConfirmacion(); });
-
-        // ============================================================
-        // INIT
-        // ============================================================
-        cargarCarrito();
-        cargarDatosEntrega();
-        crearSelectorSabores();
-        crearSelectorAgregos();
-        actualizarPizzaVisual(false);
-        actualizarCarritoUI();
-
-        let resizeTimer = null;
-        window.addEventListener('resize', () => {
-            if (resizeTimer) clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                actualizarPizzaVisual(false);
-                if (!esMobile() && sheetAbierto) cerrarSheet();
-            }, 150);
-        });
-    </script>
+        <h4 class="text-sm font-extrabold text-white leading-tight">${escaparHTML(p.nombre)}</h4>
+        <span class="text-xs text-slate-400 block">${escaparHTML(p.medida)}</span>
+        <div class="font-extrabold text-[#ffde00] text-base mt-1">${fmtPrecio(precioMostrar)}</div>
+      `;
+      card.addEventListener('click', () => {
+        if (idx === indiceActual) return;
+        cambiarPizza(idx, idx > indiceActual ? 'derecha' : 'izquierda');
+      });
+      selectorTira.appendChild(card);
+    });
+  }
+
+  // ===== TOPPINGS SVG =====
+  function generarToppingsHTML(saborId) {
+    if (saborId === 'queso') return '';
+    const puntos = [
+      [24, 29, 1.05], [47, 19, 0.95], [71, 26, 1.08],
+      [18, 51, 0.92], [37, 41, 1.0],  [57, 39, 1.06], [79, 50, 0.96],
+      [27, 73, 1.02], [49, 64, 0.98], [72, 71, 1.04],
+      [35, 29, 0.9],  [62, 31, 0.95], [42, 57, 1.02], [63, 56, 0.94],
+      [32, 61, 0.88], [52, 49, 1.05], [65, 43, 0.9],  [45, 76, 0.96]
+    ];
+    const renderPieza = (tipo, x, y, i, esc = 1) => {
+      const rot = (i * 53 + 17) % 360;
+      const w = (11.5 * esc).toFixed(1);
+      const base = `position:absolute;left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1/1;transform:translate(-50%,-50%) rotate(${rot}deg);pointer-events:none;filter:drop-shadow(1px 2px 2.5px rgba(30,10,0,0.55));`;
+      switch (tipo) {
+        case 'jamon': return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="jam${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5a3a3"/><stop offset="55%" stop-color="#df6d6d"/><stop offset="100%" stop-color="#b84444"/></linearGradient></defs><path d="M8,16 Q28,8 50,18 Q54,32 48,46 Q26,52 10,42 Q6,28 8,16 Z" fill="url(#jam${i})" stroke="#9e3636" stroke-width="1.2"/><path d="M16,24 Q30,20 42,27" stroke="rgba(255,225,225,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18,35 Q32,33 44,38" stroke="rgba(255,210,210,0.35)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+        case 'chorizo': return `<svg style="${base}" viewBox="0 0 60 60"><defs><radialGradient id="cho${i}" cx="42%" cy="38%" r="58%"><stop offset="0%" stop-color="#d94230"/><stop offset="68%" stop-color="#a82015"/><stop offset="100%" stop-color="#5e0e08"/></radialGradient></defs><circle cx="30" cy="30" r="24" fill="url(#cho${i})" stroke="#4d0a05" stroke-width="1.5"/><circle cx="21" cy="22" r="2.8" fill="#f3c6a5" opacity="0.65"/><circle cx="36" cy="19" r="2.1" fill="#f3c6a5" opacity="0.55"/><circle cx="28" cy="34" r="3.1" fill="#f3c6a5" opacity="0.6"/><circle cx="40" cy="36" r="2.2" fill="#f3c6a5" opacity="0.5"/><circle cx="19" cy="38" r="1.9" fill="#f3c6a5" opacity="0.45"/><ellipse cx="24" cy="16" rx="9" ry="3.5" fill="rgba(255,255,255,0.18)" transform="rotate(-20 24 16)"/></svg>`;
+        case 'aji': return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="aji${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1b5e20"/><stop offset="50%" stop-color="#43a047"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient></defs><path d="M9,34 Q28,12 52,30 Q49,40 42,37 Q26,23 14,40 Z" fill="url(#aji${i})" stroke="#144518" stroke-width="1.2"/><path d="M16,32 Q29,18 45,30" stroke="rgba(200,255,200,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+        case 'cebolla': return `<svg style="${base}" viewBox="0 0 60 60"><path d="M12,38 Q28,12 48,34" fill="none" stroke="#f5eef8" stroke-width="6.5" stroke-linecap="round" opacity="0.88"/><path d="M12,38 Q28,12 48,34" fill="none" stroke="#d2b4de" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/></svg>`;
+        case 'perrito': return `<svg style="${base}" viewBox="0 0 60 60"><defs><radialGradient id="per${i}" cx="45%" cy="40%" r="55%"><stop offset="0%" stop-color="#f29b9b"/><stop offset="70%" stop-color="#d4635a"/><stop offset="100%" stop-color="#9e3229"/></radialGradient></defs><circle cx="30" cy="30" r="20" fill="url(#per${i})" stroke="#7d221b" stroke-width="1.5"/><circle cx="30" cy="30" r="14" fill="none" stroke="rgba(255,220,200,0.28)" stroke-width="1.5"/><ellipse cx="25" cy="21" rx="6" ry="2.5" fill="rgba(255,255,255,0.22)" transform="rotate(-25 25 21)"/></svg>`;
+        case 'aceitunas': return `<svg style="${base}" viewBox="0 0 60 60"><circle cx="30" cy="30" r="18" fill="none" stroke="#1c1c1c" stroke-width="11"/><circle cx="30" cy="30" r="18" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-dasharray="18 40" stroke-linecap="round"/><circle cx="30" cy="30" r="12" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/></svg>`;
+        case 'atun': return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="atu${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d7ccc8"/><stop offset="55%" stop-color="#a1887f"/><stop offset="100%" stop-color="#6d4c41"/></linearGradient></defs><path d="M12,24 Q24,10 42,18 Q54,30 44,44 Q28,50 14,40 Q8,32 12,24 Z" fill="url(#atu${i})" stroke="#5d4037" stroke-width="1"/><path d="M18,26 L38,22 M16,33 L42,29 M20,40 L39,37" stroke="rgba(93,64,55,0.45)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+        case 'pina': return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="pin${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff59d"/><stop offset="60%" stop-color="#fdd835"/><stop offset="100%" stop-color="#f57f17"/></linearGradient></defs><polygon points="14,14 48,18 44,46 12,42" fill="url(#pin${i})" stroke="#e65100" stroke-width="1.2" stroke-linejoin="round"/><path d="M18,20 L42,23 M17,28 L41,31 M16,36 L40,39" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+        default: return '';
+      }
+    };
+    if (saborId === 'doble_queso') {
+      return `<div class="absolute inset-[6%] rounded-[inherit] pointer-events-none" style="background: radial-gradient(circle at 35% 35%, rgba(255,244,150,0.42) 0%, rgba(255,205,50,0.2) 55%, rgba(230,150,10,0.12) 100%); box-shadow: inset 0 0 22px rgba(255,215,60,0.6);"></div>`;
+    }
+    let html = '';
+    if (saborId === 'hawaiana') {
+      puntos.forEach(([x, y, esc], i) => { html += renderPieza(i % 2 === 0 ? 'jamon' : 'pina', x, y, i, esc); });
+    } else if (saborId === 'mixta') {
+      const tipos = ['jamon', 'chorizo', 'aji', 'cebolla', 'aceitunas'];
+      puntos.forEach(([x, y, esc], i) => { html += renderPieza(tipos[i % tipos.length], x, y, i, esc); });
+    } else if (saborId === '4_estaciones') {
+      puntos.forEach(([x, y, esc], i) => {
+        let tipo = 'jamon';
+        if (x < 50 && y < 50) tipo = 'jamon';
+        else if (x >= 50 && y < 50) tipo = 'chorizo';
+        else if (x < 50 && y >= 50) tipo = 'aji';
+        else tipo = 'aceitunas';
+        html += renderPieza(tipo, x, y, i, esc);
+      });
+    } else {
+      puntos.forEach(([x, y, esc], i) => { html += renderPieza(saborId, x, y, i, esc); });
+    }
+    return `<div class="absolute inset-0 pointer-events-none" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);">${html}</div>`;
+  }
+
+  // ===== ACTUALIZAR PIZZA =====
+  function actualizarPizzaVisual(conTransicion = true, direccion = 'derecha') {
+    const pizza = pizzas[indiceActual];
+    const totalAgregos = obtenerTotalAgregos();
+    const precioFinal = pizza.precio + saborActual.extraFamiliar + totalAgregos;
+    if (conTransicion) rotacionAcumulada += (direccion === 'derecha' ? 180 : -180);
+    rotacionAcumulada = ((rotacionAcumulada % 360) + 360) % 360;
+    const factor = esMobile() ? 0.72 : 1;
+    const w = Math.round(pizza.anchoPx * factor);
+    const h = Math.round(pizza.altoPx * factor);
+    pizzaVisual.style.width = w + 'px';
+    pizzaVisual.style.height = h + 'px';
+    pizzaVisual.classList.remove('pizza-redonda', 'pizza-rectangular');
+    pizzaVisual.classList.add(pizza.tipo === 'rectangular' ? 'pizza-rectangular' : 'pizza-redonda');
+
+    const toppingsHTML = generarToppingsHTML(saborActual.id);
+    const textoAgregos = agregosSeleccionados.length > 0 ? ` + ${agregosSeleccionados.length} agrego(s)` : '';
+    const overlaySabor = (saborActual.id !== 'queso' || agregosSeleccionados.length > 0)
+      ? `<div class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/75 text-[#ffde00] text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap shadow border border-[#ffde00]/50 pointer-events-none z-10">${saborActual.icono} ${escaparHTML(saborActual.nombre)}${escaparHTML(textoAgregos)}</div>`
+      : '';
+
+    pizzaVisual.innerHTML = `
+      <img src="${pizza.imagen}" alt="${escaparHTML(pizza.nombre)}" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
+      ${toppingsHTML}
+      ${overlaySabor}
+    `;
+    tagNombre.textContent = `${pizza.nombre} • ${saborActual.nombre}${textoAgregos}`;
+    tagMedida.textContent = pizza.medida;
+    tagPrecio.textContent = fmtPrecio(precioFinal);
+    infoMedidas.textContent = `Tamaño: ${pizza.medida}`;
+    crearSelector();
+    actualizarHero();
+  }
+
+  function cambiarPizza(nuevoIndice, direccion = 'derecha') {
+    if (nuevoIndice < 0) nuevoIndice = pizzas.length - 1;
+    if (nuevoIndice >= pizzas.length) nuevoIndice = 0;
+    if (timerCambio) clearTimeout(timerCambio);
+    indiceActual = nuevoIndice;
+    pizzaWrapper.style.transition = 'transform 0.32s cubic-bezier(0.4, 0, 1, 1), opacity 0.25s ease-in';
+    pizzaWrapper.style.transform = direccion === 'derecha'
+      ? 'translateX(-340px) rotate(-180deg) scale(0.75)'
+      : 'translateX(340px) rotate(180deg) scale(0.75)';
+    pizzaWrapper.style.opacity = '0';
+    timerCambio = setTimeout(() => {
+      timerCambio = null;
+      actualizarPizzaVisual(true, direccion);
+      const inicioX = direccion === 'derecha' ? '340px' : '-340px';
+      const inicioRot = direccion === 'derecha' ? '180deg' : '-180deg';
+      pizzaWrapper.style.transition = 'none';
+      pizzaWrapper.style.transform = `translateX(${inicioX}) rotate(${inicioRot}) scale(0.75)`;
+      void pizzaWrapper.offsetWidth;
+      pizzaWrapper.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+      pizzaWrapper.style.transform = 'translateX(0) rotate(0deg) scale(1)';
+      pizzaWrapper.style.opacity = '1';
+    }, 240);
+  }
+
+  // ===== FLECHAS + SWIPE =====
+  btnPrev.addEventListener('click', () => cambiarPizza(indiceActual - 1, 'izquierda'));
+  btnNext.addEventListener('click', () => cambiarPizza(indiceActual + 1, 'derecha'));
+  let touchStartX = 0, touchEndX = 0, arrastrando = false;
+  mesa.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  mesa.addEventListener('touchend', (e) => { touchEndX = e.changedTouches[0].screenX; manejarSwipe(touchStartX, touchEndX); }, { passive: true });
+  mesa.addEventListener('mousedown', (e) => { if (e.target.closest('button')) return; arrastrando = true; touchStartX = e.screenX; });
+  window.addEventListener('mouseup', (e) => {
+    if (!arrastrando) return;
+    arrastrando = false; touchEndX = e.screenX;
+    if (Math.abs(touchEndX - touchStartX) > 40) manejarSwipe(touchStartX, touchEndX);
+  });
+  function manejarSwipe(start, end) {
+    if (end < start - 50) cambiarPizza(indiceActual + 1, 'derecha');
+    else if (end > start + 50) cambiarPizza(indiceActual - 1, 'izquierda');
+  }
+
+  // ===== PERSISTENCIA =====
+  function guardarCarrito() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito)); } catch (err) {} }
+  function cargarCarrito() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (Array.isArray(data)) carrito = data.filter(it => it && typeof it.precio === 'number' && typeof it.nombreBase === 'string');
+    } catch (err) { carrito = []; }
+  }
+  function guardarDatosEntrega() {
+    const nombre = esMobile() ? inputNombreSheet.value.trim() : inputNombreDesktop.value.trim();
+    const direccion = esMobile() ? inputDireccionSheet.value.trim() : inputDireccionDesktop.value.trim();
+    const telefono = esMobile() ? inputTelefonoSheet.value.trim() : inputTelefonoDesktop.value.trim();
+    try { localStorage.setItem(STORAGE_DATOS, JSON.stringify({ nombre, direccion, telefono })); } catch (err) {}
+  }
+  function cargarDatosEntrega() {
+    try {
+      const d = JSON.parse(localStorage.getItem(STORAGE_DATOS) || '{}');
+      if (d.nombre) { inputNombreSheet.value = d.nombre; inputNombreDesktop.value = d.nombre; }
+      if (d.direccion) { inputDireccionSheet.value = d.direccion; inputDireccionDesktop.value = d.direccion; }
+      if (d.telefono) { inputTelefonoSheet.value = d.telefono; inputTelefonoDesktop.value = d.telefono; }
+    } catch (err) {}
+  }
+  [inputNombreSheet, inputNombreDesktop].forEach(el => el.addEventListener('input', () => { inputNombreSheet.value = el.value; inputNombreDesktop.value = el.value; guardarDatosEntrega(); }));
+  [inputDireccionSheet, inputDireccionDesktop].forEach(el => el.addEventListener('input', () => { inputDireccionSheet.value = el.value; inputDireccionDesktop.value = el.value; guardarDatosEntrega(); }));
+  [inputTelefonoSheet, inputTelefonoDesktop].forEach(el => el.addEventListener('input', () => { inputTelefonoSheet.value = el.value; inputTelefonoDesktop.value = el.value; guardarDatosEntrega(); }));
+
+  function obtenerDatosEntrega() {
+    return {
+      nombre: (esMobile() ? inputNombreSheet.value : inputNombreDesktop.value).trim(),
+      direccion: (esMobile() ? inputDireccionSheet.value : inputDireccionDesktop.value).trim(),
+      telefono: (esMobile() ? inputTelefonoSheet.value : inputTelefonoDesktop.value).trim()
+    };
+  }
+  function validarDatosEntrega() {
+    const { direccion, telefono } = obtenerDatosEntrega();
+    if (direccion.length < 5) {
+      mostrarToast('Escribe una dirección de entrega válida.');
+      if (esMobile()) { abrirSheet(); inputDireccionSheet.focus(); } else inputDireccionDesktop.focus();
+      return false;
+    }
+    if (!/^[0-9+\s-]{6,}$/.test(telefono)) {
+      mostrarToast('Escribe un teléfono de contacto válido.');
+      if (esMobile()) { abrirSheet(); inputTelefonoSheet.focus(); } else inputTelefonoDesktop.focus();
+      return false;
+    }
+    return true;
+  }
+
+  // ===== AGREGAR PIZZA (SIN MODAL INTERRUPTOR) =====
+  function agregarPizza(pizza, sabor, agregos, origenEl = null) {
+    const totalAgregos = agregos.reduce((s, a) => s + a.precio, 0);
+    const precioFinal = pizza.precio + sabor.extraFamiliar + totalAgregos;
+    carrito.push({
+      id: pizza.id, nombreBase: pizza.nombre, medida: pizza.medida, tipo: pizza.tipo, imagen: pizza.imagen,
+      sabor: sabor.nombre, saborIcono: sabor.icono,
+      agregos: agregos.map(a => ({ nombre: a.nombre, precio: a.precio })), precio: precioFinal
+    });
+    guardarCarrito();
+    actualizarCarritoUI();
+
+    // Animación de vuelo al carrito (si es posible)
+    const target = esMobile() ? badgeCarrito : document.querySelector('.order-card');
+    if (origenEl && target) flyToCart(origenEl, target);
+
+    // Pulso en barra
+    const barra = $('barraPedido');
+    if (barra) { barra.classList.remove('pulso'); void barra.offsetWidth; barra.classList.add('pulso'); }
+
+    // Toast no intrusivo (arriba, desaparece solo)
+    mostrarToast(`¡${pizza.nombre} • ${sabor.nombre} agregada!`, {
+      accionTexto: 'Ver pedido',
+      onAccion: () => { if (esMobile()) abrirSheet(); },
+      duracion: 2800
+    });
+  }
+
+  btnAgregar.addEventListener('click', () => agregarPizza(pizzas[indiceActual], saborActual, [...agregosSeleccionados], btnAgregar));
+  btnAgregarMobile.addEventListener('click', () => agregarPizza(pizzas[indiceActual], saborActual, [...agregosSeleccionados], pizzaVisual));
+
+  // ===== RENDER CARRITO =====
+  function construirItemCarrito(item, index, compacto = false) {
+    const li = document.createElement('li');
+    li.className = compacto ? 'order-item rounded-xl p-2.5 flex justify-between items-center gap-2' : 'order-item rounded-xl p-3 flex justify-between items-center gap-3';
+    const detalle = document.createElement('div');
+    detalle.className = 'flex items-center gap-3 min-w-0';
+    const img = document.createElement('img');
+    img.src = item.imagen; img.alt = item.nombreBase;
+    img.className = `w-10 h-10 object-cover border border-white/10 shrink-0 ${item.tipo === 'rectangular' ? 'rounded-md' : 'rounded-full'}`;
+    img.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/100x100/d9821b/ffffff?text=P'; };
+    const texto = document.createElement('div');
+    texto.className = 'min-w-0';
+    const strong = document.createElement('strong');
+    strong.className = 'block text-sm leading-tight text-white';
+    strong.textContent = item.nombreBase;
+    texto.appendChild(strong);
+    const saborSpan = document.createElement('span');
+    saborSpan.className = 'text-slate-400 text-xs block truncate';
+    const agregosTxt = item.agregos && item.agregos.length ? ` + ${item.agregos.map(a => a.nombre).join(', ')}` : '';
+    saborSpan.textContent = `${item.sabor}${agregosTxt}`;
+    texto.appendChild(saborSpan);
+    const medidaSpan = document.createElement('span');
+    medidaSpan.className = 'text-slate-500 text-xs block';
+    medidaSpan.textContent = item.medida;
+    texto.appendChild(medidaSpan);
+    detalle.appendChild(img); detalle.appendChild(texto);
+
+    const acciones = document.createElement('div');
+    acciones.className = 'flex items-center gap-2 shrink-0';
+    const precio = document.createElement('span');
+    precio.className = 'font-extrabold text-[#ffde00] text-sm';
+    precio.textContent = fmtPrecio(item.precio);
+    const btnEliminar = document.createElement('button');
+    btnEliminar.type = 'button'; btnEliminar.dataset.eliminar = String(index);
+    btnEliminar.className = 'bg-white/10 hover:bg-[#e11d2e] text-white w-7 h-7 rounded-full flex items-center justify-center text-xs transition cursor-pointer btn-touch';
+    btnEliminar.setAttribute('aria-label', `Quitar ${item.nombreBase}`);
+    btnEliminar.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    acciones.appendChild(precio); acciones.appendChild(btnEliminar);
+    li.appendChild(detalle); li.appendChild(acciones);
+    return li;
+  }
+
+  function renderLista(ul, compacto) {
+    ul.innerHTML = '';
+    if (carrito.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'py-4 text-slate-400 text-center font-semibold text-sm';
+      li.textContent = 'Aún no has agregado pizzas. ¡Elige tu favorita!';
+      ul.appendChild(li); return;
+    }
+    carrito.forEach((item, index) => ul.appendChild(construirItemCarrito(item, index, compacto)));
+  }
+
+  function actualizarCarritoUI() {
+    const total = carrito.reduce((s, it) => s + it.precio, 0);
+    const cantidad = carrito.length;
+    renderLista(listaCarritoDesktop, false);
+    totalPagarDesktop.textContent = fmtPrecio(total);
+    desktopCantidad.textContent = `${cantidad} ítem${cantidad !== 1 ? 's' : ''}`;
+
+    renderLista(listaCarritoSheet, true);
+    totalPagarSheet.textContent = fmtPrecio(total);
+
+    if (cantidad === 0) {
+      barraResumen.textContent = 'Vacío';
+      badgeCarrito.classList.add('hidden');
+    } else {
+      barraResumen.textContent = `${cantidad} pizza${cantidad !== 1 ? 's' : ''} • ${fmtPrecio(total)}`;
+      badgeCarrito.textContent = String(cantidad);
+      badgeCarrito.classList.remove('hidden');
+    }
+
+    // Barra de envío gratis
+    if (total > 0) {
+      envioGratisBox.classList.remove('hidden');
+      const pct = Math.min(100, Math.round((total / MONTO_ENVIO_GRATIS) * 100));
+      envioGratisBar.style.width = pct + '%';
+      envioGratisTexto.textContent = total >= MONTO_ENVIO_GRATIS ? '¡Envío gratis!' : `${fmtPrecio(total)} / ${fmtPrecio(MONTO_ENVIO_GRATIS)}`;
+    } else {
+      envioGratisBox.classList.add('hidden');
+    }
+  }
+
+  [listaCarritoDesktop, listaCarritoSheet].forEach(ul => {
+    ul.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-eliminar]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.eliminar);
+      if (!Number.isInteger(idx) || idx < 0 || idx >= carrito.length) return;
+      carrito.splice(idx, 1);
+      guardarCarrito(); actualizarCarritoUI();
+    });
+  });
+
+  // ===== WHATSAPP =====
+  function enviarPorWhatsApp() {
+    if (carrito.length === 0) { mostrarToast('Primero agrega al menos una pizza.'); return; }
+    if (!validarDatosEntrega()) return;
+    const { nombre, direccion, telefono } = obtenerDatosEntrega();
+    guardarDatosEntrega();
+    let mensaje = '¡Hola Pizzas Curazao! Quisiera hacer el siguiente pedido:\n\n';
+    let total = 0;
+    carrito.forEach((item, i) => {
+      const agregosTxt = item.agregos && item.agregos.length ? ` + ${item.agregos.map(a => a.nombre).join(', ')}` : '';
+      mensaje += `${i + 1}. ${item.nombreBase} (${item.medida}) - ${item.sabor}${agregosTxt} - ${fmtPrecio(item.precio)}\n`;
+      total += item.precio;
+    });
+    mensaje += `\nTotal: ${fmtPrecio(total)}\n\n`;
+    mensaje += `📍 Dirección: ${direccion}\n📞 Teléfono: ${telefono}\n`;
+    if (nombre) mensaje += `👤 Nombre: ${nombre}\n`;
+    mensaje += `\nPor favor confirmar disponibilidad. ¡Gracias!`;
+    const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  btnWhatsAppDesktop.addEventListener('click', enviarPorWhatsApp);
+  btnSheetWhatsApp.addEventListener('click', () => { enviarPorWhatsApp(); });
+
+  // ===== INIT =====
+  cargarCarrito();
+  cargarDatosEntrega();
+  crearSelectorSabores();
+  crearSelectorAgregos();
+  actualizarPizzaVisual(false);
+  actualizarHero();
+  actualizarCarritoUI();
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      actualizarPizzaVisual(false);
+      if (!esMobile() && sheetAbierto) cerrarSheet();
+    }, 150);
+  });
+</script>
 </body>
 </html>
