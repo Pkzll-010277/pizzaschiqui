@@ -1,4 +1,4 @@
-const CACHE_NAME = 'curazao-v1';
+const CACHE_NAME = 'curazao-tienda-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const APP_SHELL = [
   'https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://i.postimg.cc/Fssr6b0Z/pizza-base.png',
-  'https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1200&q=80'
+  'https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1200&q=80',
+  'https://raw.githubusercontent.com/elresolvito/elresolvito.github.io/main/data/productos.csv'
 ];
 
 self.addEventListener('install', (event) => {
@@ -35,6 +36,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const esNavegacion = req.mode === 'navigate';
+  const esCSV = req.url.includes('productos.csv');
 
   if (esNavegacion) {
     event.respondWith(
@@ -43,6 +45,18 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
         return res;
       }).catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // CSV: network-first para tener precios frescos, fallback a caché
+  if (esCSV) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }
@@ -59,7 +73,7 @@ self.addEventListener('fetch', (event) => {
       }).catch(() => {
         if (req.destination === 'image') {
           return new Response(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="#d9821b"/><text x="50%" y="50%" fill="#fff" font-size="14" text-anchor="middle" dy=".3em">Pizza</text></svg>',
+            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="#d9821b"/><text x="50%" y="50%" fill="#fff" font-size="14" text-anchor="middle" dy=".3em">Producto</text></svg>',
             { headers: { 'Content-Type': 'image/svg+xml' } }
           );
         }
