@@ -28,7 +28,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<!-- Precarga de recursos críticos -->
 <link rel="preload" as="image" href="https://i.postimg.cc/Fssr6b0Z/pizza-base.png">
 <link rel="preload" as="fetch" crossorigin="anonymous"
       href="https://raw.githubusercontent.com/elresolvito/elresolvito.github.io/main/data/productos.csv">
@@ -350,7 +349,7 @@
         <span class="block text-lg sm:text-2xl lg:text-3xl mt-1.5 font-normal tracking-normal" style="color:var(--muted)">pizzas recién horneadas y tienda completa</span>
       </h1>
       <p class="mt-4 max-w-xl text-xs sm:text-sm leading-relaxed" style="color:var(--muted)">
-        Pide tus pizzas y añade productos de la tienda El Resolvito en un solo pedido. Entrega en bicicleta en Habana Vieja.
+        Pide tus pizzas y añade productos de la tienda El Resolvito en un solo pedido. Precios en pesos cubanos (CUP). Entrega en bicicleta en Habana Vieja.
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-3">
         <a href="#mesa" id="btnEmpezar" class="btn-touch cta-red text-white font-extrabold px-6 py-3 rounded-xl flex items-center gap-2 transition text-sm">
@@ -411,7 +410,7 @@
         <div class="rounded-lg px-2.5 sm:px-4 py-1 mt-8 sm:mt-10 flex items-center gap-2 shadow-lg z-10 max-w-[92%] border" style="background:color-mix(in srgb,var(--panel) 90%,transparent);border-color:var(--line)">
           <span class="font-display text-xs sm:text-lg truncate" id="tagNombre">Normal • Queso</span>
           <span class="px-1.5 py-0.5 rounded font-bold text-[10px] sm:text-xs" style="background:var(--panel-2);color:var(--muted)" id="tagMedida">18 cm</span>
-          <span class="text-white font-extrabold text-xs sm:text-base px-2 py-0.5 rounded" style="background:var(--red)" id="tagPrecio">$500</span>
+          <span class="text-white font-extrabold text-xs sm:text-base px-2 py-0.5 rounded" style="background:var(--red)" id="tagPrecio">$500 CUP</span>
         </div>
 
         <div class="flex-1 w-full flex justify-center items-center relative" id="zonaPizza">
@@ -471,7 +470,7 @@
         <div id="envioGratisBox" class="hidden mb-2">
           <div class="flex justify-between text-[11px] mb-1">
             <span style="color:var(--muted)">Envío gratis</span>
-            <span id="envioGratisTexto" class="text-[#ffde00] font-bold">$0 / $3,000</span>
+            <span id="envioGratisTexto" class="text-[#ffde00] font-bold">$0 / $3,000 CUP</span>
           </div>
           <div class="h-1.5 rounded-full overflow-hidden" style="background:var(--panel-2)">
             <div id="envioGratisBar" class="h-full bg-gradient-to-r from-[#ffde00] to-[#f2283b] transition-all duration-500" style="width:0%"></div>
@@ -484,7 +483,7 @@
 
         <div class="mt-3 pt-3 border-t flex justify-between items-center" style="border-color:var(--line)">
           <span class="text-xs font-semibold" style="color:var(--muted)">Total</span>
-          <span id="totalPagarDesktop" class="font-display text-xl">$0</span>
+          <span id="totalPagarDesktop" class="font-display text-xl">$0 CUP</span>
         </div>
 
         <div class="mt-3 space-y-1.5">
@@ -510,7 +509,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
       <div>
         <h2 class="font-display text-2xl sm:text-3xl tracking-wide">Tienda El Resolvito</h2>
-        <p class="text-xs sm:text-sm" style="color:var(--muted)">Añade productos al mismo pedido. Mínimo de tienda: $500.</p>
+        <p class="text-xs sm:text-sm" style="color:var(--muted)">Añade productos al mismo pedido. Mínimo de tienda: $500 CUP.</p>
       </div>
     </div>
 
@@ -590,7 +589,7 @@
   <div class="px-4 pt-3 pb-4 border-t" style="border-color:var(--line);background:var(--bg-2)">
     <div class="flex justify-between items-center text-base font-extrabold mb-2">
       <span class="text-xs" style="color:var(--muted)">Total</span>
-      <span id="totalPagarSheet" class="font-display text-xl">$0</span>
+      <span id="totalPagarSheet" class="font-display text-xl">$0 CUP</span>
     </div>
     <div class="flex flex-col gap-2">
       <button id="btnSheetWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3 rounded-xl transition flex items-center justify-center gap-2 btn-touch text-sm">
@@ -641,7 +640,7 @@
         </div>
         <h3 class="font-display text-lg tracking-wide">PIZZAS CURAZAO</h3>
       </div>
-      <p class="text-xs leading-relaxed" style="color:var(--muted)">Pizzas recién horneadas y tienda El Resolvito. Entrega en bicicleta en Habana Vieja.</p>
+      <p class="text-xs leading-relaxed" style="color:var(--muted)">Pizzas recién horneadas y tienda El Resolvito. Entrega en bicicleta en Habana Vieja. Precios en CUP.</p>
     </div>
     <div class="space-y-2">
       <h4 class="font-display text-base text-[#ffde00] tracking-wide">Visítanos</h4>
@@ -657,13 +656,11 @@
     <div class="space-y-2">
       <h4 class="font-display text-base text-[#ffde00] tracking-wide">¡Pide la tuya!</h4>
       <div class="flex flex-col items-center md:items-start gap-1.5 text-xs font-bold">
-        <a href="tel:+5358613845" class="hover:opacity-80 transition flex items-center gap-2">
-          <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-5 h-5 rounded-full flex items-center justify-center text-[10px]"></i> 56382909
-        </a>
         <a href="tel:+5356382909" class="hover:opacity-80 transition flex items-center gap-2">
           <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-5 h-5 rounded-full flex items-center justify-center text-[10px]"></i> 56382909
         </a>
       </div>
+      <p class="text-[10px]" style="color:var(--muted)">Único teléfono de contacto · Precios en pesos cubanos (CUP)</p>
     </div>
   </div>
   <div class="border-t text-center py-2.5 text-[11px]" style="border-color:var(--line);color:var(--muted)">
@@ -673,8 +670,8 @@
 
 <script>
   const PIZZA_BASE_URL = "https://i.postimg.cc/Fssr6b0Z/pizza-base.png";
-  const TELEFONO_WHATSAPP = "5358613845";
-  const TELEFONO_SMS = "+5358613845";
+  const TELEFONO_WHATSAPP = "5356382909";
+  const TELEFONO_SMS = "+5356382909";
   const CSV_URL = "https://raw.githubusercontent.com/elresolvito/elresolvito.github.io/main/data/productos.csv";
   const CSV_CACHE_KEY = "curazao_tienda_csv_v1";
   const CSV_TIMEOUT_MS = 6000;
@@ -682,6 +679,8 @@
   const STORAGE_DATOS = "curazao_datos_entrega_v2";
   const STORAGE_PENDIENTE = "curazao_pedido_pendiente_v1";
   const MONTO_ENVIO_GRATIS = 3000;
+  const MINIMO_TIENDA = 500;
+  const ENVIO_HABANA_VIEJA = 400;
 
   const PRODUCTOS_RESERVA = [
     { id: 1, nombre: "Atún en lata", precio: 540, imagen: "https://i.postimg.cc/76xHK6zt/atun_precio_500.png", categoria: "Alimentos y conservas", descripcion: "Lata 200g" },
@@ -749,7 +748,7 @@
   function escaparHTML(str) {
     return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
-  const fmtPrecio = (n) => '$' + Number(n).toLocaleString('es-ES');
+  const fmtPrecio = (n) => '$' + Number(n).toLocaleString('es-ES') + ' CUP';
 
   // ===== TEMA =====
   const btnTema = $('btnTema');
@@ -822,7 +821,6 @@
     } catch (e) {}
   }
 
-  // ===== REFERENCIAS DOM =====
   const mesa = $('mesa'), zonaPizza = $('zonaPizza'), pizzaWrapper = $('pizzaWrapper'), pizzaVisual = $('pizzaVisual');
   const tagNombre = $('tagNombre'), tagMedida = $('tagMedida'), tagPrecio = $('tagPrecio'), infoMedidas = $('infoMedidas');
   const selectorTira = $('selectorTira'), selectorSabores = $('selectorSabores'), selectorAgregos = $('selectorAgregos');
@@ -1430,7 +1428,9 @@
       envioGratisBox.classList.remove('hidden');
       const pct = Math.min(100, Math.round((total / MONTO_ENVIO_GRATIS) * 100));
       envioGratisBar.style.width = pct + '%';
-      envioGratisTexto.textContent = total >= MONTO_ENVIO_GRATIS ? '¡Envío gratis!' : `${fmtPrecio(total)} / ${fmtPrecio(MONTO_ENVIO_GRATIS)}`;
+      envioGratisTexto.textContent = total >= MONTO_ENVIO_GRATIS
+        ? '¡Envío gratis!'
+        : `${fmtPrecio(total)} / ${fmtPrecio(MONTO_ENVIO_GRATIS)}`;
     } else {
       envioGratisBox.classList.add('hidden');
     }
@@ -1731,7 +1731,7 @@
     mensaje += `*Total:* ${fmtPrecio(total)}\n\n`;
     mensaje += `📍 Dirección: ${direccion}\n📞 Teléfono: ${telefono}\n`;
     if (nombre) mensaje += `👤 Nombre: ${nombre}\n`;
-    mensaje += `\nPor favor confirmar disponibilidad. ¡Gracias!`;
+    mensaje += `\nPrecios en pesos cubanos (CUP). Por favor confirmar disponibilidad. ¡Gracias!`;
     return { mensaje, total };
   }
 
