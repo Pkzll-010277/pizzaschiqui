@@ -1,4 +1,4 @@
-const CACHE_NAME = 'curazao-tienda-v5';
+const CACHE_NAME = 'curazao-tienda-v6';
 const APP_SHELL = [
   './',
   './index.html',
