@@ -37,7 +37,7 @@
 
   .fade-edge{position:relative}
   .fade-edge::after{
-    content:"";position:absolute;top:0;right:0;bottom:0;width:40px;
+    content:"";position:absolute;top:0;right:0;bottom:0;width:32px;
     background:linear-gradient(to left, var(--bg), transparent);pointer-events:none;
   }
 
@@ -55,14 +55,14 @@
     transition:transform .45s cubic-bezier(.25,1,.5,1), opacity .4s ease;
   }
   .pizza-wrapper::after{
-    content:"";position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
-    width:95%;height:26px;
+    content:"";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+    width:90%;height:18px;
     background:radial-gradient(ellipse at center, rgba(0,0,0,.8) 0%, rgba(0,0,0,0) 70%);
     border-radius:50%;z-index:-1;
   }
   .pizza-item{
     position:relative;overflow:hidden;
-    box-shadow:0 14px 32px rgba(0,0,0,.65), 0 4px 10px rgba(0,0,0,.4);
+    box-shadow:0 10px 24px rgba(0,0,0,.65), 0 3px 8px rgba(0,0,0,.4);
     background:transparent;
     transition:width .4s ease, height .4s ease, border-radius .4s ease;
   }
@@ -70,7 +70,7 @@
   .pizza-item:hover img{animation:giroLento 18s linear infinite}
   @keyframes giroLento{from{transform:rotate(0)}to{transform:rotate(360deg)}}
   .pizza-redonda{border-radius:50%}
-  .pizza-rectangular{border-radius:12px}
+  .pizza-rectangular{border-radius:10px}
 
   .fly-item{
     position:fixed;z-index:9999;pointer-events:none;border-radius:50%;
@@ -80,42 +80,40 @@
   #toast{transition:opacity .3s ease, transform .3s ease}
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* Chips compactos */
   .chips-scroll{
-    display:flex;gap:.5rem;overflow-x:auto;flex-wrap:nowrap;
+    display:flex;gap:.4rem;overflow-x:auto;flex-wrap:nowrap;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;position:relative;
   }
   .chips-scroll::-webkit-scrollbar{display:none}
   .chips-scroll > *{flex:0 0 auto}
   @media(min-width:768px){.chips-scroll{flex-wrap:wrap;overflow-x:visible}}
 
+  /* Tira de tamaños convertida en píldoras compactas en móvil */
   .tira-scroll{
-    display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;position:relative;
+    display:flex;gap:.45rem;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;
   }
   .tira-scroll::-webkit-scrollbar{display:none}
-  .tira-scroll > *{flex:0 0 42%;scroll-snap-align:start}
-  @media(min-width:640px){.tira-scroll > *{flex:0 0 30%}}
-  @media(min-width:1024px){
-    .tira-scroll{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow-x:visible}
-    .tira-scroll > *{flex:initial}
-  }
+  .tira-scroll > *{flex:0 0 auto}
 
+  /* Barra fija inferior */
   #barraPedido{padding-bottom:env(safe-area-inset-bottom,0)}
-  body.tiene-barra{padding-bottom:96px}
+  body.tiene-barra{padding-bottom:88px}
   @media(min-width:1024px){body.tiene-barra{padding-bottom:0}}
 
   #bottomSheet{transition:transform .32s cubic-bezier(.22,1,.36,1)}
   #bottomSheet .sheet-body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .no-scroll{overflow:hidden}
 
-  @keyframes pulsoBarra{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes pulsoBarra{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
   .pulso{animation:pulsoBarra .45s ease}
-  .btn-touch{min-height:44px;touch-action:manipulation}
+  .btn-touch{min-height:40px;touch-action:manipulation}
 
   .input-entrega{
-    width:100%;padding:.7rem .9rem;border:1px solid rgba(255,255,255,.12);
+    width:100%;padding:.65rem .85rem;border:1px solid rgba(255,255,255,.12);
     border-radius:.75rem;background:rgba(255,255,255,.04);
-    font-size:.95rem;font-weight:600;color:#eef2ff;outline:none;
+    font-size:.9rem;font-weight:600;color:#eef2ff;outline:none;
     transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
   }
   .input-entrega:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,46,.2);background:rgba(255,255,255,.06)}
@@ -133,13 +131,13 @@
   }
   .cta-red{
     background:linear-gradient(180deg, #f2283b, #d91424);
-    box-shadow:0 10px 30px rgba(225,29,46,.35), inset 0 1px 0 rgba(255,255,255,.18);
+    box-shadow:0 8px 24px rgba(225,29,46,.35), inset 0 1px 0 rgba(255,255,255,.18);
   }
   .cta-red:active{transform:translateY(1px)}
 
   .paso-num{
-    width:26px;height:26px;border-radius:50%;
-    background:var(--red);color:#fff;font-weight:800;font-size:.8rem;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--red);color:#fff;font-weight:800;font-size:.72rem;
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
   }
 
@@ -154,103 +152,106 @@
 <body class="min-h-screen flex flex-col tiene-barra">
 
 <!-- NAV -->
-<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0f1a]/85 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-    <a href="#" class="flex items-center gap-3">
-      <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f2283b] to-[#b3121f] flex items-center justify-center shadow-[0_6px_18px_rgba(225,29,46,.45)]">
-        <i class="fa-solid fa-pizza-slice text-white text-sm"></i>
+<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0f1a]/90 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#f2283b] to-[#b3121f] flex items-center justify-center shadow-[0_6px_18px_rgba(225,29,46,.45)]">
+        <i class="fa-solid fa-pizza-slice text-white text-xs"></i>
       </span>
-      <span class="font-display text-lg sm:text-xl tracking-wide">PIZZAS <span class="text-[#ffde00]">CURAZAO</span></span>
+      <span class="font-display text-base sm:text-xl tracking-wide">PIZZAS <span class="text-[#ffde00]">CURAZAO</span></span>
     </a>
     <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300 font-medium">
       <a href="#mesa" class="hover:text-white transition">Armar pedido</a>
       <a href="#contacto" class="hover:text-white transition">Contacto</a>
     </nav>
-    <a href="tel:+5358613845" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition">
+    <a href="tel:+5358613845" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition">
       <i class="fa-solid fa-phone text-[#ffde00]"></i> 58613845
     </a>
   </div>
 </header>
 
-<!-- HERO (solo presentación, sin botón de agregar) -->
+<!-- HERO -->
 <section class="hero-bg">
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-10 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
     <div class="lg:col-span-6">
-      <div class="flex items-center gap-3 text-[11px] sm:text-xs font-bold tracking-[.22em] uppercase text-slate-400">
-        <span class="w-8 h-px bg-[#e11d2e]"></span>
+      <div class="flex items-center gap-3 text-[10px] sm:text-xs font-bold tracking-[.2em] uppercase text-slate-400">
+        <span class="w-7 h-px bg-[#e11d2e]"></span>
         Wood-fired pizza · Habana Vieja
       </div>
-      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[.95] mt-4">
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-[.95] mt-3">
         <span class="block">El sabor de siempre</span>
-        <span class="block text-slate-400 text-2xl sm:text-3xl lg:text-4xl mt-2 font-normal tracking-normal">recién horneado, entrega en bicicleta</span>
+        <span class="block text-slate-400 text-lg sm:text-2xl lg:text-3xl mt-1.5 font-normal tracking-normal">recién horneado, entrega en bicicleta</span>
       </h1>
-      <p class="mt-5 text-slate-300/90 max-w-xl text-sm sm:text-base leading-relaxed">
+      <p class="mt-4 text-slate-300/90 max-w-xl text-xs sm:text-sm leading-relaxed">
         Desde la pequeña de 18 cm hasta la gigante rectangular de 47 × 66 cm. Queso derretido, ingredientes frescos y el mismo cariño del primer día.
       </p>
-      <div class="mt-7 flex flex-wrap items-center gap-4">
-        <a href="#mesa" class="btn-touch cta-red text-white font-extrabold px-7 py-3.5 rounded-xl flex items-center gap-2 transition">
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <!-- Botón que lleva exactamente a la pantalla de armado -->
+        <a href="#mesa" id="btnEmpezar" class="btn-touch cta-red text-white font-extrabold px-6 py-3 rounded-xl flex items-center gap-2 transition text-sm">
           <i class="fa-solid fa-utensils"></i> Empezar a armar mi pedido
         </a>
-        <a href="tel:+5358613845" class="btn-touch inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-bold transition">
+        <a href="tel:+5358613845" class="btn-touch inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-bold transition">
           <i class="fa-solid fa-phone text-[#ffde00]"></i> Llamar
         </a>
       </div>
     </div>
 
     <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
-      <div class="relative w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[440px] lg:h-[440px]">
+      <div class="relative w-[200px] h-[200px] sm:w-[320px] sm:h-[320px] lg:w-[400px] lg:h-[400px]">
         <div class="absolute inset-0 rounded-full bg-[#e11d2e]/20 blur-3xl"></div>
-        <div class="relative w-full h-full rounded-full overflow-hidden border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,.7)]">
+        <div class="relative w-full h-full rounded-full overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,.7)]">
           <img src="https://i.postimg.cc/Fssr6b0Z/pizza-base.png" alt="Pizza" class="w-full h-full object-cover">
         </div>
-        <span class="absolute -top-2 left-6 text-3xl drop-shadow-lg">🍅</span>
-        <span class="absolute top-10 right-0 text-2xl drop-shadow-lg">🌿</span>
-        <span class="absolute bottom-8 -left-2 text-3xl drop-shadow-lg">🍄</span>
-        <span class="absolute bottom-0 right-10 text-2xl drop-shadow-lg">🧄</span>
+        <span class="absolute -top-1 left-4 text-2xl drop-shadow-lg">🍅</span>
+        <span class="absolute top-6 right-0 text-xl drop-shadow-lg">🌿</span>
+        <span class="absolute bottom-4 -left-1 text-2xl drop-shadow-lg">🍄</span>
+        <span class="absolute bottom-0 right-6 text-xl drop-shadow-lg">🧄</span>
       </div>
     </div>
   </div>
-  <div class="relative flex justify-center pb-6 pointer-events-none">
-    <div class="scroll-cue flex flex-col items-center gap-1 text-slate-400 text-xs font-medium">
+  <div class="relative flex justify-center pb-4 pointer-events-none">
+    <div class="scroll-cue flex flex-col items-center gap-0.5 text-slate-400 text-[11px] font-medium">
       <span>Descubre más y arma tu pedido</span>
       <i class="fa-solid fa-arrow-down text-[#ffde00]"></i>
     </div>
   </div>
 </section>
 
-<!-- CONSTRUCTOR -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
-  <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+<!-- CONSTRUCTOR COMPACTO (UNA PANTALLA) -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
+  <div class="flex flex-col lg:flex-row lg:items-start gap-6">
 
-    <div class="flex-1 min-w-0">
-      <!-- PASOS -->
-      <div class="mb-5">
-        <h2 class="font-display text-2xl sm:text-3xl tracking-wide">Arma tu pedido</h2>
-        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-3 text-sm text-slate-300">
-          <div class="flex items-center gap-2"><span class="paso-num">1</span> Elige tamaño</div>
-          <div class="flex items-center gap-2"><span class="paso-num">2</span> Elige sabor y agregos</div>
-          <div class="flex items-center gap-2"><span class="paso-num">3</span> Toca "Agregar pizza"</div>
-          <div class="flex items-center gap-2"><span class="paso-num">4</span> Repite y envía por WhatsApp</div>
+    <div class="flex-1 min-w-0" id="mesa">
+      <!-- Cabecera compacta -->
+      <div class="mb-2.5 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-xl sm:text-3xl tracking-wide leading-none">Arma tu pedido</h2>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px] sm:text-xs text-slate-300">
+            <span class="flex items-center gap-1"><span class="paso-num">1</span> Tamaño</span>
+            <span class="flex items-center gap-1"><span class="paso-num">2</span> Sabor y agregos</span>
+            <span class="flex items-center gap-1"><span class="paso-num">3</span> Agregar pizza</span>
+          </div>
         </div>
       </div>
 
-      <!-- MESA -->
-      <div class="mesa-escenario relative h-[300px] sm:h-[380px] md:h-[460px] rounded-2xl flex flex-col justify-between items-center overflow-hidden" id="mesa">
-        <div class="absolute top-2 left-3 bg-black/60 text-[#ffde00] px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold pointer-events-none z-10">
+      <!-- MESA COMPACTA -->
+      <div class="mesa-escenario relative h-[230px] sm:h-[320px] md:h-[400px] rounded-2xl flex flex-col justify-between items-center overflow-hidden">
+        <div class="absolute top-2 left-2.5 bg-black/60 text-[#ffde00] px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold pointer-events-none z-10">
           <i class="fa-solid fa-hand-pointer mr-1"></i> Desliza
         </div>
-        <div class="absolute top-2 right-3 bg-white/95 text-[#2b1810] px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold pointer-events-none z-10 shadow" id="infoMedidas">
+        <div class="absolute top-2 right-2.5 bg-white/95 text-[#2b1810] px-2 py-0.5 rounded-lg text-[10px] sm:text-xs font-extrabold pointer-events-none z-10 shadow" id="infoMedidas">
           Tamaño: 18 cm
         </div>
 
-        <div class="bg-[#0e1524]/90 border border-white/15 rounded-xl px-3 sm:px-5 py-1.5 sm:py-2 mt-10 sm:mt-12 flex flex-wrap justify-center items-center gap-2 sm:gap-3 shadow-lg z-10 max-w-[92%]">
-          <span class="font-display text-base sm:text-xl text-white truncate" id="tagNombre">Pizza Pequeña</span>
-          <span class="bg-white/10 px-2 py-0.5 rounded-lg font-bold text-xs sm:text-sm text-slate-200" id="tagMedida">18 cm</span>
-          <span class="bg-[#e11d2e] text-white font-extrabold text-base sm:text-xl px-2.5 sm:px-3.5 py-0.5 rounded-lg" id="tagPrecio">$500</span>
+        <!-- Etiqueta compacta de la pizza actual -->
+        <div class="bg-[#0e1524]/90 border border-white/15 rounded-lg px-2.5 sm:px-4 py-1 mt-8 sm:mt-10 flex items-center gap-2 shadow-lg z-10 max-w-[92%]">
+          <span class="font-display text-xs sm:text-lg text-white truncate" id="tagNombre">Pizza Familiar • Queso</span>
+          <span class="bg-white/10 px-1.5 py-0.5 rounded font-bold text-[10px] sm:text-xs text-slate-200" id="tagMedida">30 cm</span>
+          <span class="bg-[#e11d2e] text-white font-extrabold text-xs sm:text-base px-2 py-0.5 rounded" id="tagPrecio">$1200</span>
         </div>
 
         <div class="flex-1 w-full flex justify-center items-center relative">
-          <button class="absolute left-2 sm:left-3 md:left-5 w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-lg flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnPrev" title="Anterior pizza" aria-label="Pizza anterior">
+          <button class="absolute left-2 sm:left-3 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-sm flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnPrev" title="Anterior pizza" aria-label="Pizza anterior">
             <i class="fa-solid fa-chevron-left"></i>
           </button>
           <div class="pizza-wrapper" id="pizzaWrapper">
@@ -258,78 +259,79 @@
               <img id="pizzaImg" src="https://i.postimg.cc/Fssr6b0Z/pizza-base.png" alt="Pizza artesanal" onerror="this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
             </div>
           </div>
-          <button class="absolute right-2 sm:right-3 md:right-5 w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-lg flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnNext" title="Siguiente pizza" aria-label="Pizza siguiente">
+          <button class="absolute right-2 sm:right-3 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-sm flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnNext" title="Siguiente pizza" aria-label="Pizza siguiente">
             <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
-        <div class="h-2 sm:h-4"></div>
+        <div class="h-1.5"></div>
       </div>
 
-      <!-- SABORES -->
-      <div class="mt-4 sm:mt-6 bg-[#121a2b] rounded-2xl p-3 sm:p-4 border border-white/10">
-        <h3 class="font-display text-lg sm:text-xl mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-fire-flame-curved text-[#e11d2e]"></i> Tipos de pizza
+      <!-- FILA 1: TAMAÑOS EN PÍLDORAS (compacto, arriba) -->
+      <div class="mt-2.5">
+        <div class="fade-edge">
+          <div class="tira-scroll" id="selectorTira"></div>
+        </div>
+      </div>
+
+      <!-- FILA 2: SABORES -->
+      <div class="mt-2.5 bg-[#121a2b] rounded-xl p-2.5 border border-white/10">
+        <h3 class="font-display text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+          <i class="fa-solid fa-fire-flame-curved text-[#e11d2e] text-xs"></i> Tipos de pizza
         </h3>
         <div class="fade-edge"><div class="chips-scroll" id="selectorSabores"></div></div>
       </div>
 
-      <!-- AGREGOS -->
-      <div class="mt-3 sm:mt-4 bg-[#121a2b] rounded-2xl p-3 sm:p-4 border border-white/10">
-        <h3 class="font-display text-lg sm:text-xl mb-1 flex items-center gap-2">
-          <i class="fa-solid fa-plus-circle text-[#e11d2e]"></i> Agregos Extra
+      <!-- FILA 3: AGREGOS -->
+      <div class="mt-2 bg-[#121a2b] rounded-xl p-2.5 border border-white/10">
+        <h3 class="font-display text-sm sm:text-base mb-1 flex items-center gap-1.5">
+          <i class="fa-solid fa-plus-circle text-[#e11d2e] text-xs"></i> Agregos Extra
         </h3>
-        <p class="text-[11px] sm:text-xs text-slate-400 font-semibold mb-2">Los que ya incluye tu sabor aparecen bloqueados.</p>
         <div class="fade-edge"><div class="chips-scroll" id="selectorAgregos"></div></div>
       </div>
 
-      <!-- TIRA DE TAMAÑOS -->
-      <div class="fade-edge mt-4 sm:mt-5">
-        <div class="tira-scroll" id="selectorTira"></div>
-      </div>
-
       <!-- Botón agregar solo desktop -->
-      <div class="hidden lg:flex justify-start items-center gap-4 mt-6">
-        <button class="justify-center cta-red text-white font-extrabold px-7 py-3.5 rounded-xl active:translate-y-0.5 transition flex items-center gap-2 cursor-pointer btn-touch" id="btnAgregar">
+      <div class="hidden lg:flex justify-start items-center gap-4 mt-4">
+        <button class="justify-center cta-red text-white font-extrabold px-6 py-3 rounded-xl active:translate-y-0.5 transition flex items-center gap-2 cursor-pointer btn-touch text-sm" id="btnAgregar">
           <i class="fa-solid fa-cart-plus"></i> Agregar esta pizza al pedido
         </button>
       </div>
     </div>
 
     <!-- Tarjeta pedido desktop -->
-    <aside class="hidden lg:block w-[380px] shrink-0 sticky top-24">
-      <div class="order-card rounded-2xl p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-display text-xl">Tu pedido</h3>
+    <aside class="hidden lg:block w-[360px] shrink-0 sticky top-20">
+      <div class="order-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-display text-lg">Tu pedido</h3>
           <span class="text-xs text-slate-400" id="desktopCantidad">0 ítems</span>
         </div>
 
-        <div id="envioGratisBox" class="hidden mb-3">
-          <div class="flex justify-between text-xs mb-1">
+        <div id="envioGratisBox" class="hidden mb-2">
+          <div class="flex justify-between text-[11px] mb-1">
             <span class="text-slate-400">Envío gratis</span>
             <span id="envioGratisTexto" class="text-[#ffde00] font-bold">$0 / $3,000</span>
           </div>
-          <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+          <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
             <div id="envioGratisBar" class="h-full bg-gradient-to-r from-[#ffde00] to-[#f2283b] transition-all duration-500" style="width:0%"></div>
           </div>
         </div>
 
-        <ul class="space-y-2 max-h-[240px] overflow-y-auto pr-1" id="listaCarritoDesktop">
-          <li class="text-slate-400 text-sm text-center py-6">Aún no has agregado pizzas.</li>
+        <ul class="space-y-1.5 max-h-[200px] overflow-y-auto pr-1" id="listaCarritoDesktop">
+          <li class="text-slate-400 text-xs text-center py-5">Aún no has agregado pizzas.</li>
         </ul>
 
-        <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
-          <span class="text-sm text-slate-400 font-semibold">Total</span>
-          <span id="totalPagarDesktop" class="font-display text-2xl text-white">$0</span>
+        <div class="mt-3 pt-3 border-t border-white/10 flex justify-between items-center">
+          <span class="text-xs text-slate-400 font-semibold">Total</span>
+          <span id="totalPagarDesktop" class="font-display text-xl text-white">$0</span>
         </div>
 
-        <div class="mt-4 space-y-2">
+        <div class="mt-3 space-y-1.5">
           <input id="inputNombreDesktop" class="input-entrega" type="text" placeholder="Nombre (opcional)" autocomplete="name">
           <input id="inputDireccionDesktop" class="input-entrega" type="text" placeholder="Dirección de entrega *" autocomplete="street-address">
           <input id="inputTelefonoDesktop" class="input-entrega" type="tel" placeholder="Teléfono de contacto *" autocomplete="tel">
         </div>
 
-        <button id="btnWhatsAppDesktop" class="w-full mt-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3 rounded-xl transition flex items-center justify-center gap-2 btn-touch">
-          <i class="fa-brands fa-whatsapp text-lg"></i> Enviar pedido por WhatsApp
+        <button id="btnWhatsAppDesktop" class="w-full mt-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-2.5 rounded-xl transition flex items-center justify-center gap-2 btn-touch text-sm">
+          <i class="fa-brands fa-whatsapp text-base"></i> Enviar pedido por WhatsApp
         </button>
       </div>
     </aside>
@@ -337,15 +339,15 @@
 </main>
 
 <!-- BARRA FIJA INFERIOR (MÓVIL) -->
-<div id="barraPedido" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0a0f1a] border-t border-white/10 px-3 pt-3 pb-3 shadow-[0_-8px_24px_rgba(0,0,0,.55)]">
+<div id="barraPedido" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0a0f1a] border-t border-white/10 px-2.5 pt-2.5 pb-2.5 shadow-[0_-8px_24px_rgba(0,0,0,.55)]">
   <div class="flex items-center gap-2">
-    <button id="btnVerPedido" class="relative flex-1 min-w-0 bg-white/5 hover:bg-white/10 text-white rounded-xl px-3 py-2.5 text-left transition btn-touch border border-white/10">
-      <span class="block text-[11px] font-bold uppercase tracking-wide text-slate-400">Tu pedido</span>
-      <span class="block font-extrabold text-base leading-tight truncate" id="barraResumen">Vacío</span>
-      <span id="badgeCarrito" class="hidden absolute -top-2 -right-2 bg-[#e11d2e] text-white text-xs font-extrabold min-w-[22px] h-[22px] rounded-full flex items-center justify-center px-1 shadow border-2 border-[#0a0f1a]">0</span>
+    <button id="btnVerPedido" class="relative flex-1 min-w-0 bg-white/5 hover:bg-white/10 text-white rounded-xl px-2.5 py-2 text-left transition btn-touch border border-white/10">
+      <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-400">Tu pedido</span>
+      <span class="block font-extrabold text-sm leading-tight truncate" id="barraResumen">Vacío</span>
+      <span id="badgeCarrito" class="hidden absolute -top-1.5 -right-1.5 bg-[#e11d2e] text-white text-[10px] font-extrabold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1 shadow border border-[#0a0f1a]">0</span>
     </button>
-    <button id="btnAgregarMobile" class="flex-1 min-w-0 cta-red text-white font-extrabold rounded-xl px-3 py-3 transition flex items-center justify-center gap-2 btn-touch">
-      <i class="fa-solid fa-cart-plus"></i> <span class="truncate">Agregar pizza</span>
+    <button id="btnAgregarMobile" class="flex-1 min-w-0 cta-red text-white font-extrabold rounded-xl px-3 py-2.5 transition flex items-center justify-center gap-1.5 btn-touch text-sm">
+      <i class="fa-solid fa-cart-plus text-xs"></i> <span class="truncate">Agregar pizza</span>
     </button>
   </div>
 </div>
@@ -357,11 +359,11 @@
     <div class="w-12 h-1.5 rounded-full bg-white/20"></div>
   </div>
   <div class="px-4 pb-2 flex items-center justify-between border-b border-white/10">
-    <h3 id="sheetTitulo" class="font-display text-xl flex items-center gap-2">
+    <h3 id="sheetTitulo" class="font-display text-lg flex items-center gap-2">
       <i class="fa-solid fa-receipt text-[#e11d2e]"></i> Tu pedido
     </h3>
-    <button id="btnCerrarSheet" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center btn-touch" aria-label="Cerrar pedido">
-      <i class="fa-solid fa-xmark"></i>
+    <button id="btnCerrarSheet" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center btn-touch" aria-label="Cerrar pedido">
+      <i class="fa-solid fa-xmark text-sm"></i>
     </button>
   </div>
 
@@ -371,7 +373,7 @@
     </ul>
 
     <div class="mt-4 bg-[#121a2b] rounded-xl p-3 border border-white/10">
-      <h4 class="font-display text-base mb-2 flex items-center gap-2">
+      <h4 class="font-display text-sm mb-2 flex items-center gap-2">
         <i class="fa-solid fa-location-dot text-[#e11d2e]"></i> Datos de entrega
       </h4>
       <div class="flex flex-col gap-2">
@@ -383,15 +385,15 @@
   </div>
 
   <div class="px-4 pt-3 pb-4 border-t border-white/10 bg-[#0e1524]">
-    <div class="flex justify-between items-center text-base font-extrabold mb-3">
-      <span class="text-slate-400 text-sm">Total</span>
-      <span id="totalPagarSheet" class="font-display text-2xl text-white">$0</span>
+    <div class="flex justify-between items-center text-base font-extrabold mb-2">
+      <span class="text-slate-400 text-xs">Total</span>
+      <span id="totalPagarSheet" class="font-display text-xl text-white">$0</span>
     </div>
     <div class="flex flex-col gap-2">
-      <button id="btnSheetWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3.5 rounded-xl transition flex items-center justify-center gap-2 btn-touch">
-        <i class="fa-brands fa-whatsapp text-lg"></i> Enviar pedido por WhatsApp
+      <button id="btnSheetWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3 rounded-xl transition flex items-center justify-center gap-2 btn-touch text-sm">
+        <i class="fa-brands fa-whatsapp text-base"></i> Enviar pedido por WhatsApp
       </button>
-      <button id="btnSheetSeguir" class="w-full bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold py-3 rounded-xl transition btn-touch">
+      <button id="btnSheetSeguir" class="w-full bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold py-2.5 rounded-xl transition btn-touch text-sm">
         <i class="fa-solid fa-plus mr-1"></i> Agregar otra pizza
       </button>
     </div>
@@ -399,48 +401,48 @@
 </div>
 
 <!-- TOAST -->
-<div id="toast" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 bg-[#121a2b] text-white px-5 py-3 rounded-full font-bold shadow-2xl border border-white/15 opacity-0 pointer-events-none z-[60] flex items-center gap-2 max-w-[90vw]">
+<div id="toast" role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 bg-[#121a2b] text-white px-4 py-2 rounded-full font-bold shadow-2xl border border-white/15 opacity-0 pointer-events-none z-[60] flex items-center gap-2 max-w-[92vw] text-sm">
   <i class="fa-solid fa-circle-check text-[#25D366]"></i>
   <span id="toastMsg" class="truncate">Pizza agregada</span>
-  <button id="toastAccion" class="hidden ml-1 bg-[#ffde00] text-[#0a0f1a] font-extrabold px-3 py-1 rounded-full text-xs">Ver pedido</button>
+  <button id="toastAccion" class="hidden ml-1 bg-[#ffde00] text-[#0a0f1a] font-extrabold px-2.5 py-0.5 rounded-full text-[11px]">Ver pedido</button>
 </div>
 
 <!-- FOOTER -->
-<footer id="contacto" class="bg-[#070b13] border-t border-white/10 mt-12">
-  <div class="max-w-7xl mx-auto px-5 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+<footer id="contacto" class="bg-[#070b13] border-t border-white/10 mt-8">
+  <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
     <div>
-      <div class="flex items-center justify-center md:justify-start gap-3 mb-3">
-        <div class="bg-[#e11d2e] text-white w-10 h-10 rounded-full flex items-center justify-center text-base">
+      <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+        <div class="bg-[#e11d2e] text-white w-9 h-9 rounded-full flex items-center justify-center text-sm">
           <i class="fa-solid fa-pizza-slice"></i>
         </div>
-        <h3 class="font-display text-xl text-white tracking-wide">PIZZAS CURAZAO</h3>
+        <h3 class="font-display text-lg text-white tracking-wide">PIZZAS CURAZAO</h3>
       </div>
-      <p class="text-sm text-slate-400 leading-relaxed">Con el mismo cariño del primer día. Elaboramos pizzas frescas y calientes con entrega rápida en bicicleta en toda Habana Vieja.</p>
+      <p class="text-xs text-slate-400 leading-relaxed">Con el mismo cariño del primer día. Elaboramos pizzas frescas y calientes con entrega rápida en bicicleta en toda Habana Vieja.</p>
     </div>
-    <div class="space-y-3">
-      <h4 class="font-display text-lg text-[#ffde00] tracking-wide">Visítanos</h4>
-      <p class="text-sm flex items-start justify-center md:justify-start gap-2.5 text-slate-300">
-        <i class="fa-solid fa-location-dot text-[#ffde00] mt-1"></i>
+    <div class="space-y-2">
+      <h4 class="font-display text-base text-[#ffde00] tracking-wide">Visítanos</h4>
+      <p class="text-xs flex items-start justify-center md:justify-start gap-2 text-slate-300">
+        <i class="fa-solid fa-location-dot text-[#ffde00] mt-0.5"></i>
         <span>Calle Curazao #26 entre Luz y Acosta. Habana Vieja.</span>
       </p>
-      <p class="text-sm flex items-center justify-center md:justify-start gap-2.5 text-slate-300">
+      <p class="text-xs flex items-center justify-center md:justify-start gap-2 text-slate-300">
         <i class="fa-solid fa-clock text-[#ffde00]"></i>
         <span>Todos los días, 8 am – 8 pm</span>
       </p>
     </div>
-    <div class="space-y-3">
-      <h4 class="font-display text-lg text-[#ffde00] tracking-wide">¡Pide la tuya!</h4>
-      <div class="flex flex-col items-center md:items-start gap-2 text-sm font-bold">
+    <div class="space-y-2">
+      <h4 class="font-display text-base text-[#ffde00] tracking-wide">¡Pide la tuya!</h4>
+      <div class="flex flex-col items-center md:items-start gap-1.5 text-xs font-bold">
         <a href="tel:+5358613845" class="hover:text-[#ffde00] transition flex items-center gap-2">
-          <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-6 h-6 rounded-full flex items-center justify-center text-xs"></i> 58613845
+          <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-5 h-5 rounded-full flex items-center justify-center text-[10px]"></i> 58613845
         </a>
         <a href="tel:+5358606422" class="hover:text-[#ffde00] transition flex items-center gap-2">
-          <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-6 h-6 rounded-full flex items-center justify-center text-xs"></i> 58606422
+          <i class="fa-solid fa-phone text-[#0a0f1a] bg-[#ffde00] w-5 h-5 rounded-full flex items-center justify-center text-[10px]"></i> 58606422
         </a>
       </div>
     </div>
   </div>
-  <div class="border-t border-white/10 text-center py-3 text-xs text-slate-500">
+  <div class="border-t border-white/10 text-center py-2.5 text-[11px] text-slate-500">
     © 2026 Pizzas Curazao • Habana Vieja. Todos los derechos reservados.
   </div>
 </footer>
@@ -490,12 +492,12 @@
   };
 
   const pizzas = [
-    { id: 0, nombre: "Pizza Pequeña", medida: "18 cm", cmNum: 18, precio: 500, tipo: "redonda", anchoPx: Math.round(18 * ESCALA_PX_CM), altoPx: Math.round(18 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 1, nombre: "Pizza Mediana", medida: "24 cm", cmNum: 24, precio: 700, tipo: "redonda", anchoPx: Math.round(24 * ESCALA_PX_CM), altoPx: Math.round(24 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 2, nombre: "Pizza Familiar", medida: "30 cm", cmNum: 30, precio: 1200, tipo: "redonda", anchoPx: Math.round(30 * ESCALA_PX_CM), altoPx: Math.round(30 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 3, nombre: "Pizza XL", medida: "44 cm", cmNum: 44, precio: 2000, tipo: "redonda", anchoPx: Math.round(44 * ESCALA_PX_CM), altoPx: Math.round(44 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 4, nombre: "Pizza XXL", medida: "56 cm", cmNum: 56, precio: 2700, tipo: "redonda", anchoPx: Math.round(56 * ESCALA_PX_CM), altoPx: Math.round(56 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 5, nombre: "Rectangular", medida: "47 × 66 cm", cmNum: 66, precio: 4200, tipo: "rectangular", anchoPx: Math.round(66 * ESCALA_PX_CM), altoPx: Math.round(47 * ESCALA_PX_CM), imagen: "https://i.postimg.cc/QMGxfFsN/pizza-rectangulo-base.png" }
+    { id: 0, nombre: "Pequeña", medida: "18 cm", cmNum: 18, precio: 500, tipo: "redonda", anchoPx: Math.round(18 * ESCALA_PX_CM), altoPx: Math.round(18 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 1, nombre: "Mediana", medida: "24 cm", cmNum: 24, precio: 700, tipo: "redonda", anchoPx: Math.round(24 * ESCALA_PX_CM), altoPx: Math.round(24 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 2, nombre: "Familiar", medida: "30 cm", cmNum: 30, precio: 1200, tipo: "redonda", anchoPx: Math.round(30 * ESCALA_PX_CM), altoPx: Math.round(30 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 3, nombre: "XL", medida: "44 cm", cmNum: 44, precio: 2000, tipo: "redonda", anchoPx: Math.round(44 * ESCALA_PX_CM), altoPx: Math.round(44 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 4, nombre: "XXL", medida: "56 cm", cmNum: 56, precio: 2700, tipo: "redonda", anchoPx: Math.round(56 * ESCALA_PX_CM), altoPx: Math.round(56 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
+    { id: 5, nombre: "Rectangular", medida: "47×66", cmNum: 66, precio: 4200, tipo: "rectangular", anchoPx: Math.round(66 * ESCALA_PX_CM), altoPx: Math.round(47 * ESCALA_PX_CM), imagen: "https://i.postimg.cc/QMGxfFsN/pizza-rectangulo-base.png" }
   ];
 
   let indiceActual = 0;
@@ -529,24 +531,31 @@
   const inputNombreDesktop = $('inputNombreDesktop'), inputDireccionDesktop = $('inputDireccionDesktop'), inputTelefonoDesktop = $('inputTelefonoDesktop');
   const envioGratisBox = $('envioGratisBox'), envioGratisBar = $('envioGratisBar'), envioGratisTexto = $('envioGratisTexto');
 
+  // Scroll exacto al pulsar "Empezar a armar mi pedido"
+  $('btnEmpezar').addEventListener('click', (e) => {
+    e.preventDefault();
+    const y = mesa.getBoundingClientRect().top + window.pageYOffset - 64;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
   function flyToCart(sourceEl, targetEl) {
     if (!sourceEl || !targetEl) return;
     const sRect = sourceEl.getBoundingClientRect();
     const tRect = targetEl.getBoundingClientRect();
     const clone = document.createElement('div');
     clone.className = 'fly-item';
-    clone.style.left = sRect.left + sRect.width / 2 - 24 + 'px';
-    clone.style.top = sRect.top + sRect.height / 2 - 24 + 'px';
-    clone.style.width = '48px'; clone.style.height = '48px';
+    clone.style.left = sRect.left + sRect.width / 2 - 20 + 'px';
+    clone.style.top = sRect.top + sRect.height / 2 - 20 + 'px';
+    clone.style.width = '40px'; clone.style.height = '40px';
     clone.style.background = 'radial-gradient(circle at 35% 30%, #f5a623, #c0392b 70%)';
     clone.style.boxShadow = '0 4px 16px rgba(225,29,46,.5)';
     document.body.appendChild(clone);
     requestAnimationFrame(() => {
-      clone.style.left = tRect.left + tRect.width / 2 - 24 + 'px';
-      clone.style.top = tRect.top + tRect.height / 2 - 24 + 'px';
+      clone.style.left = tRect.left + tRect.width / 2 - 20 + 'px';
+      clone.style.top = tRect.top + tRect.height / 2 - 20 + 'px';
       clone.style.transform = 'scale(0.3)'; clone.style.opacity = '0';
     });
-    setTimeout(() => clone.remove(), 750);
+    setTimeout(() => clone.remove(), 700);
   }
 
   function mostrarToast(mensaje, opciones = {}) {
@@ -561,7 +570,7 @@
     toast.classList.remove('opacity-0', 'pointer-events-none');
     toast.classList.add('show', 'opacity-100', 'pointer-events-auto');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(ocultarToast, opciones.duracion || 3200);
+    toastTimer = setTimeout(ocultarToast, opciones.duracion || 3000);
   }
   function ocultarToast() {
     toast.classList.remove('show', 'opacity-100', 'pointer-events-auto');
@@ -588,7 +597,8 @@
   bottomSheetBackdrop.addEventListener('click', cerrarSheet);
   btnSheetSeguir.addEventListener('click', () => {
     cerrarSheet();
-    mesa.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const y = mesa.getBoundingClientRect().top + window.pageYOffset - 64;
+    window.scrollTo({ top: y, behavior: 'smooth' });
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && sheetAbierto) cerrarSheet();
@@ -608,7 +618,7 @@
   sheetHandle.addEventListener('touchend', () => {
     if (!sheetArrastrando) return;
     sheetArrastrando = false; bottomSheet.style.transition = ''; bottomSheet.style.transform = '';
-    if (sheetDeltaY > 80) cerrarSheet();
+    if (sheetDeltaY > 70) cerrarSheet();
   });
 
   function agregosIncluidosEnSabor(saborId) { return AGREGOS_INCLUIDOS_POR_SABOR[saborId] || []; }
@@ -622,10 +632,10 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
-      btn.className = `px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+      btn.className = `px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
         activo ? 'bg-[#e11d2e] text-white border-[#b3121f] shadow-md scale-105' : 'bg-white/5 text-slate-200 border-white/10 hover:border-[#e11d2e]'
       }`;
-      const extraTxt = s.extraFamiliar > 0 ? `<span class="text-[#ffde00] font-extrabold text-xs">+${fmtPrecio(s.extraFamiliar)}</span>` : '';
+      const extraTxt = s.extraFamiliar > 0 ? `<span class="text-[#ffde00] font-extrabold text-[10px]">+${fmtPrecio(s.extraFamiliar)}</span>` : '';
       btn.innerHTML = `<span>${s.icono}</span><span>${escaparHTML(s.nombre)}</span>${extraTxt}`;
       btn.addEventListener('click', () => {
         if (s.id === saborActual.id) return;
@@ -647,16 +657,16 @@
       btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
       btn.disabled = bloqueado;
       if (bloqueado) {
-        btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border border-white/5 bg-white/5 text-slate-500 cursor-not-allowed flex items-center gap-1.5 opacity-50 whitespace-nowrap';
+        btn.className = 'px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border border-white/5 bg-white/5 text-slate-500 cursor-not-allowed flex items-center gap-1 opacity-50 whitespace-nowrap';
         btn.title = 'Ya incluido en el sabor seleccionado';
       } else if (activo) {
-        btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-[#ffde00] text-[#0a0f1a] border-[#ffde00] shadow-md scale-105';
+        btn.className = 'px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition cursor-pointer flex items-center gap-1 whitespace-nowrap bg-[#ffde00] text-[#0a0f1a] border-[#ffde00] shadow-md scale-105';
       } else {
-        btn.className = 'px-3.5 py-2 rounded-full text-xs md:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-white/5 text-slate-200 border-white/10 hover:border-[#e11d2e]';
+        btn.className = 'px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition cursor-pointer flex items-center gap-1 whitespace-nowrap bg-white/5 text-slate-200 border-white/10 hover:border-[#e11d2e]';
       }
       const precioTxt = bloqueado
-        ? '<span class="text-slate-500 font-extrabold text-xs">Incluido</span>'
-        : `<span class="text-[#ffde00] font-extrabold text-xs">+${fmtPrecio(a.precio)}</span>`;
+        ? '<span class="text-slate-500 font-extrabold text-[10px]">Incluido</span>'
+        : `<span class="text-[#ffde00] font-extrabold text-[10px]">+${fmtPrecio(a.precio)}</span>`;
       btn.innerHTML = `<span>${a.icono}</span><span>${escaparHTML(a.nombre)}</span>${precioTxt}`;
       if (!bloqueado) {
         btn.addEventListener('click', () => {
@@ -671,31 +681,28 @@
 
   function obtenerTotalAgregos() { return agregosSeleccionados.reduce((sum, a) => sum + a.precio, 0); }
 
+  // Tamaños como píldoras compactas
   function crearSelector() {
     selectorTira.innerHTML = '';
     const totalAgregos = obtenerTotalAgregos();
     pizzas.forEach((p, idx) => {
-      const card = document.createElement('div');
       const esActiva = idx === indiceActual;
-      card.className = `card-opcion bg-[#121a2b] border rounded-xl p-2.5 text-center cursor-pointer transition hover:-translate-y-1 hover:shadow-md ${
-        esActiva ? 'border-[#e11d2e] ring-2 ring-[#e11d2e]/30 bg-[#1a2438]' : 'border-white/10'
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `px-3 py-1.5 rounded-xl border text-center transition cursor-pointer whitespace-nowrap ${
+        esActiva ? 'border-[#e11d2e] bg-[#1a2438] ring-1 ring-[#e11d2e]/40' : 'border-white/10 bg-[#121a2b] hover:border-[#e11d2e]/60'
       }`;
-      card.dataset.index = idx;
-      const formaClase = p.tipo === 'rectangular' ? 'rounded-md w-16 h-11' : 'rounded-full w-12 h-12';
       const precioMostrar = p.precio + saborActual.extraFamiliar + totalAgregos;
-      card.innerHTML = `
-        <div class="mx-auto mb-2 overflow-hidden shadow-sm ${formaClase}">
-          <img src="${p.imagen}" alt="${escaparHTML(p.nombre)}" class="w-full h-full object-cover scale-110" onerror="this.onerror=null;this.src='https://placehold.co/100x100/d9821b/ffffff?text=Pizza'">
-        </div>
-        <h4 class="text-sm font-extrabold text-white leading-tight">${escaparHTML(p.nombre)}</h4>
-        <span class="text-xs text-slate-400 block">${escaparHTML(p.medida)}</span>
-        <div class="font-extrabold text-[#ffde00] text-base mt-1">${fmtPrecio(precioMostrar)}</div>
+      btn.innerHTML = `
+        <span class="block text-[11px] font-extrabold text-white leading-tight">${escaparHTML(p.nombre)}</span>
+        <span class="block text-[10px] text-slate-400">${escaparHTML(p.medida)}</span>
+        <span class="block text-[11px] font-extrabold text-[#ffde00]">${fmtPrecio(precioMostrar)}</span>
       `;
-      card.addEventListener('click', () => {
+      btn.addEventListener('click', () => {
         if (idx === indiceActual) return;
         cambiarPizza(idx, idx > indiceActual ? 'derecha' : 'izquierda');
       });
-      selectorTira.appendChild(card);
+      selectorTira.appendChild(btn);
     });
   }
 
@@ -754,7 +761,7 @@
     const precioFinal = pizza.precio + saborActual.extraFamiliar + totalAgregos;
     if (conTransicion) rotacionAcumulada += (direccion === 'derecha' ? 180 : -180);
     rotacionAcumulada = ((rotacionAcumulada % 360) + 360) % 360;
-    const factor = esMobile() ? 0.72 : 1;
+    const factor = esMobile() ? 0.62 : 1;
     const w = Math.round(pizza.anchoPx * factor);
     const h = Math.round(pizza.altoPx * factor);
     pizzaVisual.style.width = w + 'px';
@@ -763,9 +770,9 @@
     pizzaVisual.classList.add(pizza.tipo === 'rectangular' ? 'pizza-rectangular' : 'pizza-redonda');
 
     const toppingsHTML = generarToppingsHTML(saborActual.id);
-    const textoAgregos = agregosSeleccionados.length > 0 ? ` + ${agregosSeleccionados.length} agrego(s)` : '';
+    const textoAgregos = agregosSeleccionados.length > 0 ? ` + ${agregosSeleccionados.length}` : '';
     const overlaySabor = (saborActual.id !== 'queso' || agregosSeleccionados.length > 0)
-      ? `<div class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/75 text-[#ffde00] text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap shadow border border-[#ffde00]/50 pointer-events-none z-10">${saborActual.icono} ${escaparHTML(saborActual.nombre)}${escaparHTML(textoAgregos)}</div>`
+      ? `<div class="absolute bottom-1 left-1/2 -translate-x-1/2 bg-black/75 text-[#ffde00] text-[9px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow border border-[#ffde00]/40 pointer-events-none z-10">${saborActual.icono} ${escaparHTML(saborActual.nombre)}${escaparHTML(textoAgregos)}</div>`
       : '';
 
     pizzaVisual.innerHTML = `
@@ -787,21 +794,21 @@
     indiceActual = nuevoIndice;
     pizzaWrapper.style.transition = 'transform 0.32s cubic-bezier(0.4, 0, 1, 1), opacity 0.25s ease-in';
     pizzaWrapper.style.transform = direccion === 'derecha'
-      ? 'translateX(-340px) rotate(-180deg) scale(0.75)'
-      : 'translateX(340px) rotate(180deg) scale(0.75)';
+      ? 'translateX(-240px) rotate(-180deg) scale(0.75)'
+      : 'translateX(240px) rotate(180deg) scale(0.75)';
     pizzaWrapper.style.opacity = '0';
     timerCambio = setTimeout(() => {
       timerCambio = null;
       actualizarPizzaVisual(true, direccion);
-      const inicioX = direccion === 'derecha' ? '340px' : '-340px';
+      const inicioX = direccion === 'derecha' ? '240px' : '-240px';
       const inicioRot = direccion === 'derecha' ? '180deg' : '-180deg';
       pizzaWrapper.style.transition = 'none';
       pizzaWrapper.style.transform = `translateX(${inicioX}) rotate(${inicioRot}) scale(0.75)`;
       void pizzaWrapper.offsetWidth;
-      pizzaWrapper.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+      pizzaWrapper.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
       pizzaWrapper.style.transform = 'translateX(0) rotate(0deg) scale(1)';
       pizzaWrapper.style.opacity = '1';
-    }, 240);
+    }, 220);
   }
 
   btnPrev.addEventListener('click', () => cambiarPizza(indiceActual - 1, 'izquierda'));
@@ -899,26 +906,26 @@
 
   function construirItemCarrito(item, index, compacto = false) {
     const li = document.createElement('li');
-    li.className = compacto ? 'order-item rounded-xl p-2.5 flex justify-between items-center gap-2' : 'order-item rounded-xl p-3 flex justify-between items-center gap-3';
+    li.className = compacto ? 'order-item rounded-xl p-2 flex justify-between items-center gap-2' : 'order-item rounded-xl p-2.5 flex justify-between items-center gap-2.5';
     const detalle = document.createElement('div');
-    detalle.className = 'flex items-center gap-3 min-w-0';
+    detalle.className = 'flex items-center gap-2.5 min-w-0';
     const img = document.createElement('img');
     img.src = item.imagen; img.alt = item.nombreBase;
-    img.className = `w-10 h-10 object-cover border border-white/10 shrink-0 ${item.tipo === 'rectangular' ? 'rounded-md' : 'rounded-full'}`;
+    img.className = `w-9 h-9 object-cover border border-white/10 shrink-0 ${item.tipo === 'rectangular' ? 'rounded-md' : 'rounded-full'}`;
     img.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/100x100/d9821b/ffffff?text=P'; };
     const texto = document.createElement('div');
     texto.className = 'min-w-0';
     const strong = document.createElement('strong');
-    strong.className = 'block text-sm leading-tight text-white';
+    strong.className = 'block text-xs leading-tight text-white';
     strong.textContent = item.nombreBase;
     texto.appendChild(strong);
     const saborSpan = document.createElement('span');
-    saborSpan.className = 'text-slate-400 text-xs block truncate';
+    saborSpan.className = 'text-slate-400 text-[11px] block truncate';
     const agregosTxt = item.agregos && item.agregos.length ? ` + ${item.agregos.map(a => a.nombre).join(', ')}` : '';
     saborSpan.textContent = `${item.sabor}${agregosTxt}`;
     texto.appendChild(saborSpan);
     const medidaSpan = document.createElement('span');
-    medidaSpan.className = 'text-slate-500 text-xs block';
+    medidaSpan.className = 'text-slate-500 text-[10px] block';
     medidaSpan.textContent = item.medida;
     texto.appendChild(medidaSpan);
     detalle.appendChild(img); detalle.appendChild(texto);
@@ -926,11 +933,11 @@
     const acciones = document.createElement('div');
     acciones.className = 'flex items-center gap-2 shrink-0';
     const precio = document.createElement('span');
-    precio.className = 'font-extrabold text-[#ffde00] text-sm';
+    precio.className = 'font-extrabold text-[#ffde00] text-xs';
     precio.textContent = fmtPrecio(item.precio);
     const btnEliminar = document.createElement('button');
     btnEliminar.type = 'button'; btnEliminar.dataset.eliminar = String(index);
-    btnEliminar.className = 'bg-white/10 hover:bg-[#e11d2e] text-white w-7 h-7 rounded-full flex items-center justify-center text-xs transition cursor-pointer btn-touch';
+    btnEliminar.className = 'bg-white/10 hover:bg-[#e11d2e] text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] transition cursor-pointer btn-touch';
     btnEliminar.setAttribute('aria-label', `Quitar ${item.nombreBase}`);
     btnEliminar.innerHTML = '<i class="fa-solid fa-xmark"></i>';
     acciones.appendChild(precio); acciones.appendChild(btnEliminar);
@@ -942,7 +949,7 @@
     ul.innerHTML = '';
     if (carrito.length === 0) {
       const li = document.createElement('li');
-      li.className = 'py-4 text-slate-400 text-center font-semibold text-sm';
+      li.className = 'py-4 text-slate-400 text-center font-semibold text-xs';
       li.textContent = 'Aún no has agregado pizzas. ¡Elige tu favorita!';
       ul.appendChild(li); return;
     }
