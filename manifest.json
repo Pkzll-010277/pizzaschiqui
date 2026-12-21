@@ -1,0 +1,25 @@
+{
+  "name": "Pizzas Curazao",
+  "short_name": "Curazao",
+  "description": "Pide tus pizzas en Habana Vieja. Funciona sin internet y con SMS.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0f1a",
+  "theme_color": "#0a0f1a",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/Fssr6b0Z/pizza-base.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.postimg.cc/Fssr6b0Z/pizza-base.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
