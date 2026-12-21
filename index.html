@@ -49,10 +49,12 @@
     border:1px solid var(--line);
     box-shadow: inset 0 10px 40px rgba(0,0,0,.6), 0 12px 25px rgba(0,0,0,.35);
     user-select:none;
+    touch-action: pan-y;
   }
   .pizza-wrapper{
     position:relative;display:flex;justify-content:center;align-items:center;
     transition:transform .45s cubic-bezier(.25,1,.5,1), opacity .4s ease;
+    touch-action: pan-y;
   }
   .pizza-wrapper::after{
     content:"";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
@@ -80,24 +82,23 @@
   #toast{transition:opacity .3s ease, transform .3s ease}
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* Chips compactos */
   .chips-scroll{
     display:flex;gap:.4rem;overflow-x:auto;flex-wrap:nowrap;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;position:relative;
+    touch-action: pan-x;
   }
   .chips-scroll::-webkit-scrollbar{display:none}
   .chips-scroll > *{flex:0 0 auto}
   @media(min-width:768px){.chips-scroll{flex-wrap:wrap;overflow-x:visible}}
 
-  /* Tira de tamaños convertida en píldoras compactas en móvil */
   .tira-scroll{
     display:flex;gap:.45rem;overflow-x:auto;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;
+    touch-action: pan-x;
   }
   .tira-scroll::-webkit-scrollbar{display:none}
   .tira-scroll > *{flex:0 0 auto}
 
-  /* Barra fija inferior */
   #barraPedido{padding-bottom:env(safe-area-inset-bottom,0)}
   body.tiene-barra{padding-bottom:88px}
   @media(min-width:1024px){body.tiene-barra{padding-bottom:0}}
@@ -186,7 +187,6 @@
         Desde la pequeña de 18 cm hasta la gigante rectangular de 47 × 66 cm. Queso derretido, ingredientes frescos y el mismo cariño del primer día.
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-3">
-        <!-- Botón que lleva exactamente a la pantalla de armado -->
         <a href="#mesa" id="btnEmpezar" class="btn-touch cta-red text-white font-extrabold px-6 py-3 rounded-xl flex items-center gap-2 transition text-sm">
           <i class="fa-solid fa-utensils"></i> Empezar a armar mi pedido
         </a>
@@ -217,12 +217,11 @@
   </div>
 </section>
 
-<!-- CONSTRUCTOR COMPACTO (UNA PANTALLA) -->
+<!-- CONSTRUCTOR COMPACTO -->
 <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
   <div class="flex flex-col lg:flex-row lg:items-start gap-6">
 
     <div class="flex-1 min-w-0" id="mesa">
-      <!-- Cabecera compacta -->
       <div class="mb-2.5 flex items-center justify-between gap-2">
         <div>
           <h2 class="font-display text-xl sm:text-3xl tracking-wide leading-none">Arma tu pedido</h2>
@@ -234,7 +233,7 @@
         </div>
       </div>
 
-      <!-- MESA COMPACTA -->
+      <!-- MESA -->
       <div class="mesa-escenario relative h-[230px] sm:h-[320px] md:h-[400px] rounded-2xl flex flex-col justify-between items-center overflow-hidden">
         <div class="absolute top-2 left-2.5 bg-black/60 text-[#ffde00] px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold pointer-events-none z-10">
           <i class="fa-solid fa-hand-pointer mr-1"></i> Desliza
@@ -243,15 +242,15 @@
           Tamaño: 18 cm
         </div>
 
-        <!-- Etiqueta compacta de la pizza actual -->
         <div class="bg-[#0e1524]/90 border border-white/15 rounded-lg px-2.5 sm:px-4 py-1 mt-8 sm:mt-10 flex items-center gap-2 shadow-lg z-10 max-w-[92%]">
-          <span class="font-display text-xs sm:text-lg text-white truncate" id="tagNombre">Pizza Familiar • Queso</span>
-          <span class="bg-white/10 px-1.5 py-0.5 rounded font-bold text-[10px] sm:text-xs text-slate-200" id="tagMedida">30 cm</span>
-          <span class="bg-[#e11d2e] text-white font-extrabold text-xs sm:text-base px-2 py-0.5 rounded" id="tagPrecio">$1200</span>
+          <span class="font-display text-xs sm:text-lg text-white truncate" id="tagNombre">Pequeña • Queso</span>
+          <span class="bg-white/10 px-1.5 py-0.5 rounded font-bold text-[10px] sm:text-xs text-slate-200" id="tagMedida">18 cm</span>
+          <span class="bg-[#e11d2e] text-white font-extrabold text-xs sm:text-base px-2 py-0.5 rounded" id="tagPrecio">$500</span>
         </div>
 
-        <div class="flex-1 w-full flex justify-center items-center relative">
-          <button class="absolute left-2 sm:left-3 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-sm flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnPrev" title="Anterior pizza" aria-label="Pizza anterior">
+        <!-- Zona interactiva de la pizza (solo aquí se hace swipe de tamaño) -->
+        <div class="flex-1 w-full flex justify-center items-center relative" id="zonaPizza">
+          <button class="absolute left-2 sm:left-3 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-sm flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnPrev" title="Anterior tamaño" aria-label="Tamaño anterior">
             <i class="fa-solid fa-chevron-left"></i>
           </button>
           <div class="pizza-wrapper" id="pizzaWrapper">
@@ -259,14 +258,14 @@
               <img id="pizzaImg" src="https://i.postimg.cc/Fssr6b0Z/pizza-base.png" alt="Pizza artesanal" onerror="this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
             </div>
           </div>
-          <button class="absolute right-2 sm:right-3 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-sm flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnNext" title="Siguiente pizza" aria-label="Pizza siguiente">
+          <button class="absolute right-2 sm:right-3 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 border-[#e11d2e] text-sm flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" id="btnNext" title="Siguiente tamaño" aria-label="Siguiente tamaño">
             <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
         <div class="h-1.5"></div>
       </div>
 
-      <!-- FILA 1: TAMAÑOS EN PÍLDORAS (compacto, arriba) -->
+      <!-- FILA 1: TAMAÑOS -->
       <div class="mt-2.5">
         <div class="fade-edge">
           <div class="tira-scroll" id="selectorTira"></div>
@@ -276,7 +275,7 @@
       <!-- FILA 2: SABORES -->
       <div class="mt-2.5 bg-[#121a2b] rounded-xl p-2.5 border border-white/10">
         <h3 class="font-display text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
-          <i class="fa-solid fa-fire-flame-curved text-[#e11d2e] text-xs"></i> Tipos de pizza
+          <i class="fa-solid fa-fire-flame-curved text-[#e11d2e] text-xs"></i> Tipo de pizza <span class="text-[10px] font-normal text-slate-400">(elige uno)</span>
         </h3>
         <div class="fade-edge"><div class="chips-scroll" id="selectorSabores"></div></div>
       </div>
@@ -285,11 +284,11 @@
       <div class="mt-2 bg-[#121a2b] rounded-xl p-2.5 border border-white/10">
         <h3 class="font-display text-sm sm:text-base mb-1 flex items-center gap-1.5">
           <i class="fa-solid fa-plus-circle text-[#e11d2e] text-xs"></i> Agregos Extra
+          <span id="contadorAgregos" class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">0 elegidos</span>
         </h3>
         <div class="fade-edge"><div class="chips-scroll" id="selectorAgregos"></div></div>
       </div>
 
-      <!-- Botón agregar solo desktop -->
       <div class="hidden lg:flex justify-start items-center gap-4 mt-4">
         <button class="justify-center cta-red text-white font-extrabold px-6 py-3 rounded-xl active:translate-y-0.5 transition flex items-center gap-2 cursor-pointer btn-touch text-sm" id="btnAgregar">
           <i class="fa-solid fa-cart-plus"></i> Agregar esta pizza al pedido
@@ -448,10 +447,11 @@
 </footer>
 
 <script>
-  const ESCALA_PX_CM = 4.8;
+  // Escala ampliada: la pizza pequeña gana presencia manteniendo proporción
+  const ESCALA_PX_CM = 6.4;
   const PIZZA_BASE_URL = "https://i.postimg.cc/Fssr6b0Z/pizza-base.png";
   const TELEFONO_WHATSAPP = "5358613845";
-  const STORAGE_KEY = "curazao_carrito_v3";
+  const STORAGE_KEY = "curazao_carrito_v4";
   const STORAGE_DATOS = "curazao_datos_entrega_v2";
   const MONTO_ENVIO_GRATIS = 3000;
 
@@ -492,12 +492,12 @@
   };
 
   const pizzas = [
-    { id: 0, nombre: "Pequeña", medida: "18 cm", cmNum: 18, precio: 500, tipo: "redonda", anchoPx: Math.round(18 * ESCALA_PX_CM), altoPx: Math.round(18 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 1, nombre: "Mediana", medida: "24 cm", cmNum: 24, precio: 700, tipo: "redonda", anchoPx: Math.round(24 * ESCALA_PX_CM), altoPx: Math.round(24 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 2, nombre: "Familiar", medida: "30 cm", cmNum: 30, precio: 1200, tipo: "redonda", anchoPx: Math.round(30 * ESCALA_PX_CM), altoPx: Math.round(30 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 3, nombre: "XL", medida: "44 cm", cmNum: 44, precio: 2000, tipo: "redonda", anchoPx: Math.round(44 * ESCALA_PX_CM), altoPx: Math.round(44 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 4, nombre: "XXL", medida: "56 cm", cmNum: 56, precio: 2700, tipo: "redonda", anchoPx: Math.round(56 * ESCALA_PX_CM), altoPx: Math.round(56 * ESCALA_PX_CM), imagen: PIZZA_BASE_URL },
-    { id: 5, nombre: "Rectangular", medida: "47×66", cmNum: 66, precio: 4200, tipo: "rectangular", anchoPx: Math.round(66 * ESCALA_PX_CM), altoPx: Math.round(47 * ESCALA_PX_CM), imagen: "https://i.postimg.cc/QMGxfFsN/pizza-rectangulo-base.png" }
+    { id: 0, nombre: "Normal", medida: "18 cm", cmNum: 18, precio: 500, tipo: "redonda", imagen: PIZZA_BASE_URL },
+    { id: 1, nombre: "Mediana", medida: "24 cm", cmNum: 24, precio: 700, tipo: "redonda", imagen: PIZZA_BASE_URL },
+    { id: 2, nombre: "Familiar", medida: "30 cm", cmNum: 30, precio: 1200, tipo: "redonda", imagen: PIZZA_BASE_URL },
+    { id: 3, nombre: "XL", medida: "44 cm", cmNum: 44, precio: 2000, tipo: "redonda", imagen: PIZZA_BASE_URL },
+    { id: 4, nombre: "XXL", medida: "56 cm", cmNum: 56, precio: 2700, tipo: "redonda", imagen: PIZZA_BASE_URL },
+    { id: 5, nombre: "Rectangular", medida: "47×66", cmNum: 66, precio: 4200, tipo: "rectangular", imagen: "https://i.postimg.cc/QMGxfFsN/pizza-rectangulo-base.png" }
   ];
 
   let indiceActual = 0;
@@ -516,9 +516,10 @@
   }
   const fmtPrecio = (n) => '$' + Number(n).toLocaleString('es-ES');
 
-  const mesa = $('mesa'), pizzaWrapper = $('pizzaWrapper'), pizzaVisual = $('pizzaVisual');
+  const mesa = $('mesa'), zonaPizza = $('zonaPizza'), pizzaWrapper = $('pizzaWrapper'), pizzaVisual = $('pizzaVisual');
   const tagNombre = $('tagNombre'), tagMedida = $('tagMedida'), tagPrecio = $('tagPrecio'), infoMedidas = $('infoMedidas');
   const selectorTira = $('selectorTira'), selectorSabores = $('selectorSabores'), selectorAgregos = $('selectorAgregos');
+  const contadorAgregos = $('contadorAgregos');
   const btnPrev = $('btnPrev'), btnNext = $('btnNext'), btnAgregar = $('btnAgregar'), btnAgregarMobile = $('btnAgregarMobile');
   const btnVerPedido = $('btnVerPedido'), barraResumen = $('barraResumen'), badgeCarrito = $('badgeCarrito');
   const listaCarritoDesktop = $('listaCarritoDesktop'), totalPagarDesktop = $('totalPagarDesktop'), desktopCantidad = $('desktopCantidad');
@@ -531,7 +532,6 @@
   const inputNombreDesktop = $('inputNombreDesktop'), inputDireccionDesktop = $('inputDireccionDesktop'), inputTelefonoDesktop = $('inputTelefonoDesktop');
   const envioGratisBox = $('envioGratisBox'), envioGratisBar = $('envioGratisBar'), envioGratisTexto = $('envioGratisTexto');
 
-  // Scroll exacto al pulsar "Empezar a armar mi pedido"
   $('btnEmpezar').addEventListener('click', (e) => {
     e.preventDefault();
     const y = mesa.getBoundingClientRect().top + window.pageYOffset - 64;
@@ -641,7 +641,7 @@
         if (s.id === saborActual.id) return;
         saborActual = s;
         depurarAgregosSeleccionados();
-        crearSelectorSabores(); crearSelectorAgregos(); actualizarPizzaVisual(false, 'derecha');
+        crearSelectorSabores(); crearSelectorAgregos(); actualizarPizzaVisual(false);
       });
       selectorSabores.appendChild(btn);
     });
@@ -649,9 +649,11 @@
 
   function crearSelectorAgregos() {
     selectorAgregos.innerHTML = '';
+    let elegidos = 0;
     agregosLista.forEach((a) => {
       const bloqueado = estaAgregoBloqueado(a.id);
       const activo = agregosSeleccionados.some(item => item.id === a.id);
+      if (activo) elegidos++;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
@@ -672,16 +674,35 @@
         btn.addEventListener('click', () => {
           if (activo) agregosSeleccionados = agregosSeleccionados.filter(item => item.id !== a.id);
           else agregosSeleccionados.push(a);
-          crearSelectorAgregos(); actualizarPizzaVisual(false, 'derecha');
+          crearSelectorAgregos(); actualizarPizzaVisual(false);
         });
       }
       selectorAgregos.appendChild(btn);
     });
+    contadorAgregos.textContent = `${elegidos} elegido${elegidos !== 1 ? 's' : ''}`;
   }
 
   function obtenerTotalAgregos() { return agregosSeleccionados.reduce((sum, a) => sum + a.precio, 0); }
 
-  // Tamaños como píldoras compactas
+  function calcularDimensiones(pizza) {
+    // Escala responsive: base ampliada para que la Normal se vea con presencia
+    const anchoMesa = mesa.clientWidth || 360;
+    const altoMesa = mesa.clientHeight || 230;
+    const maxW = Math.min(anchoMesa * 0.52, 300);
+    const maxH = Math.min(altoMesa * 0.72, 260);
+    const ratio = pizza.tipo === 'rectangular'
+      ? (pizza.altoPx / pizza.anchoPx)
+      : 1;
+    const cmRef = pizza.tipo === 'rectangular' ? pizza.cmNum : pizza.cmNum;
+    // px por cm dinámico según espacio disponible
+    const pxPorCmW = maxW / 66;
+    const pxPorCmH = maxH / 66;
+    const pxPorCm = Math.min(pxPorCmW, pxPorCmH) * 0.95;
+    const w = Math.max(84, Math.round(cmRef * pxPorCm));
+    const h = pizza.tipo === 'rectangular' ? Math.round(w * ratio) : w;
+    return { w, h };
+  }
+
   function crearSelector() {
     selectorTira.innerHTML = '';
     const totalAgregos = obtenerTotalAgregos();
@@ -761,9 +782,8 @@
     const precioFinal = pizza.precio + saborActual.extraFamiliar + totalAgregos;
     if (conTransicion) rotacionAcumulada += (direccion === 'derecha' ? 180 : -180);
     rotacionAcumulada = ((rotacionAcumulada % 360) + 360) % 360;
-    const factor = esMobile() ? 0.62 : 1;
-    const w = Math.round(pizza.anchoPx * factor);
-    const h = Math.round(pizza.altoPx * factor);
+
+    const { w, h } = calcularDimensiones(pizza);
     pizzaVisual.style.width = w + 'px';
     pizzaVisual.style.height = h + 'px';
     pizzaVisual.classList.remove('pizza-redonda', 'pizza-rectangular');
@@ -814,10 +834,26 @@
   btnPrev.addEventListener('click', () => cambiarPizza(indiceActual - 1, 'izquierda'));
   btnNext.addEventListener('click', () => cambiarPizza(indiceActual + 1, 'derecha'));
 
-  let touchStartX = 0, touchEndX = 0, arrastrando = false;
-  mesa.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-  mesa.addEventListener('touchend', (e) => { touchEndX = e.changedTouches[0].screenX; manejarSwipe(touchStartX, touchEndX); }, { passive: true });
-  mesa.addEventListener('mousedown', (e) => { if (e.target.closest('button')) return; arrastrando = true; touchStartX = e.screenX; });
+  // Swipe SOLO en la zona de la pizza (no en sabores/agregos)
+  let touchStartX = 0, touchEndX = 0, touchStartY = 0, arrastrando = false;
+  zonaPizza.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+    arrastrando = true;
+  }, { passive: true });
+  zonaPizza.addEventListener('touchend', (e) => {
+    if (!arrastrando) return;
+    arrastrando = false;
+    touchEndX = e.changedTouches[0].screenX;
+    const dy = Math.abs(e.changedTouches[0].screenY - touchStartY);
+    const dx = Math.abs(touchEndX - touchStartX);
+    // Solo swipe horizontal claro (no scroll vertical)
+    if (dx > 40 && dx > dy * 1.5) manejarSwipe(touchStartX, touchEndX);
+  }, { passive: true });
+  zonaPizza.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button')) return;
+    arrastrando = true; touchStartX = e.screenX;
+  });
   window.addEventListener('mouseup', (e) => {
     if (!arrastrando) return;
     arrastrando = false; touchEndX = e.screenX;
