@@ -1,6 +1,4 @@
-const CACHE_NAME = 'curazao-tienda-v3';
-
-// Shell mínimo crítico: instalación rápida incluso en 2G
+const CACHE_NAME = 'curazao-tienda-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,9 +10,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return Promise.all(
-        APP_SHELL.map((url) =>
-          cache.add(new Request(url, { mode: 'no-cors' })).catch(() => {})
-        )
+        APP_SHELL.map((url) => cache.add(new Request(url, { mode: 'no-cors' })).catch(() => {}))
       );
     }).then(() => self.skipWaiting())
   );
@@ -31,7 +27,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const esNavegacion = req.mode === 'navigate';
   const esCSV = req.url.includes('productos.csv');
 
@@ -57,7 +52,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Runtime caching para el resto (Tailwind, fonts, FontAwesome, imágenes)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
