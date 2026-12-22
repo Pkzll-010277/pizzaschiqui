@@ -1,0 +1,7 @@
+User-agent: *
+
+Allow: /
+
+
+
+Sitemap: https://pkzll-010277.github.io/pizzaschiqui/sitemap.xml
