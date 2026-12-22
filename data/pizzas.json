@@ -46,14 +46,14 @@
       "id": "queso",
       "nombre": "Queso",
       "precio": 1200,
-      "icono": "?",
+      "icono": "🧀",
       "incluye": []
     },
     {
       "id": "jamon",
-      "nombre": "Jam?n",
+      "nombre": "Jamón",
       "precio": 1700,
-      "icono": "?",
+      "icono": "🥓",
       "incluye": [
         "jamon"
       ]
@@ -62,16 +62,16 @@
       "id": "chorizo",
       "nombre": "Chorizo",
       "precio": 1700,
-      "icono": "?",
+      "icono": "🍖",
       "incluye": [
         "chorizo"
       ]
     },
     {
       "id": "aji",
-      "nombre": "Aj?",
+      "nombre": "Ají",
       "precio": 1700,
-      "icono": "?",
+      "icono": "🫑",
       "incluye": [
         "aji"
       ]
@@ -80,7 +80,7 @@
       "id": "cebolla",
       "nombre": "Cebolla",
       "precio": 1700,
-      "icono": "?",
+      "icono": "🧅",
       "incluye": [
         "cebolla"
       ]
@@ -89,7 +89,7 @@
       "id": "perrito",
       "nombre": "Perrito",
       "precio": 1700,
-      "icono": "?",
+      "icono": "🌭",
       "incluye": [
         "perrito"
       ]
@@ -98,25 +98,25 @@
       "id": "aceitunas",
       "nombre": "Aceitunas",
       "precio": 2000,
-      "icono": "?",
+      "icono": "🫒",
       "incluye": [
         "aceitunas"
       ]
     },
     {
       "id": "atun",
-      "nombre": "At?n",
+      "nombre": "Atún",
       "precio": 2000,
-      "icono": "?",
+      "icono": "🐟",
       "incluye": [
         "atun"
       ]
     },
     {
       "id": "pina",
-      "nombre": "Pi?a",
+      "nombre": "Piña",
       "precio": 2000,
-      "icono": "?",
+      "icono": "🍍",
       "incluye": [
         "pina"
       ]
@@ -125,7 +125,7 @@
       "id": "doble_queso",
       "nombre": "Doble Queso",
       "precio": 2000,
-      "icono": "?+",
+      "icono": "🧀+",
       "incluye": [
         "doble_queso"
       ]
@@ -134,7 +134,7 @@
       "id": "hawaiana",
       "nombre": "Hawaiana",
       "precio": 2500,
-      "icono": "??",
+      "icono": "🍍🥓",
       "incluye": [
         "jamon",
         "pina"
@@ -144,7 +144,7 @@
       "id": "mixta",
       "nombre": "Mixta",
       "precio": 3200,
-      "icono": "?",
+      "icono": "🍕",
       "incluye": [
         "jamon",
         "chorizo",
@@ -157,7 +157,7 @@
       "id": "4_estaciones",
       "nombre": "4 Estaciones",
       "precio": 3200,
-      "icono": "?",
+      "icono": "🌟",
       "incluye": [
         "jamon",
         "chorizo",
@@ -169,57 +169,57 @@
   "agregos": [
     {
       "id": "jamon",
-      "nombre": "Jam?n",
+      "nombre": "Jamón",
       "precio": 500,
-      "icono": "?"
+      "icono": "🥓"
     },
     {
       "id": "chorizo",
       "nombre": "Chorizo",
       "precio": 500,
-      "icono": "?"
+      "icono": "🍖"
     },
     {
       "id": "cebolla",
       "nombre": "Cebolla",
       "precio": 500,
-      "icono": "?"
+      "icono": "🧅"
     },
     {
       "id": "aji",
-      "nombre": "Aj?",
+      "nombre": "Ají",
       "precio": 500,
-      "icono": "?"
+      "icono": "🫑"
     },
     {
       "id": "perrito",
       "nombre": "Perrito",
       "precio": 500,
-      "icono": "?"
+      "icono": "🌭"
     },
     {
       "id": "aceitunas",
       "nombre": "Aceitunas",
       "precio": 800,
-      "icono": "?"
+      "icono": "🫒"
     },
     {
       "id": "pina",
-      "nombre": "Pi?a",
+      "nombre": "Piña",
       "precio": 800,
-      "icono": "?"
+      "icono": "🍍"
     },
     {
       "id": "atun",
-      "nombre": "At?n",
+      "nombre": "Atún",
       "precio": 800,
-      "icono": "?"
+      "icono": "🐟"
     },
     {
       "id": "doble_queso",
       "nombre": "Doble Queso",
       "precio": 800,
-      "icono": "?+"
+      "icono": "🧀+"
     }
   ]
 }
