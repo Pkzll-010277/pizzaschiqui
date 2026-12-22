@@ -6,29 +6,30 @@
 <meta name="theme-color" content="#0a0f1a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me sms: tel:">
 
-<title>Pizzas Dominic · Tienda El Resolvito</title>
+<title>Pizzas Curazao · Tienda El Resolvito</title>
 <meta name="description" content="Pizzas recién horneadas y tienda El Resolvito en Habana Vieja. Arma tu pedido y envíalo por WhatsApp o SMS incluso sin internet. Precios en pesos cubanos.">
 <meta name="google-site-verification" content="Mr_5r8BbArDng0M2MFDCx5sy0n3ejdVzaxT1nxrAB1o" />
 
-<link rel="canonical" href="https://pkzll-010277.github.io/pizzasdominic/">
+<!-- Canonical -->
+<link rel="canonical" href="https://pkzll-010277.github.io/pizzaschiqui/">
 
 <!-- Open Graph / WhatsApp -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pizzas Dominic">
-<meta property="og:title" content="Pizzas Dominic · Tienda El Resolvito">
+<meta property="og:site_name" content="Pizzas Curazao">
+<meta property="og:title" content="Pizzas Curazao · Tienda El Resolvito">
 <meta property="og:description" content="Pizzas recién horneadas y tienda completa en Habana Vieja. Pide por WhatsApp o SMS. Precios en pesos cubanos.">
-<meta property="og:url" content="https://pkzll-010277.github.io/pizzasdominic/">
+<meta property="og:url" content="https://pkzll-010277.github.io/pizzaschiqui/">
 <meta property="og:image" content="https://i.postimg.cc/Xvb6nzgY/pizza-1.png">
 <meta property="og:image:secure_url" content="https://i.postimg.cc/Xvb6nzgY/pizza-1.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pizzas Dominic · Pizza recién horneada">
+<meta property="og:image:alt" content="Pizzas Curazao · Pizza recién horneada">
 <meta property="og:locale" content="es_CU">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pizzas Dominic · Tienda El Resolvito">
+<meta name="twitter:title" content="Pizzas Curazao · Tienda El Resolvito">
 <meta name="twitter:description" content="Pizzas recién horneadas y tienda completa en Habana Vieja. Pide por WhatsApp o SMS.">
 <meta name="twitter:image" content="https://i.postimg.cc/Xvb6nzgY/pizza-1.png">
 
@@ -38,7 +39,7 @@
 <script>
   (function () {
     try {
-      const guardado = localStorage.getItem('dominic_tema');
+      const guardado = localStorage.getItem('curazao_tema');
       const prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const esOscuro = guardado ? guardado === 'dark' : prefiereOscuro;
       if (esOscuro) document.documentElement.classList.add('dark');
@@ -55,7 +56,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <link rel="preload" as="image" href="https://i.postimg.cc/T2FNwV5t/pizza-base.webp">
-<link rel="preload" as="fetch" crossorigin="anonymous" href="./data/productos.csv">
+<link rel="preload" as="fetch" crossorigin="anonymous"
+      href="./data/productos.csv">
 
 <style>
   :root{
@@ -386,7 +388,7 @@
       <span class="w-9 h-9 rounded-full flex items-center justify-center shadow-[0_6px_18px_rgba(217,20,20,.35)] shrink-0" style="background:linear-gradient(135deg,var(--red),var(--red-2))">
         <i class="fa-solid fa-pizza-slice text-white text-xs"></i>
       </span>
-      <span class="font-display text-base sm:text-xl tracking-wide truncate">PIZZAS <span class="text-[#ffde00]">DOMINIC</span></span>
+      <span class="font-display text-base sm:text-xl tracking-wide truncate">PIZZAS <span class="text-[#ffde00]">CURAZAO</span></span>
     </a>
 
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium" style="color:var(--muted)">
@@ -727,13 +729,13 @@
 <!-- MODAL BIENVENIDA TUTORIAL -->
 <div id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutTitulo">
   <div id="tutorialCard">
-    <img id="tutAvatarModal" src="" alt="Guía Pizzas Dominic"
+    <img id="tutAvatarModal" src="" alt="Guía Pizzas Curazao"
          class="w-24 h-24 rounded-full mx-auto object-cover object-top border-4 mb-3 shadow-lg"
          style="border-color:var(--yellow); background:#fff"
          onerror="this.onerror=null;this.src='https://i.postimg.cc/T2FNwV5t/pizza-base.webp'">
     <h3 id="tutTitulo" class="font-display text-2xl tracking-wide">¡Hola! Bienvenido</h3>
     <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--muted)">
-      Soy Sofía de <strong>Pizzas Dominic</strong>. ¿Quieres un recorrido rápido en esquina para aprender a armar tu pedido y enviarlo por WhatsApp o SMS?
+      Soy Sofía de <strong>Pizzas Curazao</strong>. ¿Quieres un recorrido rápido en esquina para aprender a armar tu pedido y enviarlo por WhatsApp o SMS?
     </p>
     <div class="mt-4 flex flex-col gap-2">
       <button id="btnTutSi" type="button" class="w-full cta-red text-white font-extrabold py-2.5 rounded-xl text-sm btn-touch">
@@ -750,14 +752,14 @@
 <!-- TARJETA FLOTANTE EN ESQUINA -->
 <div id="tutorialCoach" role="status" aria-live="polite">
   <div class="coach-header">
-    <img id="tutAvatarCoach" src="" alt="Guía Pizzas Dominic"
+    <img id="tutAvatarCoach" src="" alt="Guía Pizzas Curazao"
          class="coach-avatar"
          onerror="this.onerror=null;this.src='https://i.postimg.cc/T2FNwV5t/pizza-base.webp'">
     <div class="min-w-0 flex-1">
       <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--red)">
         Sofía · <span id="tutPasoLabel">Paso 1 de 5</span>
       </div>
-      <div class="text-xs font-bold truncate" style="color:var(--muted)">Guía rápida Dominic</div>
+      <div class="text-xs font-bold truncate" style="color:var(--muted)">Guía rápida Curazao</div>
     </div>
     <button id="btnTutCerrar" type="button" class="w-8 h-8 rounded-full border flex items-center justify-center text-xs opacity-80 hover:opacity-100"
             style="border-color:var(--line)" aria-label="Cerrar tutorial">
@@ -784,7 +786,7 @@
         <div class="text-white w-9 h-9 rounded-full flex items-center justify-center text-sm" style="background:var(--red)">
           <i class="fa-solid fa-pizza-slice"></i>
         </div>
-        <h3 class="font-display text-lg tracking-wide">PIZZAS DOMINIC</h3>
+        <h3 class="font-display text-lg tracking-wide">PIZZAS CURAZAO</h3>
       </div>
       <p class="text-xs leading-relaxed" style="color:var(--muted)">Pizzas recién horneadas y tienda El Resolvito. Entrega en bicicleta en Habana Vieja. Precios en pesos cubanos.</p>
     </div>
@@ -810,7 +812,7 @@
     </div>
   </div>
   <div class="border-t text-center py-2.5 text-[11px]" style="border-color:var(--line);color:var(--muted)">
-    © 2026 Pizzas Dominic · El Resolvito · Habana Vieja.
+    © 2026 Pizzas Curazao · El Resolvito · Habana Vieja.
   </div>
 </footer>
 
@@ -819,11 +821,11 @@
   const TELEFONO_WHATSAPP = "5356382909";
   const TELEFONO_SMS = "+5356382909";
   const CSV_URL = "./data/productos.csv";
-  const CSV_CACHE_KEY = "dominic_tienda_csv_v2";
+  const CSV_CACHE_KEY = "curazao_tienda_csv_v2";
   const CSV_TIMEOUT_MS = 6000;
-  const STORAGE_KEY = "dominic_carrito_v7";
-  const STORAGE_DATOS = "dominic_datos_entrega_v2";
-  const STORAGE_PENDIENTE = "dominic_pedido_pendiente_v1";
+  const STORAGE_KEY = "curazao_carrito_v7";
+  const STORAGE_DATOS = "curazao_datos_entrega_v2";
+  const STORAGE_PENDIENTE = "curazao_pedido_pendiente_v1";
   const MONTO_ENVIO_GRATIS = 3000;
 
   const PRODUCTOS_RESERVA = [
@@ -832,7 +834,7 @@
     { id: 3, nombre: "Cartón de huevo 30u", precio: 3000, imagen: "https://i.postimg.cc/sDWkwVvv/carton_de_huevo_30_u_precio_3000.png", categoria: "Alimentos y conservas", descripcion: "Cartón" }
   ];
 
-  let pizzas = [
+  const pizzas = [
     { id: "pz0", nombre: "Normal", medida: "18 cm", cmNum: 18, precio: 500, tipo: "redonda", imagen: PIZZA_BASE_URL },
     { id: "pz1", nombre: "Mediana", medida: "24 cm", cmNum: 24, precio: 700, tipo: "redonda", imagen: PIZZA_BASE_URL },
     { id: "pz2", nombre: "Familiar", medida: "30 cm", cmNum: 30, precio: 1200, tipo: "redonda", imagen: PIZZA_BASE_URL, esFamiliar: true },
@@ -840,7 +842,7 @@
     { id: "pz4", nombre: "XXL", medida: "56 cm", cmNum: 56, precio: 2700, tipo: "redonda", imagen: PIZZA_BASE_URL }
   ];
 
-  let saboresFamiliar = [
+  const saboresFamiliar = [
     { id: 'queso', nombre: 'Queso', precio: 1200, icono: '🧀', incluye: [] },
     { id: 'jamon', nombre: 'Jamón', precio: 1700, icono: '🥓', incluye: ['jamon'] },
     { id: 'chorizo', nombre: 'Chorizo', precio: 1700, icono: '🍖', incluye: ['chorizo'] },
@@ -856,7 +858,7 @@
     { id: '4_estaciones', nombre: '4 Estaciones', precio: 3200, icono: '🌟', incluye: ['jamon', 'chorizo', 'aji', 'aceitunas'] }
   ];
 
-  let agregosLista = [
+  const agregosLista = [
     { id: 'jamon', nombre: 'Jamón', precio: 500, icono: '🥓' },
     { id: 'chorizo', nombre: 'Chorizo', precio: 500, icono: '🍖' },
     { id: 'cebolla', nombre: 'Cebolla', precio: 500, icono: '🧅' },
@@ -902,7 +904,7 @@
     if (limpia.startsWith('./') || limpia.startsWith('/')) return true;
     try {
       const parsed = new URL(limpia);
-      return parsed.protocol === 'https:';
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
     } catch (e) {
       return false;
     }
@@ -913,30 +915,46 @@
     let fila = [];
     let campo = '';
     let entreComillas = false;
+
     for (let i = 0; i < texto.length; i++) {
       const ch = texto[i];
       if (ch === '"') {
-        if (entreComillas && texto[i + 1] === '"') { campo += '"'; i++; }
-        else { entreComillas = !entreComillas; }
+        if (entreComillas && texto[i + 1] === '"') {
+          campo += '"';
+          i++;
+        } else {
+          entreComillas = !entreComillas;
+        }
       } else if (ch === ',' && !entreComillas) {
-        fila.push(campo.trim()); campo = '';
+        fila.push(campo.trim());
+        campo = '';
       } else if ((ch === '\n' || ch === '\r') && !entreComillas) {
         if (ch === '\r' && texto[i + 1] === '\n') i++;
         fila.push(campo.trim());
-        if (fila.some(v => v !== '')) filas.push(fila);
-        fila = []; campo = '';
-      } else { campo += ch; }
+        if (fila.some(valor => valor !== '')) filas.push(fila);
+        fila = [];
+        campo = '';
+      } else {
+        campo += ch;
+      }
     }
     fila.push(campo.trim());
-    if (fila.some(v => v !== '')) filas.push(fila);
+    if (fila.some(valor => valor !== '')) filas.push(fila);
     return filas;
   }
 
-  function normalizarEstado(v) {
-    const x = String(v || 'disponible').trim().toLowerCase();
-    if (['pocas','pocas unidades','pocas_unidades'].includes(x)) return 'pocas';
-    if (x === 'agotado') return 'agotado';
-    return 'disponible';
+  function esProductoPermitido(producto) {
+    // Normaliza tildes y mayúsculas para que el filtro no dependa de cómo
+    // esté escrito el nombre, la categoría o la descripción en el CSV.
+    const texto = [
+      producto?.categoria || '',
+      producto?.nombre || '',
+      producto?.descripcion || ''
+    ].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    // No mostrar artículos de bebidas alcohólicas en el catálogo.
+    const terminosNoPermitidos = /\b(?:alcohol|alcoholica|alcoholicas|licor|licores|cerveza|cervezas|vino|vinos|whisky|whiskey|ron|vodka|tequila|ginebra|gin|brandy|aguardiente|sidra|sake)\b/;
+    return !terminosNoPermitidos.test(texto);
   }
 
   // ===== TEMA =====
@@ -949,7 +967,7 @@
   }
   btnTema.addEventListener('click', () => {
     const oscuro = document.documentElement.classList.toggle('dark');
-    try { localStorage.setItem('dominic_tema', oscuro ? 'dark' : 'light'); } catch (e) {}
+    try { localStorage.setItem('curazao_tema', oscuro ? 'dark' : 'light'); } catch (e) {}
     aplicarIconoTema();
   });
   aplicarIconoTema();
@@ -1002,16 +1020,19 @@
       if (!raw) return;
       const data = JSON.parse(raw);
       if (!data || !data.mensaje) return;
+
       bannerPendienteTxt.textContent = navigator.onLine
         ? 'Pedido preparado. Puedes abrir WhatsApp o confirmar que ya lo enviaste.'
         : 'Pedido preparado y guardado en este dispositivo.';
       bannerPendiente.classList.add('visible');
+
       bannerPendienteBtn.disabled = !navigator.onLine;
       bannerPendienteBtn.classList.toggle('opacity-50', !navigator.onLine);
       bannerPendienteBtn.onclick = () => {
         if (!navigator.onLine) return;
         window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(data.mensaje)}`, '_blank', 'noopener,noreferrer');
       };
+
       if (bannerPendienteConfirmBtn) {
         bannerPendienteConfirmBtn.onclick = () => {
           limpiarPedidoPendiente();
@@ -1676,13 +1697,13 @@
       const raw = localStorage.getItem(CSV_CACHE_KEY);
       if (!raw) return null;
       const data = JSON.parse(raw);
-      if (Array.isArray(data) && data.length > 0) return data;
+      if (Array.isArray(data) && data.length > 0) return data.filter(esProductoPermitido);
     } catch (e) {}
     return null;
   }
 
   function guardarProductosEnCacheLocal(productos) {
-    try { localStorage.setItem(CSV_CACHE_KEY, JSON.stringify(productos)); } catch (e) {}
+    try { localStorage.setItem(CSV_CACHE_KEY, JSON.stringify(productos.filter(esProductoPermitido))); } catch (e) {}
   }
 
   function mostrarEstadoCargaTienda(texto) {
@@ -1724,41 +1745,45 @@
       const response = await fetch(CSV_URL, { cache: 'no-store', signal: controller.signal });
       clearTimeout(timeoutId);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const buf = await response.arrayBuffer();
-      const csvText = new TextDecoder('utf-8').decode(buf);
-      const lines = csvText.split(/\r?\n/).filter(l => l.trim());
-      if (lines.length < 2) throw new Error('CSV vacío');
+      const csvText = await response.text();
+      const filas = parsearCSV(csvText);
+      if (filas.length < 2) throw new Error('CSV vacío o sin productos');
 
-      const headers = parsearCSV(lines[0]).map(h => h.toLowerCase());
+      const headers = filas[0].map(h => h.trim().toLowerCase());
+      const requeridos = ['id', 'nombre', 'precio', 'imagen', 'categoria', 'descripcion', 'destacado'];
+      if (!requeridos.every(h => headers.includes(h))) {
+        throw new Error('El CSV no contiene todas las columnas requeridas');
+      }
+
       const productos = [];
-      for (let i = 1; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line) continue;
-        const values = parsearCSV(line);
+      const idsVistos = new Set();
+
+      for (let i = 1; i < filas.length; i++) {
+        const values = filas[i];
         const prod = {};
         headers.forEach((h, idx) => {
-          if (idx < values.length) {
-            const v = values[idx];
-            if (h === 'precio') {
-              const num = parseFloat(v.replace(/[^0-9.]/g, ''));
-              prod[h] = Number.isFinite(num) && num >= 0 ? num : 0;
-            } else if (h === 'id') {
-              const idNum = parseInt(v, 10);
-              prod[h] = Number.isFinite(idNum) && idNum > 0 ? idNum : i;
-            } else {
-              prod[h] = v;
-            }
-          }
+          if (idx < values.length) prod[h] = values[idx];
         });
-        if (prod.nombre && prod.nombre.toLowerCase() !== 'nombre') {
-          if (!esUrlSegura(prod.imagen)) prod.imagen = '';
-          productos.push({
-            ...prod,
-            destacado: String(prod.destacado || '').toUpperCase() === 'SI',
-            estado: normalizarEstado(prod.estado)
-          });
-        }
+
+        const idNum = Number.parseInt(prod.id, 10);
+        const precioNum = Number(String(prod.precio || '').replace(/[^0-9.]/g, ''));
+
+        if (!Number.isInteger(idNum) || idNum <= 0) continue;
+        if (!prod.nombre || !Number.isFinite(precioNum) || precioNum <= 0) continue;
+        if (idsVistos.has(idNum)) continue;
+
+        prod.id = idNum;
+        prod.precio = precioNum;
+        const estadoRaw = String(prod.estado || 'disponible').trim().toLowerCase();
+        prod.estado = ['pocas','pocas unidades','pocas_unidades'].includes(estadoRaw) ? 'pocas' : (estadoRaw === 'agotado' ? 'agotado' : 'disponible');
+        if (!esUrlSegura(prod.imagen)) prod.imagen = '';
+        if (!esProductoPermitido(prod)) continue;
+
+        idsVistos.add(idNum);
+        productos.push(prod);
       }
+
+      if (productos.length === 0) throw new Error('No hay productos válidos en el catálogo');
 
       if (productos.length > 0) {
         productosTienda = productos;
@@ -1802,10 +1827,8 @@
       const fallbackImg = `https://placehold.co/300x300/d9821b/ffffff?text=${encodeURIComponent((p.nombre || 'P').slice(0, 12))}`;
       const imgUrl = esUrlSegura(p.imagen) ? p.imagen : fallbackImg;
       const precioNum = Number.isFinite(Number(p.precio)) ? Number(p.precio) : 0;
-      const agotado = p.estado === 'agotado';
-      const pocas = p.estado === 'pocas';
       return `
-        <article class="tienda-card ${agotado ? 'opacity-60' : ''}" data-idx="${i}">
+        <article class="tienda-card" data-idx="${i}">
           <div class="tienda-img" data-img="${escaparHTML(imgUrl)}" data-nombre="${nombreSafe}">
             <img src="${escaparHTML(imgUrl)}" alt="${nombreSafe}"
                  width="200" height="200" loading="lazy" decoding="async"
@@ -1815,11 +1838,10 @@
             <div class="tienda-cat">${catSafe}</div>
             <div class="tienda-nombre">${nombreSafe}</div>
             ${descSafe ? `<div class="tienda-desc">${descSafe}</div>` : ''}
-            ${pocas ? '<div class="text-[10px] font-bold text-orange-600 mt-1">Pocas unidades</div>' : ''}
-            ${agotado ? '<div class="text-[10px] font-bold text-red-600 mt-1">Agotado</div>' : ''}
             <div class="tienda-precio">${fmtPrecio(precioNum)}</div>
-            <button type="button" class="tienda-btn-add" data-add="${i}" ${agotado ? 'disabled' : ''}>
-              <i class="fas fa-cart-plus text-xs"></i> ${agotado ? 'Agotado' : 'Añadir'}
+            <div class="tienda-disponibilidad" style="display:inline-block;margin:7px 0;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;${p.estado === 'agotado' ? 'background:#fee2e2;color:#991b1b' : p.estado === 'pocas' ? 'background:#fef3c7;color:#92400e' : 'background:#dcfce7;color:#166534'}">${p.estado === 'agotado' ? 'Agotado' : p.estado === 'pocas' ? 'Pocas unidades' : 'Disponible'}</div>
+            <button type="button" class="tienda-btn-add" data-add="${i}" ${p.estado === 'agotado' ? 'disabled aria-disabled="true" style="opacity:.5;cursor:not-allowed"' : ''}>
+              <i class="fas fa-cart-plus text-xs"></i> ${p.estado === 'agotado' ? 'Agotado' : 'Añadir'}
             </button>
           </div>
         </article>
@@ -1844,7 +1866,6 @@
   }
 
   function agregarProductoTienda(p, origenEl = null) {
-    if (p.estado === 'agotado') { mostrarToast('Producto agotado.'); return; }
     const precioNum = Number(p.precio) || 0;
     if (precioNum <= 0) { mostrarToast('Producto sin precio válido.'); return; }
 
@@ -1925,7 +1946,7 @@
   // ===== MENSAJE WHATSAPP / SMS =====
   function construirMensaje() {
     const { nombre, direccion, telefono } = obtenerDatosEntrega();
-    let mensaje = '¡Hola Pizzas Dominic / El Resolvito! Quisiera hacer el siguiente pedido:\n\n';
+    let mensaje = '¡Hola Pizzas Curazao / El Resolvito! Quisiera hacer el siguiente pedido:\n\n';
     let total = 0;
 
     const pizzasPedido = carrito.filter(it => it.tipoItem === 'pizza');
@@ -1971,15 +1992,44 @@
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
+  function construirMensajeSMS() {
+    const { nombre, direccion, telefono } = obtenerDatosEntrega();
+    const normalizar = (texto) => String(texto || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Za-z0-9 .,;:+()/#-]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+
+    const lineas = [];
+    const pizzasPedido = carrito.filter(it => it.tipoItem === 'pizza');
+    const tiendaPedido = carrito.filter(it => it.tipoItem === 'tienda');
+
+    pizzasPedido.forEach(item => {
+      const cantidad = item.cantidad || 1;
+      const agregos = item.agregos && item.agregos.length
+        ? ' +' + item.agregos.map(a => normalizar(a.nombre)).join('+')
+        : '';
+      lineas.push(`${cantidad}x ${normalizar(item.nombreBase)} ${normalizar(item.medida)} ${normalizar(item.sabor)}${agregos}`);
+    });
+    tiendaPedido.forEach(item => {
+      lineas.push(`${item.cantidad || 1}x ${normalizar(item.nombreBase)}`);
+    });
+
+    const total = carrito.reduce((suma, item) => suma + (Number(item.precio) || 0) * (item.cantidad || 1), 0);
+    let mensaje = `Pedido Curazao: ${lineas.join('; ')}. Total ${fmtPrecio(total)} CUP.`;
+    mensaje += ` Dir: ${normalizar(direccion)}. Tel: ${normalizar(telefono)}.`;
+    if (nombre) mensaje += ` Nombre: ${normalizar(nombre)}.`;
+    return normalizar(mensaje);
+  }
+
   function enviarPorSMS() {
     if (carrito.length === 0) { mostrarToast('Primero agrega al menos un producto.'); return; }
     if (!validarDatosEntrega()) return;
     guardarDatosEntrega();
-    const { mensaje } = construirMensaje();
+    const mensaje = construirMensajeSMS();
     guardarPedidoPendiente(mensaje);
     const url = `sms:${TELEFONO_SMS}?body=${encodeURIComponent(mensaje)}`;
     window.location.href = url;
-    mostrarToast('Abriendo app de mensajes…');
+    mostrarToast('Pedido preparado. Revisa el texto y envíalo desde Mensajes.');
   }
 
   btnWhatsAppDesktop.addEventListener('click', enviarPorWhatsApp);
@@ -1987,8 +2037,8 @@
   btnSMSDesktop.addEventListener('click', enviarPorSMS);
   btnSheetSMS.addEventListener('click', () => { enviarPorSMS(); });
 
-  // ===== TUTORIAL GUIADO =====
-  const TUTORIAL_KEY = 'dominic_tutorial_visto_v1';
+  // ===== TUTORIAL GUIADO EN ESQUINA (PRIMERA VISITA) =====
+  const TUTORIAL_KEY = 'curazao_tutorial_visto_v1';
   const AVATAR_TUTORIAL_URL = 'https://i.postimg.cc/FRXxq01z/avatar-tutorial-pizzeria.png';
 
   const tutorialModal = $('tutorialModal');
@@ -2009,45 +2059,71 @@
   if (tutAvatarCoach) tutAvatarCoach.src = avatarSeguro;
 
   const pasosTutorial = [
-    { selector: '#mesa', texto: 'Aquí arriba puedes deslizar la pizza hacia los lados o usar las flechas amarillas para elegir el tamaño.' },
-    { selector: '#selectorSabores', texto: 'Si eliges el tamaño Familiar (30 cm), aquí puedes escoger el sabor ya armado que prefieras.' },
-    { selector: '#selectorAgregos', texto: 'Toca los agregos extra que quieras sumar a tu pizza. El precio se actualiza solo al instante.' },
-    { selector: '#tienda', texto: 'En la Tienda El Resolvito puedes añadir alimentos, aseo o bebidas al mismo pedido de tus pizzas.' },
-    { selector: () => (esMobile() ? '#barraPedido' : '.order-card'), texto: 'Cuando termines, revisa tu pedido, llena tu dirección y envíalo por WhatsApp o por SMS si no tienes datos.', moverIzquierdaEnDesktop: true }
+    {
+      selector: '#mesa',
+      texto: 'Aquí arriba puedes deslizar la pizza hacia los lados o usar las flechas amarillas para elegir el tamaño.'
+    },
+    {
+      selector: '#selectorSabores',
+      texto: 'Si eliges el tamaño Familiar (30 cm), aquí puedes escoger el sabor ya armado que prefieras.'
+    },
+    {
+      selector: '#selectorAgregos',
+      texto: 'Toca los agregos extra que quieras sumar a tu pizza. El precio se actualiza solo al instante.'
+    },
+    {
+      selector: '#tienda',
+      texto: 'En la Tienda El Resolvito puedes añadir alimentos, aseo o bebidas al mismo pedido de tus pizzas.'
+    },
+    {
+      selector: () => (esMobile() ? '#barraPedido' : '.order-card'),
+      texto: 'Cuando termines, revisa tu pedido, llena tu dirección y envíalo por WhatsApp o por SMS si no tienes datos.',
+      moverIzquierdaEnDesktop: true
+    }
   ];
 
   let pasoActualTut = 0;
   let elResaltado = null;
 
   function limpiarResaltado() {
-    if (elResaltado) { elResaltado.classList.remove('tutorial-highlight'); elResaltado = null; }
+    if (elResaltado) {
+      elResaltado.classList.remove('tutorial-highlight');
+      elResaltado = null;
+    }
   }
+
   function marcarTutorialVisto() {
     try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (e) {}
   }
+
   function mostrarPasoTutorial(idx) {
     limpiarResaltado();
     pasoActualTut = idx;
     const paso = pasosTutorial[idx];
     const selectorResuelto = typeof paso.selector === 'function' ? paso.selector() : paso.selector;
     const target = document.querySelector(selectorResuelto);
+
     const usarIzquierda = !esMobile() && !!paso.moverIzquierdaEnDesktop;
     tutorialCoach.classList.toggle('lado-izq', usarIzquierda);
+
     tutPasoLabel.textContent = `Paso ${idx + 1} de ${pasosTutorial.length}`;
     tutTexto.textContent = paso.texto;
     btnTutAnterior.style.visibility = idx === 0 ? 'hidden' : 'visible';
     btnTutSiguiente.textContent = idx === pasosTutorial.length - 1 ? '¡Listo!' : 'Siguiente';
+
     if (target) {
       elResaltado = target;
       target.classList.add('tutorial-highlight');
       target.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
+
   function iniciarTutorial() {
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.add('visible');
     mostrarPasoTutorial(0);
   }
+
   function cerrarTutorial() {
     limpiarResaltado();
     tutorialCoach.classList.remove('lado-izq');
@@ -2059,7 +2135,9 @@
   btnTutSi.addEventListener('click', iniciarTutorial);
   btnTutNo.addEventListener('click', cerrarTutorial);
   btnTutCerrar.addEventListener('click', cerrarTutorial);
-  btnTutAnterior.addEventListener('click', () => { if (pasoActualTut > 0) mostrarPasoTutorial(pasoActualTut - 1); });
+  btnTutAnterior.addEventListener('click', () => {
+    if (pasoActualTut > 0) mostrarPasoTutorial(pasoActualTut - 1);
+  });
   btnTutSiguiente.addEventListener('click', () => {
     if (pasoActualTut < pasosTutorial.length - 1) mostrarPasoTutorial(pasoActualTut + 1);
     else cerrarTutorial();
@@ -2073,36 +2151,13 @@
     });
   }
 
-  // ===== CARGA DE PIZZAS DESDE JSON =====
-  async function cargarPizzasDesdeJSON(){
-    try {
-      const res = await fetch('./data/pizzas.json', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (Array.isArray(data.tamanos) && data.tamanos.length > 0){
-        pizzas = data.tamanos.map(t => ({
-          id: t.id, nombre: t.nombre, medida: t.medida, cmNum: t.cmNum,
-          precio: Number(t.precio) || 0, tipo: 'redonda',
-          imagen: PIZZA_BASE_URL, esFamiliar: !!t.esFamiliar
-        }));
-      }
-      if (Array.isArray(data.sabores) && data.sabores.length > 0){
-        saboresFamiliar = data.sabores;
-      }
-      if (Array.isArray(data.agregos) && data.agregos.length > 0){
-        agregosLista = data.agregos;
-      }
-      indiceActual = 0;
-      saborFamiliarActual = saboresFamiliar[0] || saborFamiliarActual;
-      agregosSeleccionados = [];
-    } catch (e) {
-      // Si no existe el JSON, se usan las constantes por defecto
-    }
-  }
-
   // ===== INIT =====
   cargarCarrito();
   cargarDatosEntrega();
+  crearSelectorSabores();
+  crearSelectorAgregos();
+  actualizarPizzaVisual(false);
+  actualizarCarritoUI();
   verificarPedidoPendiente();
 
   try {
@@ -2112,11 +2167,6 @@
   } catch (e) {}
 
   (async () => {
-    await cargarPizzasDesdeJSON();
-    crearSelectorSabores();
-    crearSelectorAgregos();
-    actualizarPizzaVisual(false);
-    actualizarCarritoUI();
     await cargarProductosTienda();
   })();
 
@@ -2132,7 +2182,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch((error) => console.warn('No se pudo actualizar la app sin conexión:', error));
     });
   }
 </script>
