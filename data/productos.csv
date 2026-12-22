@@ -12,6 +12,5 @@ id,nombre,precio,imagen,categoria,descripcion,destacado,estado
 22,Perfume genérico,3100,https://i.postimg.cc/ZKrT0PPG/perfume_precio_3100.png,Perfumes y desodorantes,Frasco 50ml,NO,disponible
 25,Desodorante Rush Blanco,1000,https://i.postimg.cc/FR9rTRS8/desodorante_rush_blanco_precio_1000.png,Perfumes y desodorantes,Roll-on,NO,disponible
 26,Desodorante Rush,1000,https://i.postimg.cc/sXVjTXSF/desodorante_rush_precio_1000.png,Perfumes y desodorantes,Spray,NO,disponible
-27,Arroz,700,https://i.postimg.cc/ZRR352mX/arroz.jpg,Alimentos y conservas,Paquete 1 kg,SI,disponible
-28,Macarrones,350,https://i.postimg.cc/Hsmz1H69/macarrones_precio_350.png,Pastas y fideos,Paquete,SI,disponible
+27,Arroz,1150,https://i.postimg.cc/ZRR352mX/arroz.jpg,Alimentos y conservas,Paquete 1 kg,SI,disponible
 29,Sopas instantáneas,190,https://i.postimg.cc/FzNTpQqK/sopas_instantaneas_precio_160.png,Pastas y fideos,Paquete,SI,disponible
