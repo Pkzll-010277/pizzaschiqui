@@ -64,7 +64,8 @@ self.addEventListener('fetch', (event) => {
 
   // Recursos estáticos: caché primero y red como alternativa.
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    const cache = await caches.open(CACHE_NAME);
+const cached = await cache.match(request);
     if (cached) return cached;
     try {
       const response = await fetch(request);
