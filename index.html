@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://raw.githubusercontent.com https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me sms: tel:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me sms: tel:">
 
 <title>Pizzas Curazao · Tienda El Resolvito</title>
 <meta name="description" content="Pizzas recién horneadas y tienda El Resolvito en Habana Vieja. Arma tu pedido y envíalo por WhatsApp o SMS incluso sin internet. Precios en pesos cubanos.">
@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://i.postimg.cc/Xvb6nzgY/pizza-1.png">
 
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="https://i.postimg.cc/Fssr6b0Z/pizza-base.png">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
 
 <script>
   (function () {
@@ -57,7 +57,7 @@
 
 <link rel="preload" as="image" href="https://i.postimg.cc/T2FNwV5t/pizza-base.webp">
 <link rel="preload" as="fetch" crossorigin="anonymous"
-      href="https://raw.githubusercontent.com/elresolvito/elresolvito.github.io/main/data/productos.csv">
+      href="./data/productos.csv">
 
 <style>
   :root{
@@ -710,8 +710,9 @@
 <!-- BANNER PEDIDO PENDIENTE -->
 <div id="bannerPendiente" role="status" aria-live="polite">
   <i class="fa-solid fa-paper-plane text-[#ffde00]"></i>
-  <span id="bannerPendienteTxt">Tienes un pedido pendiente de enviar.</span>
-  <button id="bannerPendienteBtn" class="cta-red text-white text-xs font-extrabold px-3 py-1.5 rounded-full">Enviar ahora</button>
+  <span id="bannerPendienteTxt">Tienes un pedido preparado para enviar.</span>
+  <button id="bannerPendienteBtn" class="cta-red text-white text-xs font-extrabold px-3 py-1.5 rounded-full">Abrir WhatsApp</button>
+  <button id="bannerPendienteConfirmBtn" type="button" class="text-xs font-bold px-2 py-1.5 rounded-full border" style="border-color:var(--line)">Ya lo envié</button>
 </div>
 
 <!-- MODAL IMAGEN -->
@@ -819,8 +820,8 @@
   const PIZZA_BASE_URL = "https://i.postimg.cc/T2FNwV5t/pizza-base.webp";
   const TELEFONO_WHATSAPP = "5356382909";
   const TELEFONO_SMS = "+5356382909";
-  const CSV_URL = "https://raw.githubusercontent.com/elresolvito/elresolvito.github.io/main/data/productos.csv";
-  const CSV_CACHE_KEY = "curazao_tienda_csv_v1";
+  const CSV_URL = "./data/productos.csv";
+  const CSV_CACHE_KEY = "curazao_tienda_csv_v2";
   const CSV_TIMEOUT_MS = 6000;
   const STORAGE_KEY = "curazao_carrito_v7";
   const STORAGE_DATOS = "curazao_datos_entrega_v2";
@@ -909,28 +910,46 @@
     }
   }
 
-  function parsearLineaCSV(line) {
-    const values = [];
-    let inQuotes = false;
-    let currentValue = '';
-    for (let j = 0; j < line.length; j++) {
-      const ch = line[j];
+  function parsearCSV(texto) {
+    const filas = [];
+    let fila = [];
+    let campo = '';
+    let entreComillas = false;
+
+    for (let i = 0; i < texto.length; i++) {
+      const ch = texto[i];
       if (ch === '"') {
-        if (inQuotes && line[j + 1] === '"') {
-          currentValue += '"';
-          j++;
+        if (entreComillas && texto[i + 1] === '"') {
+          campo += '"';
+          i++;
         } else {
-          inQuotes = !inQuotes;
+          entreComillas = !entreComillas;
         }
-      } else if (ch === ',' && !inQuotes) {
-        values.push(currentValue.trim());
-        currentValue = '';
+      } else if (ch === ',' && !entreComillas) {
+        fila.push(campo.trim());
+        campo = '';
+      } else if ((ch === '\n' || ch === '\r') && !entreComillas) {
+        if (ch === '\r' && texto[i + 1] === '\n') i++;
+        fila.push(campo.trim());
+        if (fila.some(valor => valor !== '')) filas.push(fila);
+        fila = [];
+        campo = '';
       } else {
-        currentValue += ch;
+        campo += ch;
       }
     }
-    values.push(currentValue.trim());
-    return values;
+    fila.push(campo.trim());
+    if (fila.some(valor => valor !== '')) filas.push(fila);
+    return filas;
+  }
+
+  function esProductoPermitido(producto) {
+    const texto = [
+      producto?.categoria || '',
+      producto?.nombre || '',
+      producto?.descripcion || ''
+    ].join(' ');
+    return !/\b(?:alcohol|licor|cerveza|vino|whisky|ron)\b/i.test(texto);
   }
 
   // ===== TEMA =====
@@ -981,6 +1000,7 @@
   const bannerPendiente = $('bannerPendiente');
   const bannerPendienteTxt = $('bannerPendienteTxt');
   const bannerPendienteBtn = $('bannerPendienteBtn');
+  const bannerPendienteConfirmBtn = $('bannerPendienteConfirmBtn');
 
   function guardarPedidoPendiente(mensaje) {
     try { localStorage.setItem(STORAGE_PENDIENTE, JSON.stringify({ mensaje, ts: Date.now() })); } catch (e) {}
@@ -994,13 +1014,26 @@
       const raw = localStorage.getItem(STORAGE_PENDIENTE);
       if (!raw) return;
       const data = JSON.parse(raw);
-      if (!data || !data.mensaje || !navigator.onLine) return;
-      bannerPendienteTxt.textContent = 'Pedido enviado por SMS. ¿Reenviarlo por WhatsApp?';
+      if (!data || !data.mensaje) return;
+
+      bannerPendienteTxt.textContent = navigator.onLine
+        ? 'Pedido preparado. Puedes abrir WhatsApp o confirmar que ya lo enviaste.'
+        : 'Pedido preparado y guardado en este dispositivo.';
       bannerPendiente.classList.add('visible');
+
+      bannerPendienteBtn.disabled = !navigator.onLine;
+      bannerPendienteBtn.classList.toggle('opacity-50', !navigator.onLine);
       bannerPendienteBtn.onclick = () => {
+        if (!navigator.onLine) return;
         window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(data.mensaje)}`, '_blank', 'noopener,noreferrer');
-        limpiarPedidoPendiente();
       };
+
+      if (bannerPendienteConfirmBtn) {
+        bannerPendienteConfirmBtn.onclick = () => {
+          limpiarPedidoPendiente();
+          mostrarToast('Aviso de pedido cerrado.');
+        };
+      }
     } catch (e) {}
   }
 
@@ -1659,13 +1692,13 @@
       const raw = localStorage.getItem(CSV_CACHE_KEY);
       if (!raw) return null;
       const data = JSON.parse(raw);
-      if (Array.isArray(data) && data.length > 0) return data;
+      if (Array.isArray(data) && data.length > 0) return data.filter(esProductoPermitido);
     } catch (e) {}
     return null;
   }
 
   function guardarProductosEnCacheLocal(productos) {
-    try { localStorage.setItem(CSV_CACHE_KEY, JSON.stringify(productos)); } catch (e) {}
+    try { localStorage.setItem(CSV_CACHE_KEY, JSON.stringify(productos.filter(esProductoPermitido))); } catch (e) {}
   }
 
   function mostrarEstadoCargaTienda(texto) {
@@ -1708,35 +1741,42 @@
       clearTimeout(timeoutId);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const csvText = await response.text();
-      const lines = csvText.split(/\r?\n/).filter(l => l.trim());
-      if (lines.length < 2) throw new Error('CSV vacío');
+      const filas = parsearCSV(csvText);
+      if (filas.length < 2) throw new Error('CSV vacío o sin productos');
 
-      const headers = parsearLineaCSV(lines[0]).map(h => h.toLowerCase());
+      const headers = filas[0].map(h => h.trim().toLowerCase());
+      const requeridos = ['id', 'nombre', 'precio', 'imagen', 'categoria', 'descripcion', 'destacado'];
+      if (!requeridos.every(h => headers.includes(h))) {
+        throw new Error('El CSV no contiene todas las columnas requeridas');
+      }
+
       const productos = [];
-      for (let i = 1; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line) continue;
-        const values = parsearLineaCSV(line);
+      const idsVistos = new Set();
+
+      for (let i = 1; i < filas.length; i++) {
+        const values = filas[i];
         const prod = {};
         headers.forEach((h, idx) => {
-          if (idx < values.length) {
-            const v = values[idx];
-            if (h === 'precio') {
-              const num = parseFloat(v.replace(/[^0-9.]/g, ''));
-              prod[h] = Number.isFinite(num) && num >= 0 ? num : 0;
-            } else if (h === 'id') {
-              const idNum = parseInt(v, 10);
-              prod[h] = Number.isFinite(idNum) && idNum > 0 ? idNum : i;
-            } else {
-              prod[h] = v;
-            }
-          }
+          if (idx < values.length) prod[h] = values[idx];
         });
-        if (prod.nombre && prod.nombre.toLowerCase() !== 'nombre') {
-          if (!esUrlSegura(prod.imagen)) prod.imagen = '';
-          productos.push(prod);
-        }
+
+        const idNum = Number.parseInt(prod.id, 10);
+        const precioNum = Number(String(prod.precio || '').replace(/[^0-9.]/g, ''));
+
+        if (!Number.isInteger(idNum) || idNum <= 0) continue;
+        if (!prod.nombre || !Number.isFinite(precioNum) || precioNum <= 0) continue;
+        if (idsVistos.has(idNum)) continue;
+
+        prod.id = idNum;
+        prod.precio = precioNum;
+        if (!esUrlSegura(prod.imagen)) prod.imagen = '';
+        if (!esProductoPermitido(prod)) continue;
+
+        idsVistos.add(idNum);
+        productos.push(prod);
       }
+
+      if (productos.length === 0) throw new Error('No hay productos válidos en el catálogo');
 
       if (productos.length > 0) {
         productosTienda = productos;
@@ -1952,7 +1992,7 @@
     guardarPedidoPendiente(mensaje);
     const url = `sms:${TELEFONO_SMS}?body=${encodeURIComponent(mensaje)}`;
     window.location.href = url;
-    mostrarToast('Abriendo app de mensajes…');
+    mostrarToast('Pedido preparado. Revisa y envía el SMS desde tu aplicación de mensajes.');
   }
 
   btnWhatsAppDesktop.addEventListener('click', enviarPorWhatsApp);
@@ -2105,7 +2145,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch((error) => console.warn('No se pudo actualizar la app sin conexión:', error));
     });
   }
 </script>
