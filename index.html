@@ -388,6 +388,29 @@
     .scroll-cue{animation:none}
     #tutorialModal,#tutorialCard,#tutorialCoach{transition:none}
   }
+
+  /* Optimización para móviles: reducir efectos costosos durante el desplazamiento. */
+  @media (max-width: 767px) and (hover: none) and (pointer: coarse){
+    .backdrop-blur-md,
+    .order-card,
+    #bottomSheetBackdrop,
+    #imageModal,
+    #tutorialModal{
+      -webkit-backdrop-filter:none !important;
+      backdrop-filter:none !important;
+    }
+    .order-card{box-shadow:0 8px 22px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.03)}
+    html.dark .order-card{box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+    .mesa-escenario{box-shadow:inset 0 6px 18px rgba(0,0,0,.25),0 5px 12px rgba(0,0,0,.12)}
+    .pizza-item{box-shadow:0 5px 12px rgba(0,0,0,.28),0 2px 4px rgba(0,0,0,.18)}
+    .tienda-card{transition:none;}
+    .tienda-card:hover{transform:none;box-shadow:none}
+    .tienda-card:hover .tienda-img img{transform:none}
+    .tienda-card .tienda-img img{transition:none}
+    .pizza-item:hover img{animation:none}
+    .scroll-cue{animation:none}
+    .fly-item{display:none}
+  }
 </style>
 </head>
 <body class="min-h-screen flex flex-col tiene-barra">
