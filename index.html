@@ -1989,15 +1989,44 @@
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
+  function construirMensajeSMS() {
+    const { nombre, direccion, telefono } = obtenerDatosEntrega();
+    const normalizar = (texto) => String(texto || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Za-z0-9 .,;:+()/#-]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+
+    const lineas = [];
+    const pizzasPedido = carrito.filter(it => it.tipoItem === 'pizza');
+    const tiendaPedido = carrito.filter(it => it.tipoItem === 'tienda');
+
+    pizzasPedido.forEach(item => {
+      const cantidad = item.cantidad || 1;
+      const agregos = item.agregos && item.agregos.length
+        ? ' +' + item.agregos.map(a => normalizar(a.nombre)).join('+')
+        : '';
+      lineas.push(`${cantidad}x ${normalizar(item.nombreBase)} ${normalizar(item.medida)} ${normalizar(item.sabor)}${agregos}`);
+    });
+    tiendaPedido.forEach(item => {
+      lineas.push(`${item.cantidad || 1}x ${normalizar(item.nombreBase)}`);
+    });
+
+    const total = carrito.reduce((suma, item) => suma + (Number(item.precio) || 0) * (item.cantidad || 1), 0);
+    let mensaje = `Pedido Curazao: ${lineas.join('; ')}. Total ${fmtPrecio(total)} CUP.`;
+    mensaje += ` Dir: ${normalizar(direccion)}. Tel: ${normalizar(telefono)}.`;
+    if (nombre) mensaje += ` Nombre: ${normalizar(nombre)}.`;
+    return normalizar(mensaje);
+  }
+
   function enviarPorSMS() {
     if (carrito.length === 0) { mostrarToast('Primero agrega al menos un producto.'); return; }
     if (!validarDatosEntrega()) return;
     guardarDatosEntrega();
-    const { mensaje } = construirMensaje();
+    const mensaje = construirMensajeSMS();
     guardarPedidoPendiente(mensaje);
     const url = `sms:${TELEFONO_SMS}?body=${encodeURIComponent(mensaje)}`;
     window.location.href = url;
-    mostrarToast('Pedido preparado. Revisa y envía el SMS desde tu aplicación de mensajes.');
+    mostrarToast('Pedido preparado. Revisa el texto y envíalo desde Mensajes.');
   }
 
   btnWhatsAppDesktop.addEventListener('click', enviarPorWhatsApp);
