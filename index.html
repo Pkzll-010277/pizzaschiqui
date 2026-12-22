@@ -62,9 +62,9 @@
 <style>
   :root{
     --bg:#f8f5ef; --bg-2:#ffffff; --panel:#ffffff; --panel-2:#f2ede4;
-    --line:rgba(43,24,16,.12); --txt:#2b1810; --muted:#6b5a4e;
-    --red:#d91414; --red-2:#9e0b0b; --yellow:#ffde00;
-    --chip-bg:#ffffff; --chip-txt:#2b1810; --chip-line:rgba(43,24,16,.15);
+    --line:rgba(43,24,16,.18); --txt:#21130d; --muted:#49382e;
+    --red:#d91414; --red-2:#9e0b0b; --yellow:#ffde00; --accent-text:#805000;
+    --chip-bg:#ffffff; --chip-txt:#21130d; --chip-line:rgba(43,24,16,.22);
     --hero-grad:linear-gradient(180deg,#fff8e7 0%, #f8f5ef 100%);
     --mesa-overlay:rgba(255,248,231,.35);
     --order-bg:linear-gradient(180deg,#ffffff, #fff8e7);
@@ -73,13 +73,25 @@
   html.dark{
     --bg:#0a0f1a; --bg-2:#0e1524; --panel:#121a2b; --panel-2:#182238;
     --line:rgba(255,255,255,.08); --txt:#eef2ff; --muted:#93a0b8;
-    --red:#e11d2e; --red-2:#b3121f; --yellow:#ffde00;
+    --red:#e11d2e; --red-2:#b3121f; --yellow:#ffde00; --accent-text:#ffde00;
     --chip-bg:rgba(255,255,255,.05); --chip-txt:#e2e8f0; --chip-line:rgba(255,255,255,.1);
     --hero-grad:linear-gradient(180deg,#0b1220 0%, #0a0f1a 100%);
     --mesa-overlay:rgba(5,8,14,.55);
     --order-bg:linear-gradient(180deg, rgba(24,34,56,.95), rgba(14,21,36,.98));
     --order-item:rgba(255,255,255,.03);
   }
+
+  /* Contraste accesible: amarillo oscuro en tema claro y amarillo brillante en tema oscuro. */
+  .text-\[\#ffde00\]{color:var(--accent-text)!important}
+  html:not(.dark) .text-\[\#ffde00\]{text-shadow:none}
+  html.dark .text-\[\#ffde00\]{color:#ffde00!important}
+
+  /* Refuerzo de legibilidad en modo claro, especialmente sabores y agregos. */
+  html:not(.dark) .chips-scroll button:disabled{opacity:.82!important;color:#49382e!important}
+  html:not(.dark) .chips-scroll button:disabled span{color:#49382e}
+  html:not(.dark) .chips-scroll button:disabled span.text-\[\#ffde00\]{color:#704300!important}
+  html:not(.dark) .tienda-precio{color:#a20f0f!important}
+  html:not(.dark) [style*="color:var(--muted)"]{color:#49382e}
 
   *{box-sizing:border-box;font-family:'Inter',sans-serif}
   body{background:var(--bg);color:var(--txt);overflow-x:hidden;transition:background .25s ease,color .25s ease}
@@ -284,7 +296,7 @@
     display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
   }
   .tienda-precio{
-    font-size:1rem;font-weight:800;color:var(--yellow);
+    font-size:1rem;font-weight:800;color:var(--accent-text);
     margin-top:.35rem;
   }
   html:not(.dark) .tienda-precio{color:var(--red)}
