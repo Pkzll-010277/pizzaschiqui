@@ -1,11 +1,12 @@
 /* Pizzas Dominic · Service Worker */
-const CACHE_NAME = 'curazao-tienda-v8';
+const CACHE_NAME = 'curazao-tienda-v9';
 const CACHE_PREFIX = 'curazao-tienda-';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './data/productos.csv'
+  './data/productos.csv',
+  './data/pizzas.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,9 +38,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   const sameOrigin = url.origin === self.location.origin;
   const isNavigation = request.mode === 'navigate';
-  const isCatalog = sameOrigin && url.pathname.endsWith('/data/productos.csv');
+  const isCatalog = sameOrigin && (url.pathname.endsWith('/data/productos.csv') || url.pathname.endsWith('/data/pizzas.json'));
 
-  // La página y el catálogo usan red primero; si no hay conexión,
+  // La página y los catálogos usan red primero; si no hay conexión,
   // se entrega la última copia guardada.
   if (isNavigation || isCatalog) {
     event.respondWith((async () => {
