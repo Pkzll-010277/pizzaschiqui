@@ -1,22 +1,21 @@
 id,nombre,precio,imagen,categoria,descripcion,destacado,estado
-4,Caf? Dualis 250g,1450,https://i.postimg.cc/WbZBX2hN/cafe_dualis_250_g_precio_1450.png,Alimentos y conservas,Paquete 250g,SI,disponible
-6,Caf? Enepa,470,https://i.postimg.cc/nhY6f04N/cafe_enepa_precio_450.png,Alimentos y conservas,Paquete,NO,disponible
-7,Cart?n de huevo 30u,3000,https://i.postimg.cc/sDWkwVvv/carton_de_huevo_30_u_precio_3000.png,Alimentos y conservas,Cart?n,SI,disponible
+6,Pan rallado Enepa,470,https://i.postimg.cc/nhY6f04N/cafe_enepa_precio_450.png,Alimentos y conservas,Paquete,NO,disponible
+7,Cartón de huevo 30u,3000,https://i.postimg.cc/sDWkwVvv/carton_de_huevo_30_u_precio_3000.png,Alimentos y conservas,Cartón,SI,disponible
 8,Leche condensada,520,https://i.postimg.cc/tT2XwjtT/leche_condensada.png,Alimentos y conservas,Lata 397g,NO,disponible
 9,Harina blanca 1Kg,600,https://i.postimg.cc/3xc2NHFB/harina_blanca1_kg.png,Alimentos y conservas,Paquete 1Kg,SI,disponible
 10,Chicoticos Pelly 90g,400,https://i.postimg.cc/1zv2fXjZ/chicoticos_pelly_90_g_precio_400.png,Snacks y golosinas,Paquete 90g,NO,disponible
 11,Papitas Campesinas,690,https://i.postimg.cc/cLgrDtf9/papitas_campesinas_precio_690.png,Snacks y golosinas,Paquete,NO,disponible
-12,Pelly Jam?n,580,https://i.postimg.cc/pdQV7frX/pelly_jamon_precio_580.png,Snacks y golosinas,Paquete,NO,disponible
+12,Pelly Jamón,580,https://i.postimg.cc/pdQV7frX/pelly_jamon_precio_580.png,Snacks y golosinas,Paquete,NO,disponible
 13,Mayonesa Mediana,850,https://i.postimg.cc/KzJZw2rR/mayonesa_precio_850.png,Salsas,Frasco mediano,SI,disponible
 14,Mayonesa Grande,1100,https://i.postimg.cc/Px2t9jzz/mayonesa_precio1100.png,Salsas,Frasco grande,NO,disponible
-16,Jab?n Marwa,180,https://i.postimg.cc/3RK8tRpR/jabon_marwa_precio_150.png,Higiene personal,Pastilla,SI,disponible
+16,Jabón Marwa,180,https://i.postimg.cc/3RK8tRpR/jabon_marwa_precio_150.png,Higiene personal,Pastilla,SI,disponible
 17,Papel Sanitario,530,https://i.postimg.cc/bwW289qD/papel_sanitario_precio_490i.png,Higiene personal,Paquete,SI,disponible
 18,Toallas Sanitarias,450,https://i.postimg.cc/KjjZyH0b/toallas_sanitarias_precio_450.png,Higiene personal,Paquete,NO,disponible
-19,Toallas H?medas,700,https://i.postimg.cc/W4ZSP3cw/toallas_humedas_precio_690.png,Higiene personal,Paquete,NO,disponible
-20,Jab?n de Lavar,250,https://i.postimg.cc/V6YfK6Mz/jabon_de_lavar_precio_250.png,Aseo del hogar,Pastilla,SI,disponible
-22,Perfume gen?rico,3100,https://i.postimg.cc/ZKrT0PPG/perfume_precio_3100.png,Perfumes y desodorantes,Frasco 50ml,NO,disponible
+19,Toallas Húmedas,700,https://i.postimg.cc/W4ZSP3cw/toallas_humedas_precio_690.png,Higiene personal,Paquete,NO,disponible
+20,Jabón de Lavar,250,https://i.postimg.cc/V6YfK6Mz/jabon_de_lavar_precio_250.png,Aseo del hogar,Pastilla,SI,disponible
+22,Perfume genérico,3100,https://i.postimg.cc/ZKrT0PPG/perfume_precio_3100.png,Perfumes y desodorantes,Frasco 50ml,NO,disponible
 25,Desodorante Rush Blanco,1000,https://i.postimg.cc/FR9rTRS8/desodorante_rush_blanco_precio_1000.png,Perfumes y desodorantes,Roll-on,NO,disponible
 26,Desodorante Rush,1000,https://i.postimg.cc/sXVjTXSF/desodorante_rush_precio_1000.png,Perfumes y desodorantes,Spray,NO,disponible
 27,Arroz,700,https://i.postimg.cc/ZRR352mX/arroz.jpg,Alimentos y conservas,Paquete 1 kg,SI,disponible
 28,Macarrones,350,https://i.postimg.cc/Hsmz1H69/macarrones_precio_350.png,Pastas y fideos,Paquete,SI,disponible
-29,Sopas instant?neas,190,https://i.postimg.cc/FzNTpQqK/sopas_instantaneas_precio_160.png,Pastas y fideos,Paquete,SI,disponible
+29,Sopas instantáneas,190,https://i.postimg.cc/FzNTpQqK/sopas_instantaneas_precio_160.png,Pastas y fideos,Paquete,SI,disponible
