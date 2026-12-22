@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración · Pizzas Curazao</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f0;--brand:#c94b20;--brand2:#9f3516;--ok:#16794b;--warn:#8a5b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:#111827;color:#fff;padding:22px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#cbd5e1;font-size:13px}
+main{max-width:1120px;margin:24px auto;padding:0 16px 40px}
+.notice{background:#fff7e6;border:1px solid #f2d49a;color:#684500;padding:13px 15px;border-radius:12px;margin-bottom:16px}
+.toolbar,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,select,textarea{font:inherit;border:1px solid #cfd6e2;border-radius:9px;padding:10px 11px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #f3b39c;border-color:var(--brand)}
+.toolbar input{flex:1;min-width:190px;width:auto}
+button,.filebtn{border:0;border-radius:9px;padding:10px 14px;font:600 14px system-ui;cursor:pointer;background:var(--brand);color:white}
+button:hover,.filebtn:hover{background:var(--brand2)}button.secondary,.filebtn.secondary{background:#e9edf4;color:#263247}button.danger{background:#b42318}button.small{padding:7px 10px;font-size:12px}
+input[type=file]{display:none}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-left:auto}
+.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fafbfc}
+td img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#f1f3f6}td .sub{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{text-align:center;padding:28px;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}.field.full{grid-column:1/-1}.check{display:flex;gap:9px;align-items:center}.check input{width:auto}
+.modal{display:none;position:fixed;inset:0;background:#10182899;padding:16px;overflow:auto;z-index:5;align-items:flex-start;justify-content:center}.modal.open{display:flex}.dialog{background:white;border-radius:16px;padding:20px;width:min(620px,100%);margin:30px auto}.dialog h2{margin:0 0 16px}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
+@media(max-width:600px){header{padding:18px}main{margin-top:14px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div><h1>Panel de administración</h1><p>Pizzas Curazao · Tienda El Resolvito</p></div><span>Catálogo de productos</span></header>
+<main>
+<div class="notice"><strong>Importante:</strong> este panel funciona en tu navegador. Los cambios se guardan en este dispositivo y debes descargar el CSV y reemplazar <code>data/productos.csv</code> en GitHub para que los clientes vean la actualización. Esta página no tiene inicio de sesión seguro; no la consideres privada si la publicas.</div>
+<section class="toolbar">
+<input id="search" type="search" placeholder="Buscar producto o categoría…" aria-label="Buscar" oninput="render()">
+<button onclick="openNew()">＋ Añadir producto</button>
+<label class="filebtn secondary" for="csvFile">Importar CSV</label><input id="csvFile" type="file" accept=".csv,text/csv" onchange="importCSV(event)">
+<button class="secondary" onclick="exportCSV()">Descargar CSV actualizado</button>
+<div class="stats"><span id="count">0 productos</span><span id="featured">0 destacados</span></div>
+</section>
+<div class="tablewrap"><table><thead><tr><th>Imagen</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Destacado</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No hay productos para mostrar.</div></div>
+<footer>Los datos iniciales proceden del catálogo seleccionado. Revisa cada cambio antes de publicarlo.</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+<div class="dialog"><h2 id="formTitle">Añadir producto</h2>
+<form id="productForm" onsubmit="saveProduct(event)">
+<div class="formgrid">
+<div class="field"><label for="name">Nombre</label><input id="name" required maxlength="100"></div>
+<div class="field"><label for="price">Precio (CUP)</label><input id="price" type="number" min="0" step="1" required></div>
+<div class="field"><label for="category">Categoría</label><input id="category" required maxlength="70" list="categories"><datalist id="categories"></datalist></div>
+<div class="field"><label for="image">URL de imagen</label><input id="image" type="url" placeholder="https://…"></div>
+<div class="field full"><label for="description">Descripción</label><textarea id="description" rows="2" maxlength="250"></textarea></div>
+<label class="check field full"><input id="featured" type="checkbox"> Producto destacado</label>
+</div>
+<div class="dialogfoot"><button type="button" class="secondary" onclick="closeForm()">Cancelar</button><button type="submit">Guardar producto</button></div>
+</form></div></div>
+<script>
+const initialProducts = [{"id": "1", "nombre": "Atún en lata", "precio": "540", "imagen": "https://i.postimg.cc/76xHK6zt/atun_precio_500.png", "categoria": "Alimentos y conservas", "descripcion": "Lata 200g", "destacado": false}, {"id": "2", "nombre": "Pasta de tomate", "precio": "350", "imagen": "https://i.postimg.cc/gjjYPTNv/pasta_tomate_precio_350.png", "categoria": "Alimentos y conservas", "descripcion": "Paquete", "destacado": false}, {"id": "3", "nombre": "Pimiento fresco", "precio": "750", "imagen": "https://i.postimg.cc/4yyJTSBj/pimiento_presio_750.png", "categoria": "Alimentos y conservas", "descripcion": "Unidad", "destacado": false}, {"id": "4", "nombre": "Café Dualis 250g", "precio": "1450", "imagen": "https://i.postimg.cc/WbZBX2hN/cafe_dualis_250_g_precio_1450.png", "categoria": "Alimentos y conservas", "descripcion": "Paquete 250g", "destacado": true}, {"id": "5", "nombre": "Café Dufiltro 250g", "precio": "1450", "imagen": "https://i.postimg.cc/hG26fv31/cafe_Dufiltro_250_g_precio_1450.png", "categoria": "Alimentos y conservas", "descripcion": "Paquete 250g", "destacado": false}, {"id": "6", "nombre": "Café Enepa", "precio": "470", "imagen": "https://i.postimg.cc/nhY6f04N/cafe_enepa_precio_450.png", "categoria": "Alimentos y conservas", "descripcion": "Paquete", "destacado": false}, {"id": "7", "nombre": "Cartón de huevo 30u", "precio": "3000", "imagen": "https://i.postimg.cc/sDWkwVvv/carton_de_huevo_30_u_precio_3000.png", "categoria": "Alimentos y conservas", "descripcion": "Cartón", "destacado": true}, {"id": "8", "nombre": "Leche condensada", "precio": "520", "imagen": "https://i.postimg.cc/tT2XwjtT/leche_condensada.png", "categoria": "Alimentos y conservas", "descripcion": "Lata 397g", "destacado": false}, {"id": "9", "nombre": "Harina blanca 1Kg", "precio": "600", "imagen": "https://i.postimg.cc/3xc2NHFB/harina_blanca1_kg.png", "categoria": "Alimentos y conservas", "descripcion": "Paquete 1Kg", "destacado": true}, {"id": "10", "nombre": "Chicoticos Pelly 90g", "precio": "400", "imagen": "https://i.postimg.cc/1zv2fXjZ/chicoticos_pelly_90_g_precio_400.png", "categoria": "Snacks y golosinas", "descripcion": "Paquete 90g", "destacado": false}, {"id": "11", "nombre": "Papitas Campesinas", "precio": "690", "imagen": "https://i.postimg.cc/cLgrDtf9/papitas_campesinas_precio_690.png", "categoria": "Snacks y golosinas", "descripcion": "Paquete", "destacado": false}, {"id": "12", "nombre": "Pelly Jamón", "precio": "580", "imagen": "https://i.postimg.cc/pdQV7frX/pelly_jamon_precio_580.png", "categoria": "Snacks y golosinas", "descripcion": "Paquete", "destacado": false}, {"id": "13", "nombre": "Mayonesa Mediana", "precio": "850", "imagen": "https://i.postimg.cc/KzJZw2rR/mayonesa_precio_850.png", "categoria": "Salsas", "descripcion": "Frasco mediano", "destacado": true}, {"id": "14", "nombre": "Mayonesa Grande", "precio": "1100", "imagen": "https://i.postimg.cc/Px2t9jzz/mayonesa_precio1100.png", "categoria": "Salsas", "descripcion": "Frasco grande", "destacado": false}, {"id": "15", "nombre": "Cuchilla de Afeitar", "precio": "100", "imagen": "https://i.postimg.cc/8CdkdW7x/cuchilla_de_afeitar_precio_100.png", "categoria": "Higiene personal", "descripcion": "Unidad", "destacado": false}, {"id": "16", "nombre": "Jabón Marwa", "precio": "180", "imagen": "https://i.postimg.cc/3RK8tRpR/jabon_marwa_precio_150.png", "categoria": "Higiene personal", "descripcion": "Pastilla", "destacado": true}, {"id": "17", "nombre": "Papel Sanitario", "precio": "530", "imagen": "https://i.postimg.cc/bwW289qD/papel_sanitario_precio_490i.png", "categoria": "Higiene personal", "descripcion": "Paquete", "destacado": true}, {"id": "18", "nombre": "Toallas Sanitarias", "precio": "450", "imagen": "https://i.postimg.cc/KjjZyH0b/toallas_sanitarias_precio_450.png", "categoria": "Higiene personal", "descripcion": "Paquete", "destacado": false}, {"id": "19", "nombre": "Toallas Húmedas", "precio": "700", "imagen": "https://i.postimg.cc/W4ZSP3cw/toallas_humedas_precio_690.png", "categoria": "Higiene personal", "descripcion": "Paquete", "destacado": false}, {"id": "20", "nombre": "Jabón de Lavar", "precio": "250", "imagen": "https://i.postimg.cc/V6YfK6Mz/jabon_de_lavar_precio_250.png", "categoria": "Aseo del hogar", "descripcion": "Pastilla", "destacado": true}, {"id": "21", "nombre": "Perfume Candy", "precio": "3100", "imagen": "https://i.postimg.cc/vTgJRyhp/perfume_candy_precio_3100.png", "categoria": "Perfumes y desodorantes", "descripcion": "Frasco 50ml", "destacado": false}, {"id": "22", "nombre": "Perfume genérico", "precio": "3100", "imagen": "https://i.postimg.cc/ZKrT0PPG/perfume_precio_3100.png", "categoria": "Perfumes y desodorantes", "descripcion": "Frasco 50ml", "destacado": false}, {"id": "23", "nombre": "Perfume Q", "precio": "3100", "imagen": "https://i.postimg.cc/CL03P3Dn/perfume_q_precio_3100.png", "categoria": "Perfumes y desodorantes", "descripcion": "Frasco 50ml", "destacado": false}, {"id": "24", "nombre": "Desodorante Obao", "precio": "1100", "imagen": "https://i.postimg.cc/PxtXSxD2/desodorante_obao_precio_1100.png", "categoria": "Perfumes y desodorantes", "descripcion": "Spray/Roll-on", "destacado": false}, {"id": "25", "nombre": "Desodorante Rush Blanco", "precio": "1000", "imagen": "https://i.postimg.cc/FR9rTRS8/desodorante_rush_blanco_precio_1000.png", "categoria": "Perfumes y desodorantes", "descripcion": "Roll-on", "destacado": false}, {"id": "26", "nombre": "Desodorante Rush", "precio": "1000", "imagen": "https://i.postimg.cc/sXVjTXSF/desodorante_rush_precio_1000.png", "categoria": "Perfumes y desodorantes", "descripcion": "Spray", "destacado": false}, {"id": "27", "nombre": "Arroz", "precio": "700", "imagen": "https://i.postimg.cc/ZRR352mX/arroz.jpg", "categoria": "Alimentos y conservas", "descripcion": "Paquete 1 kg", "destacado": true}, {"id": "28", "nombre": "Macarrones", "precio": "350", "imagen": "https://i.postimg.cc/Hsmz1H69/macarrones_precio_350.png", "categoria": "Pastas y fideos", "descripcion": "Paquete", "destacado": true}, {"id": "29", "nombre": "Sopas instantáneas", "precio": "190", "imagen": "https://i.postimg.cc/FzNTpQqK/sopas_instantaneas_precio_160.png", "categoria": "Pastas y fideos", "descripcion": "Paquete", "destacado": true}];
+const STORAGE_KEY = "curazao_admin_catalog_v1";
+let products = loadProducts();
+let editingId = null;
+function loadProducts(){try{const saved=localStorage.getItem(STORAGE_KEY);return saved?JSON.parse(saved):initialProducts.slice()}catch(e){return initialProducts.slice()}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(products))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(v){return "$"+Number(v||0).toLocaleString("es-ES")}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=products.filter(p=>(p.nombre+" "+p.categoria).toLowerCase().includes(q));
+ document.getElementById("rows").innerHTML=list.map(p=>`<tr>
+ <td>${p.imagen?`<img src="${esc(p.imagen)}" alt="" onerror="this.style.display='none'">`:"—"}</td>
+ <td><strong>${esc(p.nombre)}</strong><div class="sub">${esc(p.descripcion)}</div></td>
+ <td>${esc(p.categoria)}</td><td>${money(p.precio)}</td><td>${p.destacado?"Sí":"No"}</td>
+ <td><div class="actions"><button class="small secondary" onclick="editProduct('${esc(p.id)}')">Editar</button><button class="small danger" onclick="removeProduct('${esc(p.id)}')">Eliminar</button></div></td></tr>`).join("");
+ document.getElementById("empty").hidden=list.length!==0;
+ document.getElementById("count").textContent=products.length+" productos";
+ document.getElementById("featured").textContent=products.filter(p=>p.destacado).length+" destacados";
+ const cats=[...new Set(products.map(p=>p.categoria).filter(Boolean))];
+ document.getElementById("categories").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+}
+function openNew(){editingId=null;document.getElementById("productForm").reset();document.getElementById("formTitle").textContent="Añadir producto";document.getElementById("modal").classList.add("open")}
+function closeForm(){document.getElementById("modal").classList.remove("open")}
+function editProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;editingId=p.id;
+ document.getElementById("name").value=p.nombre;document.getElementById("price").value=p.precio;document.getElementById("category").value=p.categoria;
+ document.getElementById("image").value=p.imagen||"";document.getElementById("description").value=p.descripcion||"";document.getElementById("featured").checked=!!p.destacado;
+ document.getElementById("formTitle").textContent="Editar producto";document.getElementById("modal").classList.add("open")}
+function saveProduct(e){e.preventDefault();const item={id:editingId??String(Math.max(0,...products.map(p=>Number(p.id)||0))+1),nombre:document.getElementById("name").value.trim(),precio:String(document.getElementById("price").value),imagen:document.getElementById("image").value.trim(),categoria:document.getElementById("category").value.trim(),descripcion:document.getElementById("description").value.trim(),destacado:document.getElementById("featured").checked};
+ if(editingId!==null){products=products.map(p=>String(p.id)===String(editingId)?item:p)}else products.push(item);
+ persist();closeForm();render()}
+function removeProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p||!confirm("¿Eliminar "+p.nombre+" del catálogo?"))return;products=products.filter(x=>String(x.id)!==String(id));persist();render()}
+function parseCSV(text){const out=[];let row=[],field="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}else{if(c==='"')quoted=true;else if(c===','){row.push(field);field=""}else if(c==='\n'){row.push(field);out.push(row);row=[];field=""}else if(c!=='\r')field+=c}}row.push(field);if(row.some(x=>x!==""))out.push(row);const headers=out.shift().map(x=>x.trim().toLowerCase());return out.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""]))).filter(r=>r.nombre).map(r=>({id:String(r.id||Date.now()+Math.random()),nombre:r.nombre,precio:String(r.precio||"0"),imagen:r.imagen||"",categoria:r.categoria||"Otros",descripcion:r.descripcion||"",destacado:String(r.destacado).toUpperCase()==="SI"}))}
+async function importCSV(e){const file=e.target.files[0];if(!file)return;try{const text=await file.text();const incoming=parseCSV(text);if(!incoming.length)throw new Error("No se encontraron productos válidos.");if(!confirm("Se importarán "+incoming.length+" productos y se reemplazará la lista actual de este panel. ¿Continuar?"))return;products=incoming;persist();render();alert("Catálogo importado correctamente.")}catch(err){alert("No se pudo importar el CSV: "+err.message)}finally{e.target.value=""}}
+function csvCell(v){const s=String(v??"");return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function exportCSV(){const header=["id","nombre","precio","imagen","categoria","descripcion","destacado"];const lines=[header.join(",")];for(const p of products){lines.push([p.id,p.nombre,p.precio,p.imagen,p.categoria,p.descripcion,p.destacado?"SI":"NO"].map(csvCell).join(","))}
+ const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="productos.csv";a.click();URL.revokeObjectURL(url)}
+render();
+</script>
+</body></html>
