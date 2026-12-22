@@ -1,0 +1,225 @@
+{
+  "tamanos": [
+    {
+      "id": "pz0",
+      "nombre": "Normal",
+      "medida": "18 cm",
+      "cmNum": 18,
+      "precio": 500,
+      "esFamiliar": false
+    },
+    {
+      "id": "pz1",
+      "nombre": "Mediana",
+      "medida": "24 cm",
+      "cmNum": 24,
+      "precio": 700,
+      "esFamiliar": false
+    },
+    {
+      "id": "pz2",
+      "nombre": "Familiar",
+      "medida": "30 cm",
+      "cmNum": 30,
+      "precio": 1200,
+      "esFamiliar": true
+    },
+    {
+      "id": "pz3",
+      "nombre": "XL",
+      "medida": "44 cm",
+      "cmNum": 44,
+      "precio": 2000,
+      "esFamiliar": false
+    },
+    {
+      "id": "pz4",
+      "nombre": "XXL",
+      "medida": "56 cm",
+      "cmNum": 56,
+      "precio": 2700,
+      "esFamiliar": false
+    }
+  ],
+  "sabores": [
+    {
+      "id": "queso",
+      "nombre": "Queso",
+      "precio": 1200,
+      "icono": "?",
+      "incluye": []
+    },
+    {
+      "id": "jamon",
+      "nombre": "Jam?n",
+      "precio": 1700,
+      "icono": "?",
+      "incluye": [
+        "jamon"
+      ]
+    },
+    {
+      "id": "chorizo",
+      "nombre": "Chorizo",
+      "precio": 1700,
+      "icono": "?",
+      "incluye": [
+        "chorizo"
+      ]
+    },
+    {
+      "id": "aji",
+      "nombre": "Aj?",
+      "precio": 1700,
+      "icono": "?",
+      "incluye": [
+        "aji"
+      ]
+    },
+    {
+      "id": "cebolla",
+      "nombre": "Cebolla",
+      "precio": 1700,
+      "icono": "?",
+      "incluye": [
+        "cebolla"
+      ]
+    },
+    {
+      "id": "perrito",
+      "nombre": "Perrito",
+      "precio": 1700,
+      "icono": "?",
+      "incluye": [
+        "perrito"
+      ]
+    },
+    {
+      "id": "aceitunas",
+      "nombre": "Aceitunas",
+      "precio": 2000,
+      "icono": "?",
+      "incluye": [
+        "aceitunas"
+      ]
+    },
+    {
+      "id": "atun",
+      "nombre": "At?n",
+      "precio": 2000,
+      "icono": "?",
+      "incluye": [
+        "atun"
+      ]
+    },
+    {
+      "id": "pina",
+      "nombre": "Pi?a",
+      "precio": 2000,
+      "icono": "?",
+      "incluye": [
+        "pina"
+      ]
+    },
+    {
+      "id": "doble_queso",
+      "nombre": "Doble Queso",
+      "precio": 2000,
+      "icono": "?+",
+      "incluye": [
+        "doble_queso"
+      ]
+    },
+    {
+      "id": "hawaiana",
+      "nombre": "Hawaiana",
+      "precio": 2500,
+      "icono": "??",
+      "incluye": [
+        "jamon",
+        "pina"
+      ]
+    },
+    {
+      "id": "mixta",
+      "nombre": "Mixta",
+      "precio": 3200,
+      "icono": "?",
+      "incluye": [
+        "jamon",
+        "chorizo",
+        "aji",
+        "cebolla",
+        "aceitunas"
+      ]
+    },
+    {
+      "id": "4_estaciones",
+      "nombre": "4 Estaciones",
+      "precio": 3200,
+      "icono": "?",
+      "incluye": [
+        "jamon",
+        "chorizo",
+        "aji",
+        "aceitunas"
+      ]
+    }
+  ],
+  "agregos": [
+    {
+      "id": "jamon",
+      "nombre": "Jam?n",
+      "precio": 500,
+      "icono": "?"
+    },
+    {
+      "id": "chorizo",
+      "nombre": "Chorizo",
+      "precio": 500,
+      "icono": "?"
+    },
+    {
+      "id": "cebolla",
+      "nombre": "Cebolla",
+      "precio": 500,
+      "icono": "?"
+    },
+    {
+      "id": "aji",
+      "nombre": "Aj?",
+      "precio": 500,
+      "icono": "?"
+    },
+    {
+      "id": "perrito",
+      "nombre": "Perrito",
+      "precio": 500,
+      "icono": "?"
+    },
+    {
+      "id": "aceitunas",
+      "nombre": "Aceitunas",
+      "precio": 800,
+      "icono": "?"
+    },
+    {
+      "id": "pina",
+      "nombre": "Pi?a",
+      "precio": 800,
+      "icono": "?"
+    },
+    {
+      "id": "atun",
+      "nombre": "At?n",
+      "precio": 800,
+      "icono": "?"
+    },
+    {
+      "id": "doble_queso",
+      "nombre": "Doble Queso",
+      "precio": 800,
+      "icono": "?+"
+    }
+  ]
+}
