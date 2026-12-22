@@ -1,5 +1,5 @@
-/* Pizzas Curazao · Service Worker */
-const CACHE_NAME = 'curazao-tienda-v7';
+/* Pizzas Dominic · Service Worker */
+const CACHE_NAME = 'curazao-tienda-v8';
 const CACHE_PREFIX = 'curazao-tienda-';
 const APP_SHELL = [
   './',
