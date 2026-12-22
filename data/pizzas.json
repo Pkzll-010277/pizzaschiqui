@@ -5,7 +5,7 @@
       "nombre": "Normal",
       "medida": "18 cm",
       "cmNum": 18,
-      "precio": 600,
+      "precio": 500,
       "esFamiliar": false
     },
     {
@@ -13,7 +13,7 @@
       "nombre": "Mediana",
       "medida": "24 cm",
       "cmNum": 24,
-      "precio": 750,
+      "precio": 700,
       "esFamiliar": false
     },
     {
@@ -21,7 +21,7 @@
       "nombre": "Familiar",
       "medida": "30 cm",
       "cmNum": 30,
-      "precio": 1400,
+      "precio": 1200,
       "esFamiliar": true
     },
     {
