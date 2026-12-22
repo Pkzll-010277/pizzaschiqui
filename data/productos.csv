@@ -1,5 +1,4 @@
-id,nombre,precio,imagen,categoria,descripcion,destacado
-1,Atún en lata,540,https://i.postimg.cc/76xHK6zt/atun_precio_500.png,Alimentos y conservas,Lata 200g,NO
+﻿id,nombre,precio,imagen,categoria,descripcion,destacado
 2,Pasta de tomate,350,https://i.postimg.cc/gjjYPTNv/pasta_tomate_precio_350.png,Alimentos y conservas,Paquete,NO
 3,Pimiento fresco,750,https://i.postimg.cc/4yyJTSBj/pimiento_presio_750.png,Alimentos y conservas,Unidad,NO
 4,Café Dualis 250g,1450,https://i.postimg.cc/WbZBX2hN/cafe_dualis_250_g_precio_1450.png,Alimentos y conservas,Paquete 250g,SI
@@ -13,7 +12,6 @@ id,nombre,precio,imagen,categoria,descripcion,destacado
 12,Pelly Jamón,580,https://i.postimg.cc/pdQV7frX/pelly_jamon_precio_580.png,Snacks y golosinas,Paquete,NO
 13,Mayonesa Mediana,850,https://i.postimg.cc/KzJZw2rR/mayonesa_precio_850.png,Salsas,Frasco mediano,SI
 14,Mayonesa Grande,1100,https://i.postimg.cc/Px2t9jzz/mayonesa_precio1100.png,Salsas,Frasco grande,NO
-15,Cuchilla de Afeitar,100,https://i.postimg.cc/8CdkdW7x/cuchilla_de_afeitar_precio_100.png,Higiene personal,Unidad,NO
 16,Jabón Marwa,180,https://i.postimg.cc/3RK8tRpR/jabon_marwa_precio_150.png,Higiene personal,Pastilla,SI
 17,Papel Sanitario,530,https://i.postimg.cc/bwW289qD/papel_sanitario_precio_490i.png,Higiene personal,Paquete,SI
 18,Toallas Sanitarias,450,https://i.postimg.cc/KjjZyH0b/toallas_sanitarias_precio_450.png,Higiene personal,Paquete,NO
@@ -28,10 +26,4 @@ id,nombre,precio,imagen,categoria,descripcion,destacado
 27,Arroz,700,https://i.postimg.cc/ZRR352mX/arroz.jpg,Alimentos y conservas,Paquete 1 kg,SI
 28,Macarrones,350,https://i.postimg.cc/Hsmz1H69/macarrones_precio_350.png,Pastas y fideos,Paquete,SI
 29,Sopas instantáneas,190,https://i.postimg.cc/FzNTpQqK/sopas_instantaneas_precio_160.png,Pastas y fideos,Paquete,SI
-30,Licor de fresa,2500,https://i.postimg.cc/59YT2x5p/licor_de_fresa_precio_2500.png,Bebidas alcohólicas y malta,Botella,NO
-31,Licor Cocobay,2500,https://i.postimg.cc/7ZDW90Fz/locor_cocobay_precio_2500.png,Bebidas alcohólicas y malta,Botella,NO
-32,Whisky Spirit 200ml,320,https://i.postimg.cc/4N8W6q1t/tea_precio_320.png,Bebidas alcohólicas y malta,Botella 200ml,NO
-33,Whisky 1L,1350,https://i.postimg.cc/cLyrb4T0/whisky_1L_precio_1350.png,Bebidas alcohólicas y malta,Botella 1L,NO
-34,Whisky Sir Albin,550,https://i.postimg.cc/y84kbYnC/whisky_sir_albin_precio_550.png,Bebidas alcohólicas y malta,Botella pequeña,NO
-35,Vino Pluvium,1200,https://i.postimg.cc/XNLLWmmx/vino_pluvium_precio_1200.png,Bebidas alcohólicas y malta,Botella,NO
-
+30,sazon tropical,100,https://i.postimg.cc/3wxmjSGd/sazon-tropical-precio-60.png,Alimentos y conservas,sazón,NO
