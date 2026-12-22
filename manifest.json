@@ -1,6 +1,6 @@
 {
-  "name": "Pizzas Curazao · Tienda El Resolvito",
-  "short_name": "Curazao",
+  "name": "Pizzas Dominic · Tienda El Resolvito",
+  "short_name": "Dominic",
   "description": "Pizzas y tienda en Habana Vieja. Funciona sin internet y con SMS.",
   "start_url": "./index.html",
   "scope": "./",
