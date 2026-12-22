@@ -9,7 +9,6 @@ id,nombre,precio,imagen,categoria,descripcion,destacado,estado
 12,Pelly Jam?n,580,https://i.postimg.cc/pdQV7frX/pelly_jamon_precio_580.png,Snacks y golosinas,Paquete,NO,disponible
 13,Mayonesa Mediana,850,https://i.postimg.cc/KzJZw2rR/mayonesa_precio_850.png,Salsas,Frasco mediano,SI,disponible
 14,Mayonesa Grande,1100,https://i.postimg.cc/Px2t9jzz/mayonesa_precio1100.png,Salsas,Frasco grande,NO,disponible
-15,Cuchilla de Afeitar,100,https://i.postimg.cc/8CdkdW7x/cuchilla_de_afeitar_precio_100.png,Higiene personal,Unidad,NO,disponible
 16,Jab?n Marwa,180,https://i.postimg.cc/3RK8tRpR/jabon_marwa_precio_150.png,Higiene personal,Pastilla,SI,disponible
 17,Papel Sanitario,530,https://i.postimg.cc/bwW289qD/papel_sanitario_precio_490i.png,Higiene personal,Paquete,SI,disponible
 18,Toallas Sanitarias,450,https://i.postimg.cc/KjjZyH0b/toallas_sanitarias_precio_450.png,Higiene personal,Paquete,NO,disponible
