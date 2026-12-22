@@ -944,12 +944,17 @@
   }
 
   function esProductoPermitido(producto) {
+    // Normaliza tildes y mayúsculas para que el filtro no dependa de cómo
+    // esté escrito el nombre, la categoría o la descripción en el CSV.
     const texto = [
       producto?.categoria || '',
       producto?.nombre || '',
       producto?.descripcion || ''
-    ].join(' ');
-    return !/\b(?:alcohol|licor|cerveza|vino|whisky|ron)\b/i.test(texto);
+    ].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    // No mostrar artículos de bebidas alcohólicas en el catálogo.
+    const terminosNoPermitidos = /\b(?:alcohol|alcoholica|alcoholicas|licor|licores|cerveza|cervezas|vino|vinos|whisky|whiskey|ron|vodka|tequila|ginebra|gin|brandy|aguardiente|sidra|sake)\b/;
+    return !terminosNoPermitidos.test(texto);
   }
 
   // ===== TEMA =====
