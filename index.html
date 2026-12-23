@@ -62,9 +62,9 @@
 <style>
   :root{
     --bg:#f8f5ef; --bg-2:#ffffff; --panel:#ffffff; --panel-2:#f2ede4;
-    --line:rgba(43,24,16,.12); --txt:#2b1810; --muted:#6b5a4e;
+    --line:rgba(43,24,16,.18); --txt:#21130d; --muted:#49382e;
     --red:#d91414; --red-2:#9e0b0b; --yellow:#ffde00; --accent-text:#805000;
-    --chip-bg:#ffffff; --chip-txt:#2b1810; --chip-line:rgba(43,24,16,.15);
+    --chip-bg:#ffffff; --chip-txt:#21130d; --chip-line:rgba(43,24,16,.22);
     --hero-grad:linear-gradient(180deg,#fff8e7 0%, #f8f5ef 100%);
     --mesa-overlay:rgba(255,248,231,.35);
     --order-bg:linear-gradient(180deg,#ffffff, #fff8e7);
@@ -85,6 +85,13 @@
   .text-\[\#ffde00\]{color:var(--accent-text)!important}
   html:not(.dark) .text-\[\#ffde00\]{text-shadow:none}
   html.dark .text-\[\#ffde00\]{color:#ffde00!important}
+
+  /* Refuerzo de legibilidad en modo claro, especialmente sabores y agregos. */
+  html:not(.dark) .chips-scroll button:disabled{opacity:.82!important;color:#49382e!important}
+  html:not(.dark) .chips-scroll button:disabled span{color:#49382e}
+  html:not(.dark) .chips-scroll button:disabled span.text-\[\#ffde00\]{color:#704300!important}
+  html:not(.dark) .tienda-precio{color:#a20f0f!important}
+  html:not(.dark) [style*="color:var(--muted)"]{color:#49382e}
 
   *{box-sizing:border-box;font-family:'Inter',sans-serif}
   body{background:var(--bg);color:var(--txt);overflow-x:hidden;transition:background .25s ease,color .25s ease}
