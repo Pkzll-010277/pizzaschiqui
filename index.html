@@ -320,7 +320,7 @@
     background:var(--red);color:#fff;border-color:var(--red-2);
   }
 
-  /* ===== TUTORIAL GUIADO EN ESQUINA ===== */
+  /* ===== TUTORIAL INDEPENDIENTE A PANTALLA COMPLETA ===== */
   #tutorialModal{
     position:fixed;inset:0;z-index:80;
     background:rgba(0,0,0,.72);backdrop-filter:blur(4px);
@@ -339,31 +339,60 @@
   #tutorialModal.visible #tutorialCard{transform:scale(1)}
 
   #tutorialCoach{
-    position:fixed;right:14px;bottom:14px;left:auto;
-    transform:translateY(140%);
-    z-index:85;width:min(360px,calc(100vw - 28px));
-    background:var(--panel);border:2px solid var(--red);
-    border-radius:22px 22px 8px 22px;padding:.85rem;
-    box-shadow:0 18px 42px rgba(0,0,0,.45);
-    display:flex;flex-direction:column;gap:.65rem;
-    pointer-events:none;
-    transition:transform .35s cubic-bezier(.22,1,.36,1), left .25s ease, right .25s ease, border-radius .25s ease;
+    position:fixed;inset:0;z-index:85;
+    width:100%;max-width:none;height:100vh;height:100dvh;
+    padding: max(1.25rem, env(safe-area-inset-top)) 1.1rem max(1.25rem, env(safe-area-inset-bottom));
+    background:var(--bg);border:0;border-radius:0;
+    box-shadow:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;
+    transform:translateY(105%);pointer-events:none;overflow-y:auto;
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
   }
   #tutorialCoach.visible{transform:translateY(0);pointer-events:auto}
-  #tutorialCoach.lado-izq{
-    left:16px;right:auto;
-    border-radius:22px 22px 22px 8px;
+  #tutorialCoach .coach-header,
+  #tutorialCoach .coach-bubble,
+  #tutorialCoach > .flex{width:min(100%,520px);margin-left:auto;margin-right:auto}
+  #tutorialCoach .coach-header{padding-bottom:.85rem;border-bottom:1px solid var(--line)}
+  #tutorialCoach .coach-avatar{animation:sofiaFloat 2.8s ease-in-out infinite}
+  #tutorialCoach .coach-bubble{
+    padding:1.25rem;border-radius:20px;font-size:1rem;line-height:1.65;
+    min-height:150px;display:flex;align-items:center;
   }
-  @media(max-width:1023px){
-    body.tiene-barra #tutorialCoach.visible{
-      bottom:90px;right:10px;left:auto;
-      width:min(330px,calc(100vw - 20px));
-    }
-    body.tiene-barra #tutorialCoach.lado-izq{
-      left:10px;right:auto;
-    }
-  }
-
+  #tutorialCoach .coach-bubble p{width:100%}
+  #tutorialCoach .coach-bubble{min-height:unset;padding:1rem 1.1rem}
+  #tutorialCoach > .flex{margin-top:.25rem}
+  .tut-progress{width:min(100%,520px);height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+  .tut-progress-fill{height:100%;width:20%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--yellow));transition:width .35s ease}
+  .tut-demo{width:min(100%,520px);min-height:150px;max-height:230px;padding:.75rem;border:1px solid var(--line);border-radius:22px;background:var(--panel);display:flex;flex-direction:column;gap:.55rem;overflow:hidden}
+  .tut-demo-label{font-size:.62rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--red);flex-shrink:0}
+  .tut-live-stage{min-height:0;overflow:auto;overscroll-behavior:contain;border-radius:13px;padding:.2rem;pointer-events:none}
+  .tut-live-copy{width:100%;max-width:100%;pointer-events:none}
+  .tut-live-copy *{pointer-events:none!important;animation:none!important;transition:none!important}
+  .tut-live-copy button{cursor:default!important}
+  .tut-live-copy button:disabled{opacity:1!important;filter:none!important}
+  .tut-live-copy .opacity-45{opacity:1!important}
+  .tut-live-copy .mesa-escenario{height:110px!important;min-height:110px!important}
+  .tut-live-copy #zonaPizza{min-height:70px}
+  .tut-live-copy .pizza-wrapper{transform:scale(.48);transform-origin:center}
+  .tut-live-copy .tienda-card{max-width:170px;margin:auto}
+  .tut-live-copy .order-card{max-height:170px;overflow:hidden}
+  .tut-demo-note{font-size:.68rem;line-height:1.3;color:var(--muted);text-align:center;flex-shrink:0}
+  .tut-demo-card{background:var(--panel-2);border:1px solid var(--line);border-radius:15px;padding:.8rem;animation:tutPop .45s cubic-bezier(.2,.8,.2,1) both}
+  .tut-demo-row{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap}
+  .tut-demo-pill{border:1px solid var(--line);background:var(--chip-bg);color:var(--chip-txt);border-radius:999px;padding:.45rem .75rem;font-size:.72rem;font-weight:800}
+  .tut-demo-pill.active{background:var(--red);border-color:var(--red);color:white}
+  .tut-demo-pizza{width:76px;height:76px;border-radius:50%;margin:auto;background:radial-gradient(circle,#f4d27c 0 47%,#bd6b27 49% 58%,#e8a83e 60% 68%,#9c4b22 70%);box-shadow:0 8px 20px #0002;animation:tutPizza 4s ease-in-out infinite}
+  .tut-demo-caption{font-size:.75rem;color:var(--muted);text-align:center}
+  .tut-demo-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .65rem;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-size:.72rem;font-weight:700;animation:tutPop .4s both}
+  .tut-demo-check{color:#16834a;font-weight:900}
+  @keyframes sofiaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes tutPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes tutPizza{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.06)}}
+  @media(max-height:700px){#tutorialCoach{gap:.7rem;padding-top:max(.7rem,env(safe-area-inset-top));padding-bottom:max(.7rem,env(safe-area-inset-bottom))}.tut-demo{min-height:125px;max-height:175px;padding:.55rem}.coach-bubble{padding:.75rem!important}}
+  #tutorialCoach > .flex{margin-top:.25rem}
+  #tutorialCoach #btnTutAnterior,
+  #tutorialCoach #btnTutSiguiente{min-height:46px;padding:.7rem 1.1rem;font-size:.85rem}
+  #tutorialCoach .coach-avatar{width:68px;height:68px}
   .coach-header{display:flex;align-items:center;gap:.65rem}
   .coach-avatar{
     width:58px;height:58px;border-radius:9999px;
@@ -747,7 +776,7 @@
          onerror="this.onerror=null;this.src='https://i.postimg.cc/T2FNwV5t/pizza-base.webp'">
     <h3 id="tutTitulo" class="font-display text-2xl tracking-wide">¡Hola! Bienvenido</h3>
     <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--muted)">
-      Soy Sofía de <strong>Pizzas Dominic</strong>. ¿Quieres un recorrido rápido en esquina para aprender a armar tu pedido y enviarlo por WhatsApp o SMS?
+      Soy Sofía de <strong>Pizzas Dominic</strong>. ¿Quieres una guía rápida, paso a paso, para aprender a armar tu pedido y enviarlo por WhatsApp o SMS?
     </p>
     <div class="mt-4 flex flex-col gap-2">
       <button id="btnTutSi" type="button" class="w-full cta-red text-white font-extrabold py-2.5 rounded-xl text-sm btn-touch">
@@ -761,7 +790,7 @@
   </div>
 </div>
 
-<!-- TARJETA FLOTANTE EN ESQUINA -->
+<!-- TUTORIAL INDEPENDIENTE A PANTALLA COMPLETA -->
 <div id="tutorialCoach" role="status" aria-live="polite">
   <div class="coach-header">
     <img id="tutAvatarCoach" src="" alt="Guía Pizzas Dominic"
@@ -771,12 +800,20 @@
       <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--red)">
         Sofía · <span id="tutPasoLabel">Paso 1 de 5</span>
       </div>
-      <div class="text-xs font-bold truncate" style="color:var(--muted)">Guía rápida Dominic</div>
+      <div class="text-xs font-bold truncate" style="color:var(--muted)">Guía paso a paso</div>
     </div>
     <button id="btnTutCerrar" type="button" class="w-8 h-8 rounded-full border flex items-center justify-center text-xs opacity-80 hover:opacity-100"
             style="border-color:var(--line)" aria-label="Cerrar tutorial">
       <i class="fa-solid fa-xmark"></i>
     </button>
+  </div>
+  <div class="tut-progress" aria-label="Progreso del tutorial">
+    <div id="tutProgressFill" class="tut-progress-fill"></div>
+  </div>
+  <div id="tutDemo" class="tut-demo" aria-live="polite">
+    <div class="tut-demo-label">Así aparece en Dominic</div>
+    <div id="tutLiveStage" class="tut-live-stage"></div>
+    <div id="tutDemoNote" class="tut-demo-note">Vista de ejemplo con elementos reales de la tienda.</div>
   </div>
   <div class="coach-bubble">
     <p id="tutTexto"></p>
@@ -2119,7 +2156,7 @@
   btnSMSDesktop.addEventListener('click', enviarPorSMS);
   btnSheetSMS.addEventListener('click', () => { enviarPorSMS(); });
 
-  // ===== TUTORIAL GUIADO EN ESQUINA (PRIMERA VISITA) =====
+  // ===== BIENVENIDA AUTOMÁTICA Y TUTORIAL INDEPENDIENTE =====
   const TUTORIAL_KEY = 'curazao_tutorial_visto_v1';
   const AVATAR_TUTORIAL_URL = 'https://i.postimg.cc/FRXxq01z/avatar-tutorial-pizzeria.png';
 
@@ -2129,6 +2166,10 @@
   const tutAvatarCoach = $('tutAvatarCoach');
   const tutPasoLabel = $('tutPasoLabel');
   const tutTexto = $('tutTexto');
+  const tutDemo = $('tutDemo');
+  const tutLiveStage = $('tutLiveStage');
+  const tutDemoNote = $('tutDemoNote');
+  const tutProgressFill = $('tutProgressFill');
   const btnTutSi = $('btnTutSi');
   const btnTutNo = $('btnTutNo');
   const btnTutAnterior = $('btnTutAnterior');
@@ -2143,24 +2184,33 @@
   const pasosTutorial = [
     {
       selector: '#mesa',
-      texto: 'Aquí arriba puedes deslizar la pizza hacia los lados o usar las flechas amarillas para elegir el tamaño.'
+      targets: ['#selectorTira'],
+      note: 'Estas son las opciones y precios que aparecen en el selector real.',
+      texto: 'Primero elige el tamaño de tu pizza. Aquí puedes ver las mismas opciones y precios que aparecen en la tienda.'
     },
     {
       selector: '#selectorSabores',
-      texto: 'Si eliges el tamaño Familiar (30 cm), aquí puedes escoger el sabor ya armado que prefieras.'
+      targets: ['#selectorSabores'],
+      note: 'Los sabores se habilitan al seleccionar Familiar de 30 cm.',
+      texto: 'Si eliges la pizza Familiar de 30 cm, podrás seleccionar uno de los sabores disponibles. Estos son los botones reales de sabores.'
     },
     {
       selector: '#selectorAgregos',
-      texto: 'Toca los agregos extra que quieras sumar a tu pizza. El precio se actualiza solo al instante.'
+      targets: ['#selectorAgregos'],
+      note: 'Los nombres y precios se toman del selector de agregos de la web.',
+      texto: 'También puedes añadir agregos extra. Aquí ves las opciones reales; el precio de la pizza se actualiza cuando eliges alguno.'
     },
     {
       selector: '#tienda',
-      texto: 'En la Tienda El Resolvito puedes añadir alimentos, aseo o bebidas al mismo pedido de tus pizzas.'
+      targets: ['#tiendaCategorias', '#productsGrid .tienda-card:first-child'],
+      note: 'Se muestra un producto real del catálogo cuando está disponible.',
+      texto: 'Esta es la tienda El Resolvito. Puedes cambiar de categoría y abrir los productos disponibles para añadirlos al mismo pedido.'
     },
     {
       selector: () => (esMobile() ? '#barraPedido' : '.order-card'),
-      texto: 'Cuando termines, revisa tu pedido, llena tu dirección y envíalo por WhatsApp o por SMS si no tienes datos.',
-      moverIzquierdaEnDesktop: true
+      targets: ['#barraPedido', '.order-card'],
+      note: 'Es una vista de demostración: los controles están desactivados para no modificar tu pedido.',
+      texto: 'Por último, revisa tu pedido, completa los datos de entrega y utiliza WhatsApp o SMS para enviarlo. ¡Así de sencillo!'
     }
   ];
 
@@ -2178,39 +2228,78 @@
     try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (e) {}
   }
 
+  function crearVistaRealTutorial(selector) {
+    const origen = document.querySelector(selector);
+    if (!origen) return null;
+    const copia = origen.cloneNode(true);
+    copia.classList.add('tut-live-copy');
+    copia.removeAttribute('id');
+    copia.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copia.querySelectorAll('button').forEach(btn => {
+      btn.disabled = true;
+      btn.removeAttribute('autofocus');
+      btn.setAttribute('tabindex', '-1');
+    });
+    copia.querySelectorAll('input,select,textarea').forEach(el => {
+      el.disabled = true;
+      el.removeAttribute('name');
+    });
+    copia.querySelectorAll('form').forEach(form => form.removeAttribute('action'));
+    return copia;
+  }
+
+  function renderizarEjemploReal(paso) {
+    if (!tutLiveStage) return;
+    tutLiveStage.innerHTML = '';
+    let agregados = 0;
+    (paso.targets || []).forEach(selector => {
+      const copia = crearVistaRealTutorial(selector);
+      if (!copia) return;
+      const marco = document.createElement('div');
+      marco.className = 'tut-live-copy mb-2';
+      marco.appendChild(copia);
+      tutLiveStage.appendChild(marco);
+      agregados++;
+    });
+    if (!agregados) {
+      const aviso = document.createElement('div');
+      aviso.className = 'text-xs text-center py-5';
+      aviso.style.color = 'var(--muted)';
+      aviso.textContent = 'Este elemento aparecerá aquí cuando esté disponible.';
+      tutLiveStage.appendChild(aviso);
+    }
+    if (tutDemoNote) tutDemoNote.textContent = paso.note || 'Vista de ejemplo con elementos reales de la tienda.';
+    tutDemo?.animate([{opacity:.45,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'});
+  }
+
   function mostrarPasoTutorial(idx) {
     limpiarResaltado();
     pasoActualTut = idx;
     const paso = pasosTutorial[idx];
-    const selectorResuelto = typeof paso.selector === 'function' ? paso.selector() : paso.selector;
-    const target = document.querySelector(selectorResuelto);
-
-    const usarIzquierda = !esMobile() && !!paso.moverIzquierdaEnDesktop;
-    tutorialCoach.classList.toggle('lado-izq', usarIzquierda);
 
     tutPasoLabel.textContent = `Paso ${idx + 1} de ${pasosTutorial.length}`;
     tutTexto.textContent = paso.texto;
+    renderizarEjemploReal(paso);
+    if (tutProgressFill) tutProgressFill.style.width = `${((idx + 1) / pasosTutorial.length) * 100}%`;
     btnTutAnterior.style.visibility = idx === 0 ? 'hidden' : 'visible';
     btnTutSiguiente.textContent = idx === pasosTutorial.length - 1 ? '¡Listo!' : 'Siguiente';
-
-    if (target) {
-      elResaltado = target;
-      target.classList.add('tutorial-highlight');
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
   }
 
   function iniciarTutorial() {
+    // Guardamos la decisión desde el primer momento para no repetir
+    // la bienvenida si el cliente cierra o recarga durante la guía.
+    marcarTutorialVisto();
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.add('visible');
+    document.body.classList.add('no-scroll');
     mostrarPasoTutorial(0);
   }
 
   function cerrarTutorial() {
     limpiarResaltado();
-    tutorialCoach.classList.remove('lado-izq');
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.remove('visible');
+    document.body.classList.remove('no-scroll');
     marcarTutorialVisto();
   }
 
@@ -2227,9 +2316,9 @@
   if (btnAbrirTutorial) {
     btnAbrirTutorial.addEventListener('click', () => {
       limpiarResaltado();
-      tutorialCoach.classList.remove('lado-izq');
-      tutorialCoach.classList.remove('visible');
+        tutorialCoach.classList.remove('visible');
       tutorialModal.classList.add('visible');
+      document.body.classList.add('no-scroll');
     });
   }
 
@@ -2244,7 +2333,10 @@
 
   try {
     if (!localStorage.getItem(TUTORIAL_KEY)) {
-      setTimeout(() => tutorialModal.classList.add('visible'), 600);
+      setTimeout(() => {
+        tutorialModal.classList.add('visible');
+        document.body.classList.add('no-scroll');
+      }, 600);
     }
   } catch (e) {}
 
