@@ -417,6 +417,25 @@
     .scroll-cue{animation:none}
     #tutorialModal,#tutorialCard,#tutorialCoach{transition:none}
   }
+  #pizzaWrapper::before{content:"";position:absolute;inset:0;margin:auto;aspect-ratio:1;height:100%;border-radius:50%;z-index:2;pointer-events:none;
+    background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),transparent 42%),radial-gradient(circle,transparent 52%,rgba(60,20,0,.6) 71%)}
+  #pizzaWrapper{isolation:isolate}
+  #pizzaWrapper::after{bottom:-16px;width:105%;height:30px;background:radial-gradient(ellipse at center,rgba(0,0,0,.9),rgba(0,0,0,.5) 40%,transparent 70%)}
+  #selectorAgregos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
+  @media(min-width:640px){#selectorAgregos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  #selectorAgregos button{min-height:44px;width:100%;border-radius:10px;white-space:normal;text-align:left;justify-content:flex-start;gap:6px}
+  #selectorAgregos button>span:last-child{margin-left:auto;white-space:nowrap}
+  #selectorAgregos button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #0a0f1a}
+  #selectorAgregos button[aria-pressed="true"]>span:last-child{color:#0a0f1a}
+  .tut-live-copy #pizzaWrapper::before{display:none}
+  /* Mostrador: ladrillo arriba, madera abajo */
+  #mesa .mesa-escenario{background:
+    linear-gradient(90deg,transparent 34px,rgba(70,30,5,.4) 34px 36px,transparent 36px) 50% 100%/70px 42% repeat-x,
+    repeating-linear-gradient(180deg,#c8925a 0 7px,#bb8249 7px 11px,#d19d66 11px 19px) bottom/100% 42% no-repeat,
+    linear-gradient(rgba(10,3,0,.35),rgba(10,3,0,.7)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='50'%3E%3Cpath fill='%237a3426' d='M0 0h110v50H0z'/%3E%3Cpath fill='%232a1a14' d='M0 22h110v3H0zM0 47h110v3H0zM53.5 0h3v22h-3zM0 25h1.5v22H0zM108.5 25h1.5v22h-1.5z'/%3E%3C/svg%3E") 50% 0 repeat!important}
+  #mesa .mesa-escenario::before,#mesa .mesa-escenario::after{pointer-events:none}
+  .harina{position:absolute;left:50%;bottom:-8px;width:140%;height:26px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,rgba(255,250,235,.85),transparent 68%)}
 </style>
 </head>
 <body class="min-h-screen flex flex-col tiene-barra">
@@ -1353,6 +1372,7 @@
         ? '<span class="font-extrabold text-[10px]" style="color:var(--muted)">Incluido</span>'
         : `<span class="text-[#ffde00] font-extrabold text-[10px]">+${fmtPrecio(a.precio)}</span>`;
       btn.innerHTML = `<span>${a.icono}</span><span>${escaparHTML(a.nombre)}</span>${precioTxt}`;
+      if (activo) btn.firstElementChild.textContent = '✓';
       if (!bloqueado) {
         btn.addEventListener('click', () => {
           if (activo) agregosSeleccionados = agregosSeleccionados.filter(item => item.id !== a.id);
@@ -1463,7 +1483,6 @@
   function actualizarPizzaVisual(conTransicion = true, direccion = 'derecha') {
     const pizza = pizzas[indiceActual];
     const precioFinal = calcularPrecioFinal();
-    if (conTransicion) rotacionAcumulada += (direccion === 'derecha' ? 180 : -180);
     rotacionAcumulada = ((rotacionAcumulada % 360) + 360) % 360;
 
     const { w, h } = calcularDimensiones(pizza);
@@ -1497,23 +1516,36 @@
     indiceActual = nuevoIndice;
     depurarAgregosSeleccionados();
     crearSelectorSabores(); crearSelectorAgregos();
-    pizzaWrapper.style.transition = 'transform 0.32s cubic-bezier(0.4, 0, 1, 1), opacity 0.25s ease-in';
-    pizzaWrapper.style.transform = direccion === 'derecha'
-      ? 'translateX(-240px) rotate(-180deg) scale(0.75)'
-      : 'translateX(240px) rotate(180deg) scale(0.75)';
-    pizzaWrapper.style.opacity = '0';
+    const lado = direccion === 'derecha' ? 1 : -1;
+    // Rodar sin resbalar: el ángulo depende de la distancia y del radio
+    const rodar = (entra) => {
+      const radio = pizzaVisual.offsetWidth / 2 || 60;
+      const x = (zonaPizza.clientWidth / 2 + radio) * lado * (entra ? 1 : -1);
+      const giro = x / radio * 180 / Math.PI;
+      const fuera = [{ transform: `translateX(${x}px)` }, { transform: `rotate(${giro}deg)` }];
+      const centro = [{ transform: 'translateX(0px)' }, { transform: 'rotate(0deg)' }];
+      const [de, a] = entra ? [fuera, centro] : [centro, fuera];
+      const op = { duration: entra ? 700 : 300, easing: entra ? 'cubic-bezier(.2,.7,.3,1)' : 'cubic-bezier(.5,0,.9,.6)', fill: entra ? 'none' : 'forwards' };
+      pizzaVisual.animate([de[1], a[1]], op);
+      return pizzaWrapper.animate([de[0], a[0]], op);
+    };
+    const limpiar = () => [pizzaWrapper, pizzaVisual].forEach(el => el.getAnimations().forEach(an => an.cancel()));
+    limpiar();
+    rodar(false);
     timerCambio = setTimeout(() => {
       timerCambio = null;
-      actualizarPizzaVisual(true, direccion);
-      const inicioX = direccion === 'derecha' ? '240px' : '-240px';
-      const inicioRot = direccion === 'derecha' ? '180deg' : '-180deg';
-      pizzaWrapper.style.transition = 'none';
-      pizzaWrapper.style.transform = `translateX(${inicioX}) rotate(${inicioRot}) scale(0.75)`;
-      void pizzaWrapper.offsetWidth;
-      pizzaWrapper.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
-      pizzaWrapper.style.transform = 'translateX(0) rotate(0deg) scale(1)';
-      pizzaWrapper.style.opacity = '1';
-    }, 220);
+      limpiar();
+      actualizarPizzaVisual(false);
+      pizzaVisual.style.transition = 'none';
+      void pizzaVisual.offsetWidth;
+      rodar(true).finished.then(() => {
+        const nube = document.createElement('div');
+        nube.className = 'harina';
+        pizzaWrapper.appendChild(nube);
+        nube.animate([{ transform: 'translateX(-50%) scale(.4)', opacity: 1 }, { transform: 'translateX(-50%) scale(1.2)', opacity: 0 }], { duration: 500, easing: 'ease-out' }).finished.then(() => nube.remove());
+      }).catch(() => {});
+      pizzaVisual.style.transition = '';
+    }, 300);
   }
 
   btnPrev.addEventListener('click', () => cambiarPizza(indiceActual - 1, 'izquierda'));
