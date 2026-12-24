@@ -2,10 +2,8 @@ id,nombre,precio,imagen,categoria,descripcion,destacado,estado
 8,Leche condensada,1250,https://i.postimg.cc/tT2XwjtT/leche_condensada.png,Alimentos y conservas,Lata 397g,NO,disponible
 9,Harina blanca 1Kg,600,https://i.postimg.cc/3xc2NHFB/harina_blanca1_kg.png,Alimentos y conservas,Paquete 1Kg,SI,disponible
 13,Mayonesa Mediana,850,https://i.postimg.cc/KzJZw2rR/mayonesa_precio_850.png,Salsas,Frasco mediano,SI,disponible
-14,Mayonesa Grande,1100,https://i.postimg.cc/Px2t9jzz/mayonesa_precio1100.png,Salsas,Frasco grande,NO,disponible
 16,Jabón Marwa,180,https://i.postimg.cc/3RK8tRpR/jabon_marwa_precio_150.png,Higiene personal,Pastilla,SI,disponible
 17,Papel Sanitario,530,https://i.postimg.cc/bwW289qD/papel_sanitario_precio_490i.png,Higiene personal,Paquete,SI,disponible
-18,Toallas Sanitarias,450,https://i.postimg.cc/KjjZyH0b/toallas_sanitarias_precio_450.png,Higiene personal,Paquete,NO,disponible
 19,Toallas Húmedas,700,https://i.postimg.cc/W4ZSP3cw/toallas_humedas_precio_690.png,Higiene personal,Paquete,NO,disponible
 20,Jabón de Lavar,250,https://i.postimg.cc/V6YfK6Mz/jabon_de_lavar_precio_250.png,Aseo del hogar,Pastilla,SI,disponible
 22,Perfume genérico,3100,https://i.postimg.cc/ZKrT0PPG/perfume_precio_3100.png,Perfumes y desodorantes,Frasco 50ml,NO,disponible
