@@ -55,7 +55,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<link rel="preload" as="image" href="./pizza%20base.webp">
+<link rel="preload" as="image" href="https://i.postimg.cc/T2FNwV5t/pizza-base.webp">
 <link rel="preload" as="fetch" crossorigin="anonymous"
       href="./data/productos.csv">
 
@@ -81,10 +81,12 @@
     --order-item:rgba(255,255,255,.03);
   }
 
+  /* Contraste accesible: amarillo oscuro en tema claro y amarillo brillante en tema oscuro. */
   .text-\[\#ffde00\]{color:var(--accent-text)!important}
   html:not(.dark) .text-\[\#ffde00\]{text-shadow:none}
   html.dark .text-\[\#ffde00\]{color:#ffde00!important}
 
+  /* Refuerzo de legibilidad en modo claro, especialmente sabores y agregos. */
   html:not(.dark) .chips-scroll button:disabled{opacity:.82!important;color:#49382e!important}
   html:not(.dark) .chips-scroll button:disabled span{color:#49382e}
   html:not(.dark) .chips-scroll button:disabled span.text-\[\#ffde00\]{color:#704300!important}
@@ -251,27 +253,72 @@
   }
   .btn-sms:active{transform:translateY(1px)}
 
-  .tienda-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  /* ===== TIENDA EL RESOLVITO ===== */
+  .tienda-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.75rem;
+  }
   @media(min-width:640px){.tienda-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
   @media(min-width:1024px){.tienda-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
 
-  .tienda-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease}
+  .tienda-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
   .tienda-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
-  .tienda-card .tienda-img{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
-  .tienda-card .tienda-img img{max-width:92%;max-height:92%;object-fit:contain;padding:.4rem;transition:transform .3s ease}
+  .tienda-card .tienda-img{
+    aspect-ratio:1/1;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  .tienda-card .tienda-img img{
+    max-width:92%;max-height:92%;object-fit:contain;padding:.4rem;
+    transition:transform .3s ease;
+  }
   .tienda-card:hover .tienda-img img{transform:scale(1.05)}
   .tienda-info{padding:.75rem}
-  .tienda-cat{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
-  .tienda-nombre{font-size:.82rem;font-weight:600;line-height:1.3;margin-top:.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .tienda-desc{font-size:.7rem;color:var(--muted);margin-top:.15rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  .tienda-precio{font-size:1rem;font-weight:800;color:var(--accent-text);margin-top:.35rem}
+  .tienda-cat{
+    font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--red);
+  }
+  .tienda-nombre{
+    font-size:.82rem;font-weight:600;line-height:1.3;margin-top:.2rem;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tienda-desc{
+    font-size:.7rem;color:var(--muted);margin-top:.15rem;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tienda-precio{
+    font-size:1rem;font-weight:800;color:var(--accent-text);
+    margin-top:.35rem;
+  }
   html:not(.dark) .tienda-precio{color:var(--red)}
-  .tienda-btn-add{margin-top:.5rem;width:100%;background:linear-gradient(180deg,var(--red),var(--red-2));color:#fff;font-weight:800;font-size:.72rem;padding:.5rem .6rem;border-radius:.6rem;display:flex;align-items:center;justify-content:center;gap:.35rem;transition:transform .15s ease}
+  .tienda-btn-add{
+    margin-top:.5rem;width:100%;
+    background:linear-gradient(180deg,var(--red),var(--red-2));
+    color:#fff;font-weight:800;font-size:.72rem;
+    padding:.5rem .6rem;border-radius:.6rem;
+    display:flex;align-items:center;justify-content:center;gap:.35rem;
+    transition:transform .15s ease;
+  }
   .tienda-btn-add:active{transform:translateY(1px)}
   .tienda-btn-add:disabled{opacity:.75;cursor:default}
 
-  .tienda-cat-btn{padding:.45rem .85rem;border-radius:9999px;font-size:.72rem;font-weight:700;border:1px solid var(--line);background:var(--chip-bg);color:var(--chip-txt);white-space:nowrap;transition:all .2s ease}
-  .tienda-cat-btn.active{background:var(--red);color:#fff;border-color:var(--red-2)}
+  .tienda-cat-btn{
+    padding:.45rem .85rem;border-radius:9999px;font-size:.72rem;font-weight:700;
+    border:1px solid var(--line);background:var(--chip-bg);color:var(--chip-txt);
+    white-space:nowrap;transition:all .2s ease;
+  }
+  .tienda-cat-btn.active{
+    background:var(--red);color:#fff;border-color:var(--red-2);
+  }
 
   /* ===== TUTORIAL INDEPENDIENTE A PANTALLA COMPLETA ===== */
   #tutorialModal{
@@ -456,7 +503,7 @@
       <div class="relative w-[200px] h-[200px] sm:w-[320px] sm:h-[320px] lg:w-[400px] lg:h-[400px]">
         <div class="absolute inset-0 rounded-full blur-3xl" style="background:rgba(217,20,20,.18)"></div>
         <div class="relative w-full h-full rounded-full overflow-hidden border shadow-[0_30px_80px_rgba(0,0,0,.35)]" style="border-color:var(--line)">
-          <img src="./pizza%20base.webp" alt="Pizza" width="400" height="400" decoding="async" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
+          <img src="https://i.postimg.cc/T2FNwV5t/pizza-base.webp" alt="Pizza" width="400" height="400" decoding="async" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
         </div>
         <span class="absolute -top-1 left-4 text-2xl drop-shadow-lg">🍅</span>
         <span class="absolute top-6 right-0 text-xl drop-shadow-lg">🌿</span>
@@ -510,7 +557,7 @@
           </button>
           <div class="pizza-wrapper" id="pizzaWrapper">
             <div class="pizza-item pizza-redonda" id="pizzaVisual">
-              <img id="pizzaImg" src="./pizza%20base.webp" alt="Pizza artesanal" width="300" height="300" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
+              <img id="pizzaImg" src="https://i.postimg.cc/T2FNwV5t/pizza-base.webp" alt="Pizza artesanal" width="300" height="300" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
             </div>
           </div>
           <button class="absolute right-2 sm:right-3 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffde00] text-[#0a0f1a] border-2 text-sm flex items-center justify-center shadow-lg hover:scale-110 transition z-20 cursor-pointer btn-touch" style="border-color:var(--red)" id="btnNext" title="Siguiente tamaño" aria-label="Siguiente tamaño">
@@ -726,7 +773,7 @@
     <img id="tutAvatarModal" src="" alt="Guía Pizzas Dominic"
          class="w-24 h-24 rounded-full mx-auto object-cover object-top border-4 mb-3 shadow-lg"
          style="border-color:var(--yellow); background:#fff"
-         onerror="this.onerror=null;this.src='./pizza%20base.webp'">
+         onerror="this.onerror=null;this.src='https://i.postimg.cc/T2FNwV5t/pizza-base.webp'">
     <h3 id="tutTitulo" class="font-display text-2xl tracking-wide">¡Hola! Bienvenido</h3>
     <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color:var(--muted)">
       Soy Sofía de <strong>Pizzas Dominic</strong>. ¿Quieres una guía rápida, paso a paso, para aprender a armar tu pedido y enviarlo por WhatsApp o SMS?
@@ -748,7 +795,7 @@
   <div class="coach-header">
     <img id="tutAvatarCoach" src="" alt="Guía Pizzas Dominic"
          class="coach-avatar"
-         onerror="this.onerror=null;this.src='./pizza%20base.webp'">
+         onerror="this.onerror=null;this.src='https://i.postimg.cc/T2FNwV5t/pizza-base.webp'">
     <div class="min-w-0 flex-1">
       <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--red)">
         Sofía · <span id="tutPasoLabel">Paso 1 de 5</span>
@@ -819,7 +866,7 @@
 </footer>
 
 <script>
-  const PIZZA_BASE_URL = "./pizza%20base.webp";
+  const PIZZA_BASE_URL = "https://i.postimg.cc/T2FNwV5t/pizza-base.webp";
   const TELEFONO_WHATSAPP = "5356382909";
   const TELEFONO_SMS = "+5356382909";
   const CSV_URL = "./data/productos.csv";
@@ -874,7 +921,10 @@
     { id: 'doble_queso', nombre: 'Doble Queso', precio: 800, icono: '🧀+' }
   ];
 
+
   // ===== CONFIGURACIÓN DE PIZZAS DESDE JSON =====
+  // La web usa data/pizzas.json como fuente principal.
+  // Si no hay conexión, utiliza la última copia válida guardada en este dispositivo.
   function validarDatosPizzas(data) {
     return !!data &&
       Array.isArray(data.tamanos) && data.tamanos.length > 0 &&
@@ -1013,12 +1063,15 @@
   }
 
   function esProductoPermitido(producto) {
+    // Normaliza tildes y mayúsculas para que el filtro no dependa de cómo
+    // esté escrito el nombre, la categoría o la descripción en el CSV.
     const texto = [
       producto?.categoria || '',
       producto?.nombre || '',
       producto?.descripcion || ''
     ].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+    // No mostrar artículos de bebidas alcohólicas en el catálogo.
     const terminosNoPermitidos = /\b(?:alcohol|alcoholica|alcoholicas|licor|licores|cerveza|cervezas|vino|vinos|whisky|whiskey|ron|vodka|tequila|ginebra|gin|brandy|aguardiente|sidra|sake)\b/;
     return !terminosNoPermitidos.test(texto);
   }
@@ -1426,7 +1479,7 @@
       : '';
 
     pizzaVisual.innerHTML = `
-      <img src="${pizza.imagen}" alt="${escaparHTML(pizza.nombre)}" width="300" height="300" decoding="async" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);" onerror="this.onerror=null;this.src='./pizza%20base.webp'">
+      <img src="${pizza.imagen}" alt="${escaparHTML(pizza.nombre)}" width="300" height="300" decoding="async" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d9821b/ffffff?text=Pizza'">
       ${toppingsHTML}
       ${overlaySabor}
     `;
@@ -1597,14 +1650,14 @@
     detalle.className = 'flex items-center gap-2.5 min-w-0';
 
     const img = document.createElement('img');
-    img.src = esUrlSegura(item.imagen) ? item.imagen : './pizza%20base.webp';
+    img.src = esUrlSegura(item.imagen) ? item.imagen : 'https://placehold.co/100x100/d9821b/ffffff?text=P';
     img.alt = item.nombreBase;
     img.width = 40;
     img.height = 40;
     img.decoding = 'async';
     img.className = `w-9 h-9 object-cover border shrink-0 ${item.tipoItem === 'pizza' ? 'rounded-full' : 'rounded-lg'}`;
     img.style.borderColor = 'var(--line)';
-    img.onerror = function() { this.onerror = null; this.src = './pizza%20base.webp'; };
+    img.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/100x100/d9821b/ffffff?text=P'; };
 
     const texto = document.createElement('div');
     texto.className = 'min-w-0';
@@ -2081,7 +2134,7 @@
     });
 
     const total = carrito.reduce((suma, item) => suma + (Number(item.precio) || 0) * (item.cantidad || 1), 0);
-    let mensaje = `Pedido Dominic: ${lineas.join('; ')}. Total ${fmtPrecio(total)} CUP.`;
+    let mensaje = `Pedido Curazao: ${lineas.join('; ')}. Total ${fmtPrecio(total)} CUP.`;
     mensaje += ` Dir: ${normalizar(direccion)}. Tel: ${normalizar(telefono)}.`;
     if (nombre) mensaje += ` Nombre: ${normalizar(nombre)}.`;
     return normalizar(mensaje);
@@ -2103,7 +2156,7 @@
   btnSMSDesktop.addEventListener('click', enviarPorSMS);
   btnSheetSMS.addEventListener('click', () => { enviarPorSMS(); });
 
-  // ===== TUTORIAL GUIADO EN ESQUINA (PRIMERA VISITA) =====
+  // ===== BIENVENIDA AUTOMÁTICA Y TUTORIAL INDEPENDIENTE =====
   const TUTORIAL_KEY = 'curazao_tutorial_visto_v1';
   const AVATAR_TUTORIAL_URL = 'https://i.postimg.cc/FRXxq01z/avatar-tutorial-pizzeria.png';
 
@@ -2113,6 +2166,10 @@
   const tutAvatarCoach = $('tutAvatarCoach');
   const tutPasoLabel = $('tutPasoLabel');
   const tutTexto = $('tutTexto');
+  const tutDemo = $('tutDemo');
+  const tutLiveStage = $('tutLiveStage');
+  const tutDemoNote = $('tutDemoNote');
+  const tutProgressFill = $('tutProgressFill');
   const btnTutSi = $('btnTutSi');
   const btnTutNo = $('btnTutNo');
   const btnTutAnterior = $('btnTutAnterior');
@@ -2127,24 +2184,33 @@
   const pasosTutorial = [
     {
       selector: '#mesa',
-      texto: 'Aquí arriba puedes deslizar la pizza hacia los lados o usar las flechas amarillas para elegir el tamaño.'
+      targets: ['#selectorTira'],
+      note: 'Estas son las opciones y precios que aparecen en el selector real.',
+      texto: 'Primero elige el tamaño de tu pizza. Aquí puedes ver las mismas opciones y precios que aparecen en la tienda.'
     },
     {
       selector: '#selectorSabores',
-      texto: 'Si eliges el tamaño Familiar (30 cm), aquí puedes escoger el sabor ya armado que prefieras.'
+      targets: ['#selectorSabores'],
+      note: 'Los sabores se habilitan al seleccionar Familiar de 30 cm.',
+      texto: 'Si eliges la pizza Familiar de 30 cm, podrás seleccionar uno de los sabores disponibles. Estos son los botones reales de sabores.'
     },
     {
       selector: '#selectorAgregos',
-      texto: 'Toca los agregos extra que quieras sumar a tu pizza. El precio se actualiza solo al instante.'
+      targets: ['#selectorAgregos'],
+      note: 'Los nombres y precios se toman del selector de agregos de la web.',
+      texto: 'También puedes añadir agregos extra. Aquí ves las opciones reales; el precio de la pizza se actualiza cuando eliges alguno.'
     },
     {
       selector: '#tienda',
-      texto: 'En la Tienda El Resolvito puedes añadir alimentos, aseo o bebidas al mismo pedido de tus pizzas.'
+      targets: ['#tiendaCategorias', '#productsGrid .tienda-card:first-child'],
+      note: 'Se muestra un producto real del catálogo cuando está disponible.',
+      texto: 'Esta es la tienda El Resolvito. Puedes cambiar de categoría y abrir los productos disponibles para añadirlos al mismo pedido.'
     },
     {
       selector: () => (esMobile() ? '#barraPedido' : '.order-card'),
-      texto: 'Cuando termines, revisa tu pedido, llena tu dirección y envíalo por WhatsApp o por SMS si no tienes datos.',
-      moverIzquierdaEnDesktop: true
+      targets: ['#barraPedido', '.order-card'],
+      note: 'Es una vista de demostración: los controles están desactivados para no modificar tu pedido.',
+      texto: 'Por último, revisa tu pedido, completa los datos de entrega y utiliza WhatsApp o SMS para enviarlo. ¡Así de sencillo!'
     }
   ];
 
@@ -2162,39 +2228,78 @@
     try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (e) {}
   }
 
+  function crearVistaRealTutorial(selector) {
+    const origen = document.querySelector(selector);
+    if (!origen) return null;
+    const copia = origen.cloneNode(true);
+    copia.classList.add('tut-live-copy');
+    copia.removeAttribute('id');
+    copia.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copia.querySelectorAll('button').forEach(btn => {
+      btn.disabled = true;
+      btn.removeAttribute('autofocus');
+      btn.setAttribute('tabindex', '-1');
+    });
+    copia.querySelectorAll('input,select,textarea').forEach(el => {
+      el.disabled = true;
+      el.removeAttribute('name');
+    });
+    copia.querySelectorAll('form').forEach(form => form.removeAttribute('action'));
+    return copia;
+  }
+
+  function renderizarEjemploReal(paso) {
+    if (!tutLiveStage) return;
+    tutLiveStage.innerHTML = '';
+    let agregados = 0;
+    (paso.targets || []).forEach(selector => {
+      const copia = crearVistaRealTutorial(selector);
+      if (!copia) return;
+      const marco = document.createElement('div');
+      marco.className = 'tut-live-copy mb-2';
+      marco.appendChild(copia);
+      tutLiveStage.appendChild(marco);
+      agregados++;
+    });
+    if (!agregados) {
+      const aviso = document.createElement('div');
+      aviso.className = 'text-xs text-center py-5';
+      aviso.style.color = 'var(--muted)';
+      aviso.textContent = 'Este elemento aparecerá aquí cuando esté disponible.';
+      tutLiveStage.appendChild(aviso);
+    }
+    if (tutDemoNote) tutDemoNote.textContent = paso.note || 'Vista de ejemplo con elementos reales de la tienda.';
+    tutDemo?.animate([{opacity:.45,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'});
+  }
+
   function mostrarPasoTutorial(idx) {
     limpiarResaltado();
     pasoActualTut = idx;
     const paso = pasosTutorial[idx];
-    const selectorResuelto = typeof paso.selector === 'function' ? paso.selector() : paso.selector;
-    const target = document.querySelector(selectorResuelto);
-
-    const usarIzquierda = !esMobile() && !!paso.moverIzquierdaEnDesktop;
-    tutorialCoach.classList.toggle('lado-izq', usarIzquierda);
 
     tutPasoLabel.textContent = `Paso ${idx + 1} de ${pasosTutorial.length}`;
     tutTexto.textContent = paso.texto;
+    renderizarEjemploReal(paso);
+    if (tutProgressFill) tutProgressFill.style.width = `${((idx + 1) / pasosTutorial.length) * 100}%`;
     btnTutAnterior.style.visibility = idx === 0 ? 'hidden' : 'visible';
     btnTutSiguiente.textContent = idx === pasosTutorial.length - 1 ? '¡Listo!' : 'Siguiente';
-
-    if (target) {
-      elResaltado = target;
-      target.classList.add('tutorial-highlight');
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
   }
 
   function iniciarTutorial() {
+    // Guardamos la decisión desde el primer momento para no repetir
+    // la bienvenida si el cliente cierra o recarga durante la guía.
+    marcarTutorialVisto();
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.add('visible');
+    document.body.classList.add('no-scroll');
     mostrarPasoTutorial(0);
   }
 
   function cerrarTutorial() {
     limpiarResaltado();
-    tutorialCoach.classList.remove('lado-izq');
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.remove('visible');
+    document.body.classList.remove('no-scroll');
     marcarTutorialVisto();
   }
 
@@ -2211,9 +2316,9 @@
   if (btnAbrirTutorial) {
     btnAbrirTutorial.addEventListener('click', () => {
       limpiarResaltado();
-      tutorialCoach.classList.remove('lado-izq');
-      tutorialCoach.classList.remove('visible');
+        tutorialCoach.classList.remove('visible');
       tutorialModal.classList.add('visible');
+      document.body.classList.add('no-scroll');
     });
   }
 
@@ -2228,7 +2333,10 @@
 
   try {
     if (!localStorage.getItem(TUTORIAL_KEY)) {
-      setTimeout(() => tutorialModal.classList.add('visible'), 600);
+      setTimeout(() => {
+        tutorialModal.classList.add('visible');
+        document.body.classList.add('no-scroll');
+      }, 600);
     }
   } catch (e) {}
 
@@ -2249,7 +2357,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch((error) => console.warn('No se pudo actualizar la app sin conexión:', error));
     });
   }
 </script>
