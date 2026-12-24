@@ -1,7 +1,7 @@
 {
   "name": "Pizzas Dominic · Tienda El Resolvito",
   "short_name": "Dominic",
-  "description": "Pizzas y tienda en Habana Vieja. Funciona sin internet y con SMS.",
+  "description": "Pizzas y tienda El Resolvito en Habana Vieja. Catálogo y pedidos.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
