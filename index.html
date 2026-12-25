@@ -55,9 +55,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<link rel="preload" as="image" href="./pizza%20base.webp">
-<link rel="preload" as="image" href="./pizza-chorizo.webp">
-<link rel="preload" as="fetch" crossorigin="anonymous" href="./data/productos.csv">
+<link rel="preload" as="image" href="./pizza%20base.webp" type="image/webp">
+<link rel="preload" as="image" href="./pizza-chorizo-transparente.avif" type="image/avif" fetchpriority="low">
+<link rel="preload" as="fetch" crossorigin="anonymous"
+      href="./data/productos.csv">
 
 <style>
   :root{
@@ -81,10 +82,12 @@
     --order-item:rgba(255,255,255,.03);
   }
 
+  /* Contraste accesible: amarillo oscuro en tema claro y amarillo brillante en tema oscuro. */
   .text-\[\#ffde00\]{color:var(--accent-text)!important}
   html:not(.dark) .text-\[\#ffde00\]{text-shadow:none}
   html.dark .text-\[\#ffde00\]{color:#ffde00!important}
 
+  /* Refuerzo de legibilidad en modo claro, especialmente sabores y agregos. */
   html:not(.dark) .chips-scroll button:disabled{opacity:.82!important;color:#49382e!important}
   html:not(.dark) .chips-scroll button:disabled span{color:#49382e}
   html:not(.dark) .chips-scroll button:disabled span.text-\[\#ffde00\]{color:#704300!important}
@@ -154,12 +157,8 @@
     background:transparent;
     transition:width .4s ease,height .4s ease;
   }
-  .pizza-item > img,
-  .pizza-item .pizza-base-img{
-    width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;
-  }
-  .pizza-item > img{position:absolute;inset:0;z-index:1}
-  .pizza-item:hover .pizza-base-img{animation:giroLento 18s linear infinite}
+  .pizza-item img{width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+  .pizza-item:hover img{animation:giroLento 18s linear infinite}
   @keyframes giroLento{from{transform:rotate(0)}to{transform:rotate(360deg)}}
   .pizza-redonda{border-radius:50%}
 
@@ -255,27 +254,72 @@
   }
   .btn-sms:active{transform:translateY(1px)}
 
-  .tienda-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  /* ===== TIENDA EL RESOLVITO ===== */
+  .tienda-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.75rem;
+  }
   @media(min-width:640px){.tienda-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
   @media(min-width:1024px){.tienda-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
 
-  .tienda-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease}
+  .tienda-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
   .tienda-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
-  .tienda-card .tienda-img{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
-  .tienda-card .tienda-img img{max-width:92%;max-height:92%;object-fit:contain;padding:.4rem;transition:transform .3s ease}
+  .tienda-card .tienda-img{
+    aspect-ratio:1/1;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  .tienda-card .tienda-img img{
+    max-width:92%;max-height:92%;object-fit:contain;padding:.4rem;
+    transition:transform .3s ease;
+  }
   .tienda-card:hover .tienda-img img{transform:scale(1.05)}
   .tienda-info{padding:.75rem}
-  .tienda-cat{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
-  .tienda-nombre{font-size:.82rem;font-weight:600;line-height:1.3;margin-top:.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .tienda-desc{font-size:.7rem;color:var(--muted);margin-top:.15rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  .tienda-precio{font-size:1rem;font-weight:800;color:var(--accent-text);margin-top:.35rem}
+  .tienda-cat{
+    font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--red);
+  }
+  .tienda-nombre{
+    font-size:.82rem;font-weight:600;line-height:1.3;margin-top:.2rem;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tienda-desc{
+    font-size:.7rem;color:var(--muted);margin-top:.15rem;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tienda-precio{
+    font-size:1rem;font-weight:800;color:var(--accent-text);
+    margin-top:.35rem;
+  }
   html:not(.dark) .tienda-precio{color:var(--red)}
-  .tienda-btn-add{margin-top:.5rem;width:100%;background:linear-gradient(180deg,var(--red),var(--red-2));color:#fff;font-weight:800;font-size:.72rem;padding:.5rem .6rem;border-radius:.6rem;display:flex;align-items:center;justify-content:center;gap:.35rem;transition:transform .15s ease}
+  .tienda-btn-add{
+    margin-top:.5rem;width:100%;
+    background:linear-gradient(180deg,var(--red),var(--red-2));
+    color:#fff;font-weight:800;font-size:.72rem;
+    padding:.5rem .6rem;border-radius:.6rem;
+    display:flex;align-items:center;justify-content:center;gap:.35rem;
+    transition:transform .15s ease;
+  }
   .tienda-btn-add:active{transform:translateY(1px)}
   .tienda-btn-add:disabled{opacity:.75;cursor:default}
 
-  .tienda-cat-btn{padding:.45rem .85rem;border-radius:9999px;font-size:.72rem;font-weight:700;border:1px solid var(--line);background:var(--chip-bg);color:var(--chip-txt);white-space:nowrap;transition:all .2s ease}
-  .tienda-cat-btn.active{background:var(--red);color:#fff;border-color:var(--red-2)}
+  .tienda-cat-btn{
+    padding:.45rem .85rem;border-radius:9999px;font-size:.72rem;font-weight:700;
+    border:1px solid var(--line);background:var(--chip-bg);color:var(--chip-txt);
+    white-space:nowrap;transition:all .2s ease;
+  }
+  .tienda-cat-btn.active{
+    background:var(--red);color:#fff;border-color:var(--red-2);
+  }
 
   /* ===== TUTORIAL INDEPENDIENTE A PANTALLA COMPLETA ===== */
   #tutorialModal{
@@ -368,12 +412,133 @@
   }
 
   @media(prefers-reduced-motion:reduce){
-    .pizza-item:hover .pizza-base-img{animation:none}
+    .pizza-item:hover img{animation:none}
     #bottomSheet{transition:none}
     .pulso{animation:none}
     .scroll-cue{animation:none}
     #tutorialModal,#tutorialCard,#tutorialCoach{transition:none}
   }
+
+
+  /* Rediseño minimalista: paleta contenida, superficies limpias y menos ruido visual. */
+  :root{
+    --bg:#f7f7f5; --bg-2:#ffffff; --panel:#ffffff; --panel-2:#f1f1ee;
+    --line:#e5e4df; --txt:#222320; --muted:#73746e;
+    --red:#b84a36; --red-2:#963b2b; --yellow:#c28a35; --accent-text:#8a5524;
+    --chip-bg:#fff; --chip-txt:#30312d; --chip-line:#deded8;
+    --hero-grad:#f7f7f5; --mesa-overlay:rgba(255,255,255,.10);
+    --order-bg:#fff; --order-item:#fafaf8;
+  }
+  html.dark{
+    --bg:#171816; --bg-2:#20211f; --panel:#222320; --panel-2:#2a2b28;
+    --line:#383936; --txt:#f1f1ed; --muted:#a4a59e;
+    --red:#df765f; --red-2:#c35b46; --yellow:#d2a15b; --accent-text:#e0b16b;
+    --chip-bg:#252623; --chip-txt:#eeeeea; --chip-line:#3a3b37;
+    --hero-grad:#191a18; --mesa-overlay:rgba(20,20,18,.4);
+    --order-bg:#20211f; --order-item:#272825;
+  }
+  html:not(.dark) .text-\[\#ffde00\]{color:var(--accent-text)!important}
+  html.dark .text-\[\#ffde00\]{color:var(--accent-text)!important}
+  html:not(.dark) .tienda-precio{color:var(--red)!important}
+  .font-display{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-.035em}
+  .hero-bg,html.dark .hero-bg{background:var(--hero-grad)}
+  .hero-bg::after{display:none}
+  .hero-bg h1{font-weight:700;line-height:1.06}
+  .hero-bg .rounded-full.blur-3xl{display:none}
+  .hero-bg img{box-shadow:none!important;border:0!important}
+  .scroll-cue{animation:none}
+  .mesa-escenario{background:#ecebe6!important;border:1px solid var(--line);box-shadow:none!important;border-radius:12px!important}
+  html.dark .mesa-escenario{background:#292a26!important}
+  .pizza-item{box-shadow:0 5px 14px rgba(0,0,0,.2)!important;transition:box-shadow .55s ease!important}
+  .pizza-wrapper::after{opacity:.72;filter:blur(1px);transition:opacity .45s ease,transform .45s ease,filter .45s ease}
+  .pizza-wrapper.is-spinning::after{opacity:0;transform:translateX(-50%) scale(.86);filter:blur(4px)}
+  .pizza-wrapper.is-spinning .pizza-item{box-shadow:none!important}
+  .order-card{background:var(--panel)!important;box-shadow:none!important;backdrop-filter:none}
+  .cta-red,.tienda-btn-add{background:var(--red)!important;box-shadow:none!important}
+  .btn-sms{background:#555b53!important;box-shadow:none!important}
+  .tienda-card{border-radius:10px;background:var(--panel);box-shadow:none}
+  .tienda-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  .tienda-card .tienda-img{background:var(--bg-2)}
+  .tienda-info{padding:.8rem}
+  .tienda-cat-btn{border-radius:8px}
+  .tienda-cat-btn.active{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+  .input-entrega{border-radius:8px;box-shadow:none}
+  .input-entrega:focus{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 18%,transparent)}
+  .order-item{border-radius:8px}
+  #barraPedido{box-shadow:0 -3px 12px rgba(0,0,0,.06)!important}
+  #bottomSheet{border-radius:16px 16px 0 0!important;box-shadow:0 -8px 28px rgba(0,0,0,.12)!important}
+  button,a{-webkit-tap-highlight-color:transparent}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+
+  /* Textura cálida y casi imperceptible: conserva la paleta y deja respirar el contenido. */
+  body{
+    background-image:radial-gradient(rgba(94,72,46,.045) .55px,transparent .7px);
+    background-size:5px 5px;
+  }
+  html.dark body{background-image:radial-gradient(rgba(255,255,255,.025) .55px,transparent .7px);background-size:5px 5px}
+  .hero-bg{background-image:linear-gradient(135deg,rgba(255,255,255,.38),transparent 65%),radial-gradient(rgba(116,83,48,.055) .65px,transparent .8px)!important;background-size:auto,6px 6px!important}
+  html.dark .hero-bg{background-image:linear-gradient(135deg,rgba(255,255,255,.025),transparent 65%),radial-gradient(rgba(255,255,255,.035) .65px,transparent .8px)!important;background-size:auto,6px 6px!important}
+  .mesa-escenario{background-image:repeating-linear-gradient(3deg,rgba(124,105,76,.035) 0 1px,transparent 1px 5px)!important}
+  html.dark .mesa-escenario{background-image:repeating-linear-gradient(3deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px)!important}
+  .tienda-card,.order-card,.input-entrega{background-image:linear-gradient(145deg,rgba(255,255,255,.4),transparent 45%)}
+  html.dark .tienda-card,html.dark .order-card,html.dark .input-entrega{background-image:linear-gradient(145deg,rgba(255,255,255,.025),transparent 45%)}
+  .tienda-card{box-shadow:0 1px 2px rgba(44,38,27,.045)}
+  .tienda-card .tienda-img{background-image:radial-gradient(rgba(80,70,55,.045) .6px,transparent .8px);background-size:6px 6px}
+  html.dark .tienda-card .tienda-img{background-image:radial-gradient(rgba(255,255,255,.035) .6px,transparent .8px);background-size:6px 6px}
+
+  /* Botones con carácter propio según su función, no una colección de clones. */
+  .cta-red{border-radius:9px!important;position:relative;overflow:hidden;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important}
+  .cta-red::after{content:"";position:absolute;inset:1px;border:1px solid rgba(255,255,255,.2);border-radius:7px;pointer-events:none}
+  .cta-red:hover{filter:brightness(1.06);box-shadow:0 6px 15px rgba(120,47,33,.2)!important;transform:translateY(-1px)}
+  .cta-red:active{transform:translateY(1px) scale(.985)!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.2)!important}
+  .tienda-btn-add{border:1px solid color-mix(in srgb,var(--red) 75%,#fff)!important;border-radius:7px!important;transition:transform .16s ease,background .18s ease!important}
+  .tienda-btn-add:hover{filter:brightness(1.08)}
+  .tienda-btn-add:active{transform:scale(.97)!important}
+  .btn-sms{border:1px solid rgba(255,255,255,.18)!important;border-radius:7px!important;transition:filter .18s ease,transform .18s ease!important}
+  .btn-sms:hover{filter:brightness(1.1)}
+  .btn-sms:active{transform:translateY(1px)}
+  #btnWhatsAppDesktop,#btnWhatsAppSheet{border-radius:7px!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)!important;transition:filter .18s ease,transform .18s ease!important}
+  #btnWhatsAppDesktop:hover,#btnWhatsAppSheet:hover{filter:brightness(1.04)}
+  #btnWhatsAppDesktop:active,#btnWhatsAppSheet:active{transform:scale(.985)}
+  .tienda-cat-btn{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease!important}
+  .tienda-cat-btn:hover{transform:translateY(-1px)}
+  .tienda-cat-btn.active{box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+  #btnPrev,#btnNext{background:var(--panel)!important;color:var(--txt)!important;border:1px solid var(--line)!important;box-shadow:0 2px 7px rgba(0,0,0,.12)!important;transition:transform .18s ease,background .18s ease!important}
+  #btnPrev:hover,#btnNext:hover{transform:scale(1.06);background:var(--panel-2)!important}
+  #btnPrev:active,#btnNext:active{transform:scale(.94)}
+  #btnTema,#btnAbrirTutorial{transition:transform .2s ease,background .2s ease!important}
+  #btnTema:hover,#btnAbrirTutorial:hover{transform:rotate(-5deg);background:var(--panel-2)!important}
+  #btnVerPedido{border-radius:8px!important}
+  #btnAgregarMobile{border-radius:8px!important}
+  button:disabled{transform:none!important;filter:none!important}
+
+  /* Aparición suave de bloques al entrar en pantalla. */
+  .scroll-reveal{opacity:0;transform:translateY(6px);filter:blur(.6px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.75,.25,1),filter .42s ease;will-change:opacity,transform}
+  .scroll-reveal.is-visible{opacity:1;transform:translateY(0);filter:blur(0);will-change:auto}
+  .hero-bg h1 > span:first-child{display:block}
+  .hero-letter{display:inline-block;white-space:pre;will-change:transform,opacity,filter}
+  @media(prefers-reduced-motion:reduce){.hero-letter{will-change:auto}}
+  .scroll-reveal[data-reveal-delay="1"]{transition-delay:70ms}
+  .scroll-reveal[data-reveal-delay="2"]{transition-delay:130ms}
+  .scroll-reveal[data-reveal-delay="3"]{transition-delay:190ms}
+  @media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.is-visible{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}
+
+
+
+  /* Capas de foto: fundido corto y sutil al añadir o quitar chorizo. */
+  .pizza-item>.pizza-base-layer,.pizza-item>.pizza-photo-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;transition:opacity 280ms ease-in-out,transform .6s cubic-bezier(.22,1,.36,1)!important}
+  .pizza-item>.pizza-base-layer{z-index:0;opacity:1}
+  .pizza-item>.pizza-photo-layer{z-index:1;opacity:0}
+  .pizza-item>.pizza-photo-layer.is-visible{opacity:1}
+  .pizza-item>.pizza-toppings-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .pizza-item>.pizza-flavor-label{position:absolute;z-index:3}
+  .pizza-item .topping-chorizo{transition:opacity .55s ease}
+  .pizza-item.pizza-photo-ready.photo-covers-chorizo .topping-chorizo{opacity:0}
+  @media(prefers-reduced-motion:reduce){.pizza-item>.pizza-base-layer,.pizza-item>.pizza-photo-layer{transition:none!important}}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col tiene-barra">
@@ -824,7 +989,10 @@
 
 <script>
   const PIZZA_BASE_URL = "./pizza%20base.webp";
-  const PIZZA_CHORIZO_URL = "./pizza-chorizo-transparente.avif";
+  // Registro extensible: las fotos que requieran más ingredientes prevalecen.
+  const PIZZA_FOTO_VARIANTES = [
+    { id: 'chorizo', src: './pizza-chorizo-transparente.avif', requiere: ['chorizo'], cubre: ['chorizo'] }
+  ];
   const TELEFONO_WHATSAPP = "5356382909";
   const TELEFONO_SMS = "+5356382909";
   const CSV_URL = "./data/productos.csv";
@@ -879,7 +1047,10 @@
     { id: 'doble_queso', nombre: 'Doble Queso', precio: 800, icono: '🧀+' }
   ];
 
+
   // ===== CONFIGURACIÓN DE PIZZAS DESDE JSON =====
+  // La web usa data/pizzas.json como fuente principal.
+  // Si no hay conexión, utiliza la última copia válida guardada en este dispositivo.
   function validarDatosPizzas(data) {
     return !!data &&
       Array.isArray(data.tamanos) && data.tamanos.length > 0 &&
@@ -1018,12 +1189,15 @@
   }
 
   function esProductoPermitido(producto) {
+    // Normaliza tildes y mayúsculas para que el filtro no dependa de cómo
+    // esté escrito el nombre, la categoría o la descripción en el CSV.
     const texto = [
       producto?.categoria || '',
       producto?.nombre || '',
       producto?.descripcion || ''
     ].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+    // No mostrar artículos de bebidas alcohólicas en el catálogo.
     const terminosNoPermitidos = /\b(?:alcohol|alcoholica|alcoholicas|licor|licores|cerveza|cervezas|vino|vinos|whisky|whiskey|ron|vodka|tequila|ginebra|gin|brandy|aguardiente|sidra|sake)\b/;
     return !terminosNoPermitidos.test(texto);
   }
@@ -1142,52 +1316,19 @@
 
   function esFamiliarActual() { return !!pizzas[indiceActual].esFamiliar; }
 
-  // ===== IMAGEN DE CHORIZO (FUNDIDO SUAVE) =====
-  function debeUsarImagenChorizo() {
-    const ingredientes = esFamiliarActual()
-      ? [...(saborFamiliarActual.incluye || []), ...agregosSeleccionados.map(a => a.id)]
-      : agregosSeleccionados.map(a => a.id);
-    return ingredientes.includes('chorizo');
+  function encontrarVarianteFoto(ingredientes) {
+    return PIZZA_FOTO_VARIANTES
+      .filter(variante => variante.requiere.every(id => ingredientes.includes(id)))
+      .sort((a, b) => b.requiere.length - a.requiere.length)[0] || null;
   }
 
-  function actualizarImagenBasePizza(forzar = false) {
-    if (!pizzaVisual) return;
-    const usaChorizo = debeUsarImagenChorizo();
-    const imagenObjetivo = usaChorizo ? PIZZA_CHORIZO_URL : PIZZA_BASE_URL;
-
-    let capaBase = pizzaVisual.querySelector('.pizza-base-img');
-    if (!capaBase) {
-      capaBase = document.createElement('img');
-      capaBase.className = 'pizza-base-img';
-      capaBase.alt = 'Pizza artesanal';
-      capaBase.width = 300;
-      capaBase.height = 300;
-      capaBase.decoding = 'async';
-      capaBase.style.position = 'absolute';
-      capaBase.style.inset = '0';
-      capaBase.style.width = '100%';
-      capaBase.style.height = '100%';
-      capaBase.style.objectFit = 'cover';
-      capaBase.style.objectPosition = 'center';
-      capaBase.style.pointerEvents = 'none';
-      capaBase.style.zIndex = '1';
-      capaBase.style.transition = 'opacity .28s ease';
-      capaBase.dataset.url = imagenObjetivo;
-      capaBase.src = imagenObjetivo;
-      capaBase.addEventListener('error', () => { capaBase.src = PIZZA_BASE_URL; });
-      pizzaVisual.prepend(capaBase);
-      return;
-    }
-
-    if (!forzar && capaBase.dataset.url === imagenObjetivo) return;
-
-    capaBase.dataset.url = imagenObjetivo;
-    capaBase.style.opacity = '0';
-    setTimeout(() => {
-      capaBase.src = imagenObjetivo;
-      capaBase.onload = () => { capaBase.style.opacity = '1'; };
-      setTimeout(() => { capaBase.style.opacity = '1'; }, 350);
-    }, 120);
+  function pizzaIncluyeChorizo(sabor = saborFamiliarActual, agregos = agregosSeleccionados) {
+    const enSabor = esFamiliarActual() && (sabor?.incluye || []).includes('chorizo');
+    return enSabor || agregos.some(a => a.id === 'chorizo');
+  }
+  function vibrarAlAnadirChorizo(antes, despues) {
+    if (antes || !despues || typeof navigator.vibrate !== 'function') return;
+    try { navigator.vibrate(12); } catch (e) {}
   }
 
   function flyToCart(sourceEl, targetEl) {
@@ -1319,8 +1460,10 @@
       if (familiar) {
         btn.addEventListener('click', () => {
           if (s.id === saborFamiliarActual.id) return;
+          const antesChorizo = pizzaIncluyeChorizo();
           saborFamiliarActual = s;
           depurarAgregosSeleccionados();
+          vibrarAlAnadirChorizo(antesChorizo, pizzaIncluyeChorizo());
           crearSelectorSabores(); crearSelectorAgregos(); actualizarPizzaVisual(false);
         });
       }
@@ -1355,8 +1498,10 @@
       btn.innerHTML = `<span>${a.icono}</span><span>${escaparHTML(a.nombre)}</span>${precioTxt}`;
       if (!bloqueado) {
         btn.addEventListener('click', () => {
+          const antesChorizo = pizzaIncluyeChorizo();
           if (activo) agregosSeleccionados = agregosSeleccionados.filter(item => item.id !== a.id);
           else agregosSeleccionados.push(a);
+          vibrarAlAnadirChorizo(antesChorizo, pizzaIncluyeChorizo());
           crearSelectorAgregos(); actualizarPizzaVisual(false);
         });
       }
@@ -1419,12 +1564,7 @@
       ingredientes = agregosSeleccionados.map(a => a.id);
     }
     const tieneDobleQueso = ingredientes.includes('doble_queso');
-    const usaChorizoReal = ingredientes.includes('chorizo');
-    const ingredientesNormales = ingredientes.filter(i => {
-      if (i === 'doble_queso') return false;
-      if (usaChorizoReal && i === 'chorizo') return false;
-      return true;
-    });
+    const ingredientesNormales = ingredientes.filter(i => i !== 'doble_queso');
 
     const puntos = [
       [24, 29, 1.05], [47, 19, 0.95], [71, 26, 1.08],
@@ -1440,7 +1580,7 @@
       const base = `position:absolute;left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1/1;transform:translate(-50%,-50%) rotate(${rot}deg);pointer-events:none;filter:drop-shadow(1px 2px 2.5px rgba(30,10,0,0.55));`;
       switch (tipo) {
         case 'jamon': return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="jam${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5a3a3"/><stop offset="55%" stop-color="#df6d6d"/><stop offset="100%" stop-color="#b84444"/></linearGradient></defs><path d="M8,16 Q28,8 50,18 Q54,32 48,46 Q26,52 10,42 Q6,28 8,16 Z" fill="url(#jam${i})" stroke="#9e3636" stroke-width="1.2"/><path d="M16,24 Q30,20 42,27" stroke="rgba(255,225,225,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18,35 Q32,33 44,38" stroke="rgba(255,210,210,0.35)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
-        case 'chorizo': return `<svg style="${base}" viewBox="0 0 60 60"><defs><radialGradient id="cho${i}" cx="42%" cy="38%" r="58%"><stop offset="0%" stop-color="#d94230"/><stop offset="68%" stop-color="#a82015"/><stop offset="100%" stop-color="#5e0e08"/></radialGradient></defs><circle cx="30" cy="30" r="24" fill="url(#cho${i})" stroke="#4d0a05" stroke-width="1.5"/><circle cx="21" cy="22" r="2.8" fill="#f3c6a5" opacity="0.65"/><circle cx="36" cy="19" r="2.1" fill="#f3c6a5" opacity="0.55"/><circle cx="28" cy="34" r="3.1" fill="#f3c6a5" opacity="0.6"/><circle cx="40" cy="36" r="2.2" fill="#f3c6a5" opacity="0.5"/><circle cx="19" cy="38" r="1.9" fill="#f3c6a5" opacity="0.45"/><ellipse cx="24" cy="16" rx="9" ry="3.5" fill="rgba(255,255,255,0.18)" transform="rotate(-20 24 16)"/></svg>`;
+        case 'chorizo': return `<svg class="topping-chorizo" style="${base}" viewBox="0 0 60 60"><defs><radialGradient id="cho${i}" cx="42%" cy="38%" r="58%"><stop offset="0%" stop-color="#d94230"/><stop offset="68%" stop-color="#a82015"/><stop offset="100%" stop-color="#5e0e08"/></radialGradient></defs><circle cx="30" cy="30" r="24" fill="url(#cho${i})" stroke="#4d0a05" stroke-width="1.5"/><circle cx="21" cy="22" r="2.8" fill="#f3c6a5" opacity="0.65"/><circle cx="36" cy="19" r="2.1" fill="#f3c6a5" opacity="0.55"/><circle cx="28" cy="34" r="3.1" fill="#f3c6a5" opacity="0.6"/><circle cx="40" cy="36" r="2.2" fill="#f3c6a5" opacity="0.5"/><circle cx="19" cy="38" r="1.9" fill="#f3c6a5" opacity="0.45"/><ellipse cx="24" cy="16" rx="9" ry="3.5" fill="rgba(255,255,255,0.18)" transform="rotate(-20 24 16)"/></svg>`;
         case 'aji': return `<svg style="${base}" viewBox="0 0 60 60"><defs><linearGradient id="aji${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1b5e20"/><stop offset="50%" stop-color="#43a047"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient></defs><path d="M9,34 Q28,12 52,30 Q49,40 42,37 Q26,23 14,40 Z" fill="url(#aji${i})" stroke="#144518" stroke-width="1.2"/><path d="M16,32 Q29,18 45,30" stroke="rgba(200,255,200,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
         case 'cebolla': return `<svg style="${base}" viewBox="0 0 60 60"><path d="M12,38 Q28,12 48,34" fill="none" stroke="#f5eef8" stroke-width="6.5" stroke-linecap="round" opacity="0.88"/><path d="M12,38 Q28,12 48,34" fill="none" stroke="#d2b4de" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/></svg>`;
         case 'perrito': return `<svg style="${base}" viewBox="0 0 60 60"><defs><radialGradient id="per${i}" cx="45%" cy="40%" r="55%"><stop offset="0%" stop-color="#f29b9b"/><stop offset="70%" stop-color="#d4635a"/><stop offset="100%" stop-color="#9e3229"/></radialGradient></defs><circle cx="30" cy="30" r="20" fill="url(#per${i})" stroke="#7d221b" stroke-width="1.5"/><circle cx="30" cy="30" r="14" fill="none" stroke="rgba(255,220,200,0.28)" stroke-width="1.5"/><ellipse cx="25" cy="21" rx="6" ry="2.5" fill="rgba(255,255,255,0.22)" transform="rotate(-25 25 21)"/></svg>`;
@@ -1459,10 +1599,10 @@
 
     let overlay = '';
     if (tieneDobleQueso) {
-      overlay = `<div class="absolute inset-[6%] rounded-[inherit] pointer-events-none" style="z-index:2;background: radial-gradient(circle at 35% 35%, rgba(255,244,150,0.42) 0%, rgba(255,205,50,0.2) 55%, rgba(230,150,10,0.12) 100%); box-shadow: inset 0 0 22px rgba(255,215,60,0.6);"></div>`;
+      overlay = `<div class="absolute inset-[6%] rounded-[inherit] pointer-events-none" style="background: radial-gradient(circle at 35% 35%, rgba(255,244,150,0.42) 0%, rgba(255,205,50,0.2) 55%, rgba(230,150,10,0.12) 100%); box-shadow: inset 0 0 22px rgba(255,215,60,0.6);"></div>`;
     }
 
-    return `${overlay}<div class="absolute inset-0 pointer-events-none" style="z-index:2;transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);">${html}</div>`;
+    return `${overlay}<div class="absolute inset-0 pointer-events-none" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(${rotacionAcumulada}deg);">${html}</div>`;
   }
 
   function actualizarPizzaVisual(conTransicion = true, direccion = 'derecha') {
@@ -1476,53 +1616,81 @@
     pizzaVisual.style.height = h + 'px';
     pizzaVisual.classList.add('pizza-redonda');
 
-    const toppingsHTML = generarToppingsHTML();
+    const ingredientes = esFamiliarActual()
+      ? [...(saborFamiliarActual.incluye || []), ...agregosSeleccionados.map(a => a.id)]
+      : agregosSeleccionados.map(a => a.id);
+    const varianteFoto = encontrarVarianteFoto(ingredientes);
+    const cubreChorizo = !!varianteFoto?.cubre.includes('chorizo');
+    const giro = `rotate(${rotacionAcumulada}deg)`;
+
+    // Las capas persisten en la misma mesa; solo cambia la opacidad.
+    let baseLayer = pizzaVisual.querySelector('.pizza-base-layer');
+    let fotoLayer = pizzaVisual.querySelector('.pizza-photo-layer');
+    let toppingsLayer = pizzaVisual.querySelector('.pizza-toppings-layer');
+    let labelLayer = pizzaVisual.querySelector('.pizza-flavor-label');
+    if (!baseLayer || !fotoLayer || !toppingsLayer) {
+      pizzaVisual.innerHTML = `
+        <img class="pizza-base-layer" alt="Pizza artesanal" width="300" height="300" decoding="async">
+        <img class="pizza-photo-layer" alt="" aria-hidden="true" width="300" height="300" decoding="async">
+        <div class="pizza-toppings-layer"></div>
+        <div class="pizza-flavor-label hidden bottom-1 left-1/2 -translate-x-1/2 bg-black/75 text-[#ffde00] text-[9px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow border border-[#ffde00]/40 pointer-events-none z-10"></div>
+      `;
+      baseLayer = pizzaVisual.querySelector('.pizza-base-layer');
+      fotoLayer = pizzaVisual.querySelector('.pizza-photo-layer');
+      toppingsLayer = pizzaVisual.querySelector('.pizza-toppings-layer');
+      labelLayer = pizzaVisual.querySelector('.pizza-flavor-label');
+      baseLayer.addEventListener('error', () => {
+        if (baseLayer.dataset.fallback === 'true') return;
+        baseLayer.dataset.fallback = 'true';
+        baseLayer.src = 'https://placehold.co/400x400/d9821b/ffffff?text=Pizza';
+      });
+      fotoLayer.addEventListener('load', () => pizzaVisual.classList.add('pizza-photo-ready'));
+      fotoLayer.addEventListener('error', () => {
+        fotoLayer.dataset.failed = 'true';
+        fotoLayer.classList.remove('is-visible');
+        pizzaVisual.classList.remove('pizza-photo-ready', 'photo-covers-chorizo');
+      });
+      const primeraFoto = PIZZA_FOTO_VARIANTES[0];
+      if (primeraFoto) {
+        fotoLayer.dataset.source = primeraFoto.src;
+        fotoLayer.src = primeraFoto.src;
+      }
+    } else {
+      labelLayer = pizzaVisual.querySelector('.pizza-flavor-label');
+    }
+
+    if (baseLayer.src !== new URL(pizza.imagen, document.baseURI).href) {
+      baseLayer.dataset.fallback = 'false';
+      baseLayer.src = pizza.imagen;
+    }
+    baseLayer.alt = escaparHTML(pizza.nombre);
+    baseLayer.style.transform = giro;
+    fotoLayer.style.transform = giro;
+    if (varianteFoto) {
+      if (fotoLayer.dataset.source !== varianteFoto.src) {
+        fotoLayer.dataset.failed = 'false';
+        fotoLayer.dataset.source = varianteFoto.src;
+        fotoLayer.src = varianteFoto.src;
+      }
+      fotoLayer.classList.toggle('is-visible', fotoLayer.dataset.failed !== 'true');
+    } else {
+      fotoLayer.classList.remove('is-visible');
+    }
+    pizzaVisual.classList.toggle('photo-covers-chorizo', cubreChorizo && fotoLayer.dataset.failed !== 'true');
+    toppingsLayer.innerHTML = generarToppingsHTML();
+
     const etiquetaSabor = esFamiliarActual() ? saborFamiliarActual.nombre : 'Queso';
     const textoAgregos = agregosSeleccionados.length > 0 ? ` + ${agregosSeleccionados.length}` : '';
-    const overlaySabor = (etiquetaSabor !== 'Queso' || agregosSeleccionados.length > 0)
-      ? `<div class="absolute bottom-1 left-1/2 -translate-x-1/2 bg-black/75 text-[#ffde00] text-[9px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow border border-[#ffde00]/40 pointer-events-none z-10">${escaparHTML(etiquetaSabor)}${escaparHTML(textoAgregos)}</div>`
-      : '';
-
-    const usaChorizo = debeUsarImagenChorizo();
-    const imagenObjetivo = usaChorizo ? pizza-chorizo-transparente.avif : PIZZA_BASE_URL;
-
-    const capaExistente = pizzaVisual.querySelector('.pizza-base-img');
-    if (!capaExistente) {
-      pizzaVisual.innerHTML = `
-        <img class="pizza-base-img" src="${imagenObjetivo}" alt="${escaparHTML(pizza.nombre)}"
-             width="300" height="300" decoding="async"
-             data-url="${imagenObjetivo}"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .28s ease, transform .6s cubic-bezier(0.22, 1, 0.36, 1);transform:rotate(${rotacionAcumulada}deg);z-index:1;pointer-events:none;"
-             onerror="this.onerror=null;this.src='${PIZZA_BASE_URL}'">
-        ${toppingsHTML}
-        ${overlaySabor}
-      `;
-    } else {
-      const capaToppings = pizzaVisual.querySelector('.toppings-layer');
-      if (capaToppings) capaToppings.remove();
-      const overlayViejo = pizzaVisual.querySelector('.overlay-sabor');
-      if (overlayViejo) overlayViejo.remove();
-
-      const nuevaCapa = document.createElement('div');
-      nuevaCapa.className = 'toppings-layer';
-      nuevaCapa.innerHTML = toppingsHTML;
-      pizzaVisual.appendChild(nuevaCapa);
-
-      if (overlaySabor) {
-        const nuevaOverlay = document.createElement('div');
-        nuevaOverlay.className = 'overlay-sabor';
-        nuevaOverlay.innerHTML = overlaySabor;
-        pizzaVisual.appendChild(nuevaOverlay);
-      }
-    }
+    const textoEtiqueta = (etiquetaSabor !== 'Queso' || agregosSeleccionados.length > 0)
+      ? `${etiquetaSabor}${textoAgregos}` : '';
+    labelLayer.textContent = textoEtiqueta;
+    labelLayer.classList.toggle('hidden', !textoEtiqueta);
 
     tagNombre.textContent = `${pizza.nombre} • ${etiquetaSabor}${textoAgregos}`;
     tagMedida.textContent = pizza.medida;
     tagPrecio.textContent = fmtPrecio(precioFinal);
     infoMedidas.textContent = `Tamaño: ${pizza.medida}`;
     crearSelector();
-
-    actualizarImagenBasePizza();
   }
 
   function cambiarPizza(nuevoIndice, direccion = 'derecha') {
@@ -1532,6 +1700,7 @@
     indiceActual = nuevoIndice;
     depurarAgregosSeleccionados();
     crearSelectorSabores(); crearSelectorAgregos();
+    pizzaWrapper.classList.add('is-spinning');
     pizzaWrapper.style.transition = 'transform 0.32s cubic-bezier(0.4, 0, 1, 1), opacity 0.25s ease-in';
     pizzaWrapper.style.transform = direccion === 'derecha'
       ? 'translateX(-240px) rotate(-180deg) scale(0.75)'
@@ -1548,11 +1717,18 @@
       pizzaWrapper.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
       pizzaWrapper.style.transform = 'translateX(0) rotate(0deg) scale(1)';
       pizzaWrapper.style.opacity = '1';
+      setTimeout(() => {
+        if (!pizzaVisual.matches(':hover')) pizzaWrapper.classList.remove('is-spinning');
+      }, 520);
     }, 220);
   }
 
   btnPrev.addEventListener('click', () => cambiarPizza(indiceActual - 1, 'izquierda'));
   btnNext.addEventListener('click', () => cambiarPizza(indiceActual + 1, 'derecha'));
+
+  // Oculta la sombra de contacto mientras la pizza gira y la recupera al detenerse.
+  pizzaVisual.addEventListener('pointerenter', () => pizzaWrapper.classList.add('is-spinning'));
+  pizzaVisual.addEventListener('pointerleave', () => pizzaWrapper.classList.remove('is-spinning'));
 
   let touchStartX = 0, touchEndX = 0, touchStartY = 0, arrastrando = false;
   zonaPizza.addEventListener('touchstart', (e) => {
@@ -1685,16 +1861,14 @@
     detalle.className = 'flex items-center gap-2.5 min-w-0';
 
     const img = document.createElement('img');
-    const esChorizoItem = String(item.sabor || '').toLowerCase().includes('chorizo') ||
-      (item.agregos || []).some(a => String(a.nombre || '').toLowerCase().includes('chorizo'));
-    img.src = esChorizoItem ? pizza-chorizo-transparente.avif : (esUrlSegura(item.imagen) ? item.imagen : PIZZA_BASE_URL);
+    img.src = esUrlSegura(item.imagen) ? item.imagen : 'https://placehold.co/100x100/d9821b/ffffff?text=P';
     img.alt = item.nombreBase;
     img.width = 40;
     img.height = 40;
     img.decoding = 'async';
     img.className = `w-9 h-9 object-cover border shrink-0 ${item.tipoItem === 'pizza' ? 'rounded-full' : 'rounded-lg'}`;
     img.style.borderColor = 'var(--line)';
-    img.onerror = function() { this.onerror = null; this.src = PIZZA_BASE_URL; };
+    img.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/100x100/d9821b/ffffff?text=P'; };
 
     const texto = document.createElement('div');
     texto.className = 'min-w-0';
@@ -2171,7 +2345,7 @@
     });
 
     const total = carrito.reduce((suma, item) => suma + (Number(item.precio) || 0) * (item.cantidad || 1), 0);
-    let mensaje = `Pedido Dominic: ${lineas.join('; ')}. Total ${fmtPrecio(total)} CUP.`;
+    let mensaje = `Pedido Curazao: ${lineas.join('; ')}. Total ${fmtPrecio(total)} CUP.`;
     mensaje += ` Dir: ${normalizar(direccion)}. Tel: ${normalizar(telefono)}.`;
     if (nombre) mensaje += ` Nombre: ${normalizar(nombre)}.`;
     return normalizar(mensaje);
@@ -2193,7 +2367,7 @@
   btnSMSDesktop.addEventListener('click', enviarPorSMS);
   btnSheetSMS.addEventListener('click', () => { enviarPorSMS(); });
 
-  // ===== TUTORIAL GUIADO EN ESQUINA (PRIMERA VISITA) =====
+  // ===== BIENVENIDA AUTOMÁTICA Y TUTORIAL INDEPENDIENTE =====
   const TUTORIAL_KEY = 'curazao_tutorial_visto_v1';
   const AVATAR_TUTORIAL_URL = 'https://i.postimg.cc/FRXxq01z/avatar-tutorial-pizzeria.png';
 
@@ -2203,6 +2377,10 @@
   const tutAvatarCoach = $('tutAvatarCoach');
   const tutPasoLabel = $('tutPasoLabel');
   const tutTexto = $('tutTexto');
+  const tutDemo = $('tutDemo');
+  const tutLiveStage = $('tutLiveStage');
+  const tutDemoNote = $('tutDemoNote');
+  const tutProgressFill = $('tutProgressFill');
   const btnTutSi = $('btnTutSi');
   const btnTutNo = $('btnTutNo');
   const btnTutAnterior = $('btnTutAnterior');
@@ -2217,24 +2395,33 @@
   const pasosTutorial = [
     {
       selector: '#mesa',
-      texto: 'Aquí arriba puedes deslizar la pizza hacia los lados o usar las flechas amarillas para elegir el tamaño.'
+      targets: ['#selectorTira'],
+      note: 'Estas son las opciones y precios que aparecen en el selector real.',
+      texto: 'Primero elige el tamaño de tu pizza. Aquí puedes ver las mismas opciones y precios que aparecen en la tienda.'
     },
     {
       selector: '#selectorSabores',
-      texto: 'Si eliges el tamaño Familiar (30 cm), aquí puedes escoger el sabor ya armado que prefieras.'
+      targets: ['#selectorSabores'],
+      note: 'Los sabores se habilitan al seleccionar Familiar de 30 cm.',
+      texto: 'Si eliges la pizza Familiar de 30 cm, podrás seleccionar uno de los sabores disponibles. Estos son los botones reales de sabores.'
     },
     {
       selector: '#selectorAgregos',
-      texto: 'Toca los agregos extra que quieras sumar a tu pizza. El precio se actualiza solo al instante.'
+      targets: ['#selectorAgregos'],
+      note: 'Los nombres y precios se toman del selector de agregos de la web.',
+      texto: 'También puedes añadir agregos extra. Aquí ves las opciones reales; el precio de la pizza se actualiza cuando eliges alguno.'
     },
     {
       selector: '#tienda',
-      texto: 'En la Tienda El Resolvito puedes añadir alimentos, aseo o bebidas al mismo pedido de tus pizzas.'
+      targets: ['#tiendaCategorias', '#productsGrid .tienda-card:first-child'],
+      note: 'Se muestra un producto real del catálogo cuando está disponible.',
+      texto: 'Esta es la tienda El Resolvito. Puedes cambiar de categoría y abrir los productos disponibles para añadirlos al mismo pedido.'
     },
     {
       selector: () => (esMobile() ? '#barraPedido' : '.order-card'),
-      texto: 'Cuando termines, revisa tu pedido, llena tu dirección y envíalo por WhatsApp o por SMS si no tienes datos.',
-      moverIzquierdaEnDesktop: true
+      targets: ['#barraPedido', '.order-card'],
+      note: 'Es una vista de demostración: los controles están desactivados para no modificar tu pedido.',
+      texto: 'Por último, revisa tu pedido, completa los datos de entrega y utiliza WhatsApp o SMS para enviarlo. ¡Así de sencillo!'
     }
   ];
 
@@ -2252,39 +2439,78 @@
     try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (e) {}
   }
 
+  function crearVistaRealTutorial(selector) {
+    const origen = document.querySelector(selector);
+    if (!origen) return null;
+    const copia = origen.cloneNode(true);
+    copia.classList.add('tut-live-copy');
+    copia.removeAttribute('id');
+    copia.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copia.querySelectorAll('button').forEach(btn => {
+      btn.disabled = true;
+      btn.removeAttribute('autofocus');
+      btn.setAttribute('tabindex', '-1');
+    });
+    copia.querySelectorAll('input,select,textarea').forEach(el => {
+      el.disabled = true;
+      el.removeAttribute('name');
+    });
+    copia.querySelectorAll('form').forEach(form => form.removeAttribute('action'));
+    return copia;
+  }
+
+  function renderizarEjemploReal(paso) {
+    if (!tutLiveStage) return;
+    tutLiveStage.innerHTML = '';
+    let agregados = 0;
+    (paso.targets || []).forEach(selector => {
+      const copia = crearVistaRealTutorial(selector);
+      if (!copia) return;
+      const marco = document.createElement('div');
+      marco.className = 'tut-live-copy mb-2';
+      marco.appendChild(copia);
+      tutLiveStage.appendChild(marco);
+      agregados++;
+    });
+    if (!agregados) {
+      const aviso = document.createElement('div');
+      aviso.className = 'text-xs text-center py-5';
+      aviso.style.color = 'var(--muted)';
+      aviso.textContent = 'Este elemento aparecerá aquí cuando esté disponible.';
+      tutLiveStage.appendChild(aviso);
+    }
+    if (tutDemoNote) tutDemoNote.textContent = paso.note || 'Vista de ejemplo con elementos reales de la tienda.';
+    tutDemo?.animate([{opacity:.45,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'});
+  }
+
   function mostrarPasoTutorial(idx) {
     limpiarResaltado();
     pasoActualTut = idx;
     const paso = pasosTutorial[idx];
-    const selectorResuelto = typeof paso.selector === 'function' ? paso.selector() : paso.selector;
-    const target = document.querySelector(selectorResuelto);
-
-    const usarIzquierda = !esMobile() && !!paso.moverIzquierdaEnDesktop;
-    tutorialCoach.classList.toggle('lado-izq', usarIzquierda);
 
     tutPasoLabel.textContent = `Paso ${idx + 1} de ${pasosTutorial.length}`;
     tutTexto.textContent = paso.texto;
+    renderizarEjemploReal(paso);
+    if (tutProgressFill) tutProgressFill.style.width = `${((idx + 1) / pasosTutorial.length) * 100}%`;
     btnTutAnterior.style.visibility = idx === 0 ? 'hidden' : 'visible';
     btnTutSiguiente.textContent = idx === pasosTutorial.length - 1 ? '¡Listo!' : 'Siguiente';
-
-    if (target) {
-      elResaltado = target;
-      target.classList.add('tutorial-highlight');
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
   }
 
   function iniciarTutorial() {
+    // Guardamos la decisión desde el primer momento para no repetir
+    // la bienvenida si el cliente cierra o recarga durante la guía.
+    marcarTutorialVisto();
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.add('visible');
+    document.body.classList.add('no-scroll');
     mostrarPasoTutorial(0);
   }
 
   function cerrarTutorial() {
     limpiarResaltado();
-    tutorialCoach.classList.remove('lado-izq');
     tutorialModal.classList.remove('visible');
     tutorialCoach.classList.remove('visible');
+    document.body.classList.remove('no-scroll');
     marcarTutorialVisto();
   }
 
@@ -2301,9 +2527,9 @@
   if (btnAbrirTutorial) {
     btnAbrirTutorial.addEventListener('click', () => {
       limpiarResaltado();
-      tutorialCoach.classList.remove('lado-izq');
-      tutorialCoach.classList.remove('visible');
+        tutorialCoach.classList.remove('visible');
       tutorialModal.classList.add('visible');
+      document.body.classList.add('no-scroll');
     });
   }
 
@@ -2318,7 +2544,10 @@
 
   try {
     if (!localStorage.getItem(TUTORIAL_KEY)) {
-      setTimeout(() => tutorialModal.classList.add('visible'), 600);
+      setTimeout(() => {
+        tutorialModal.classList.add('visible');
+        document.body.classList.add('no-scroll');
+      }, 600);
     }
   } catch (e) {}
 
@@ -2339,9 +2568,94 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch((error) => console.warn('No se pudo actualizar la app sin conexión:', error));
     });
   }
 </script>
+
+<script>
+  // Revelado por scroll con IntersectionObserver; cubre también productos que llegan después.
+  (() => {
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const selectores = '.hero-bg h1, .hero-bg p, .hero-bg .mt-5, main h2, main h3, #mesa > div, #tienda > div, .order-card, .tienda-card';
+    const asignarRevelados = (raiz = document) => {
+      raiz.querySelectorAll(selectores).forEach((el, i) => {
+        if (el.closest('#tutorialModal,#tutorialCoach,#bottomSheet')) return;
+        if (!el.classList.contains('scroll-reveal')) {
+          el.classList.add('scroll-reveal');
+          if (el.matches('.tienda-card')) el.dataset.revealDelay = String((i % 4) + 1);
+        }
+        if (reducido) el.classList.add('is-visible');
+        else observer.observe(el);
+      });
+    };
+    const observer = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('is-visible');
+        observer.unobserve(entrada.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    asignarRevelados();
+    const grid = document.getElementById('productsGrid');
+    if (grid) new MutationObserver(() => asignarRevelados(grid)).observe(grid, { childList: true });
+  })();
+</script>
+
+<script>
+  // El título se ensambla desde posiciones dispersas; espera a que la bienvenida no lo tape.
+  (() => {
+    const phrase = document.querySelector('.hero-bg h1 > span:first-child');
+    if (!phrase) return;
+    const text = phrase.textContent.trim();
+    phrase.setAttribute('aria-label', text);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const letters = Array.from(text).map((char) => {
+      const span = document.createElement('span');
+      span.className = 'hero-letter';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = char === ' ' ? '\u00a0' : char;
+      phrase.appendChild(span);
+      return span;
+    });
+    phrase.textContent = '';
+    letters.forEach((letter, index) => phrase.appendChild(letter));
+
+    let started = false;
+    const play = () => {
+      if (started) return;
+      started = true;
+      letters.forEach((letter, index) => {
+        if (!letter.animate) return;
+        if (reducedMotion) {
+          letter.animate([
+            { opacity: 0, transform: 'scale(.96)' },
+            { opacity: 1, transform: 'scale(1)' }
+          ], { duration: 260, delay: index * 14, easing: 'ease-out', fill: 'both' });
+          return;
+        }
+        const angle = ((index * 137.5) % 360) * Math.PI / 180;
+        const distance = 52 + ((index * 31) % 64);
+        const x = Math.round(Math.cos(angle) * distance);
+        const y = Math.round(Math.sin(angle) * distance);
+        const rotation = ((index * 23) % 50) - 25;
+        letter.animate([
+          { opacity: 0, filter: 'blur(6px)', transform: `translate(${x}px,${y}px) rotate(${rotation}deg) scale(.35)` },
+          { opacity: 1, filter: 'blur(0)', transform: 'translate(0,0) rotate(0) scale(1)' }
+        ], { duration: 1250, delay: 120 + index * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
+      });
+    };
+
+    const modal = document.getElementById('tutorialModal');
+    window.setTimeout(() => {
+      if (!modal || !modal.classList.contains('visible')) { play(); return; }
+      const watcher = new MutationObserver(() => {
+        if (!modal.classList.contains('visible')) { watcher.disconnect(); play(); }
+      });
+      watcher.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }, 750);
+  })();
+</script>
+
 </body>
 </html>
