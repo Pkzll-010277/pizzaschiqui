@@ -1,5 +1,5 @@
 /* Pizzas Dominic · Service Worker */
-const CACHE_NAME = 'dominic-app-v8';
+const CACHE_NAME = 'dominic-app-v9';
 const CACHE_PREFIX = 'dominic-app-';
 const APP_SHELL = [
   './', './index.html', './admin.html', './cajero.html', './manifest.json',
