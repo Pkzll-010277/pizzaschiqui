@@ -824,7 +824,7 @@
 
 <script>
   const PIZZA_BASE_URL = "./pizza%20base.webp";
-  const PIZZA_CHORIZO_URL = "./pizza-chorizo.webp";
+  const PIZZA_CHORIZO_URL = "./pizza-chorizo-transparente.avif";
   const TELEFONO_WHATSAPP = "5356382909";
   const TELEFONO_SMS = "+5356382909";
   const CSV_URL = "./data/productos.csv";
@@ -1484,7 +1484,7 @@
       : '';
 
     const usaChorizo = debeUsarImagenChorizo();
-    const imagenObjetivo = usaChorizo ? PIZZA_CHORIZO_URL : PIZZA_BASE_URL;
+    const imagenObjetivo = usaChorizo ? pizza-chorizo-transparente.avif : PIZZA_BASE_URL;
 
     const capaExistente = pizzaVisual.querySelector('.pizza-base-img');
     if (!capaExistente) {
@@ -1687,7 +1687,7 @@
     const img = document.createElement('img');
     const esChorizoItem = String(item.sabor || '').toLowerCase().includes('chorizo') ||
       (item.agregos || []).some(a => String(a.nombre || '').toLowerCase().includes('chorizo'));
-    img.src = esChorizoItem ? PIZZA_CHORIZO_URL : (esUrlSegura(item.imagen) ? item.imagen : PIZZA_BASE_URL);
+    img.src = esChorizoItem ? pizza-chorizo-transparente.avif : (esUrlSegura(item.imagen) ? item.imagen : PIZZA_BASE_URL);
     img.alt = item.nombreBase;
     img.width = 40;
     img.height = 40;
