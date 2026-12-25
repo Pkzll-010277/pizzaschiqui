@@ -1,6 +1,6 @@
 id,nombre,precio,imagen,categoria,descripcion,destacado,estado
 1,Atún en lata,1200,https://i.postimg.cc/76xHK6zt/atun_precio_500.png,Alimentos y conservas,Lata 200g,NO,disponible
-2,Pasta de tomate,350,https://i.postimg.cc/gjjYPTNv/pasta_tomate_precio_350.png,Alimentos y conservas,Paquete,NO,disponible
+2,Pasta de tomate,1250,https://i.postimg.cc/gjjYPTNv/pasta_tomate_precio_350.png,Alimentos y conservas,Paquete,NO,disponible
 3,Pimiento fresco,750,https://i.postimg.cc/4yyJTSBj/pimiento_presio_750.png,Alimentos y conservas,Unidad,NO,disponible
 4,Café Dualis 250g,1450,https://i.postimg.cc/WbZBX2hN/cafe_dualis_250_g_precio_1450.png,Alimentos y conservas,Paquete 250g,SI,disponible
 5,Café Dufiltro 250g,1450,https://i.postimg.cc/hG26fv31/cafe_Dufiltro_250_g_precio_1450.png,Alimentos y conservas,Paquete 250g,NO,disponible
